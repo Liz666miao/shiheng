@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.venv/
+venv/
+env/
+
+# 数据库
+*.db
+*.sqlite3
+
+# 环境变量（含密钥，不提交）
+.env
+
+# 日志
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dist/
+dist-h5-dev/
+.unpackage/
+.swc/
+*.tsbuildinfo
+
+# 测试缓存
+.pytest_cache/
+
+# Docker
+docker-compose.override.yml

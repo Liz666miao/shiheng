@@ -1,0 +1,4681 @@
+[
+  {
+    "name": "番茄炒蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "快手",
+      "高蛋白"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "经典家常菜，酸甜可口，营养丰富",
+    "steps": [
+      "番茄洗净切块，鸡蛋打散加少许盐",
+      "热锅倒油，倒入蛋液炒至凝固盛出",
+      "锅中再加少许油，下番茄翻炒出汁",
+      "倒入炒好的鸡蛋，加盐糖调味，翻炒均匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "番茄",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": 3,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      },
+      {
+        "name": "白糖",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "青椒土豆丝",
+    "category": "家常菜",
+    "cuisine": "川菜",
+    "tags": [
+      "清淡",
+      "快手",
+      "素菜"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "爽脆下饭的素菜，土豆丝搭配青椒",
+    "steps": [
+      "土豆去皮切细丝，泡水去淀粉",
+      "青椒切丝",
+      "热锅倒油，下土豆丝大火快炒",
+      "加入青椒丝，加盐醋调味，翻炒出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "土豆",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "青椒",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      },
+      {
+        "name": "醋",
+        "amount": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "红烧茄子",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "下饭",
+      "素菜"
+    ],
+    "minutes": 20,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "软糯入味的茄子，酱汁浓郁",
+    "steps": [
+      "茄子切滚刀块，撒盐腌出水",
+      "热锅多倒油，下茄子炸至金黄盛出",
+      "锅留底油，爆香蒜末",
+      "倒入茄子，加酱油糖调味，收汁出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "茄子",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 3,
+        "unit": "瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "白糖",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "宫保鸡丁",
+    "category": "家常菜",
+    "cuisine": "川菜",
+    "tags": [
+      "辣",
+      "下饭",
+      "高蛋白"
+    ],
+    "minutes": 25,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "川菜经典，鸡丁嫩滑，花生酥脆，麻辣鲜香",
+    "steps": [
+      "鸡胸肉切丁，用料酒酱油淀粉腌制",
+      "花生米炸至金黄",
+      "热锅倒油，爆香干辣椒花椒",
+      "下鸡丁翻炒至变色",
+      "加青椒丁花生米，倒入料汁翻炒均匀"
+    ],
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "花生",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "name": "青椒",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "料酒",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "醋",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "白糖",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "淀粉",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "西兰花炒虾仁",
+    "category": "家常菜",
+    "cuisine": "粤菜",
+    "tags": [
+      "清淡",
+      "高蛋白",
+      "低脂"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "清淡鲜美的海鲜时蔬搭配",
+    "steps": [
+      "西兰花掰小朵焯水",
+      "虾仁用料酒盐腌制",
+      "热锅倒油，下虾仁炒至变色",
+      "加入西兰花，加盐调味翻炒出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "虾仁",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      },
+      {
+        "name": "料酒",
+        "amount": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "麻婆豆腐",
+    "category": "家常菜",
+    "cuisine": "川菜",
+    "tags": [
+      "辣",
+      "下饭",
+      "豆制品"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "麻辣鲜香的川味豆腐，嫩滑入味",
+    "steps": [
+      "豆腐切小块焯水",
+      "热锅倒油，下肉末炒散",
+      "加豆瓣酱炒出红油",
+      "加水煮开，放入豆腐",
+      "勾芡收汁，撒花椒粉葱花出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "豆腐",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "猪瘦肉",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "淀粉",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "红烧肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "下饭",
+      "经典"
+    ],
+    "minutes": 60,
+    "difficulty": "中等",
+    "servings": 3,
+    "description": "肥而不腻的经典红烧肉",
+    "steps": [
+      "五花肉切块焯水",
+      "锅中放少许油，下冰糖炒糖色",
+      "下五花肉翻炒上色",
+      "加酱油料酒姜葱，加水没过肉",
+      "小火炖40分钟，大火收汁"
+    ],
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "料酒",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "白糖",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "西红柿鸡蛋面",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "快手",
+      "主食"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 1,
+    "description": "简单快手的家常面条",
+    "steps": [
+      "番茄切块，鸡蛋打散",
+      "热锅倒油炒鸡蛋盛出",
+      "炒番茄出汁，加水煮开",
+      "下面条煮熟",
+      "倒入鸡蛋，加盐调味"
+    ],
+    "ingredients": [
+      {
+        "name": "面条",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "番茄",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": 2,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "凉拌黄瓜",
+    "category": "凉菜",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "快手",
+      "素菜",
+      "低脂"
+    ],
+    "minutes": 5,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "清脆爽口的开胃凉菜",
+    "steps": [
+      "黄瓜拍碎切段",
+      "加盐腌制10分钟，沥干水分",
+      "加蒜末、醋、酱油、香油拌匀"
+    ],
+    "ingredients": [
+      {
+        "name": "黄瓜",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 3,
+        "unit": "瓣"
+      },
+      {
+        "name": "醋",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "蒜蓉菠菜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "快手",
+      "素菜",
+      "高纤维"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "简单快手的绿叶蔬菜",
+    "steps": [
+      "菠菜洗净切段",
+      "热锅倒油，爆香蒜末",
+      "下菠菜大火快炒",
+      "加盐调味出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "菠菜",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "可乐鸡翅",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "下饭",
+      "甜鲜"
+    ],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "可乐收汁的甜咸鸡翅，颜色红亮",
+    "steps": [
+      "鸡翅两面划刀，冷水下锅焯水后冲净沥干",
+      "锅中放少许油，下鸡翅煎至两面金黄",
+      "加姜片、酱油、料酒翻匀，倒入可乐没过鸡翅",
+      "大火烧开转小火炖 20 分钟",
+      "大火收汁至汤汁浓稠裹住鸡翅"
+    ],
+    "ingredients": [
+      {
+        "name": "鸡翅",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "可乐",
+        "amount": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "料酒",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "鱼香肉丝",
+    "category": "家常菜",
+    "cuisine": "川菜",
+    "tags": [
+      "下饭",
+      "微辣"
+    ],
+    "minutes": 20,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "酸甜微辣的经典川菜",
+    "steps": [
+      "猪瘦肉切丝腌制",
+      "胡萝卜青椒木耳切丝",
+      "热锅倒油，下肉丝炒散",
+      "加豆瓣酱炒出红油",
+      "下配菜丝翻炒，倒入鱼香汁收汁"
+    ],
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "胡萝卜",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "青椒",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "木耳",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 12,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "醋",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "白糖",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "料酒",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "淀粉",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "紫菜蛋花汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "快手",
+      "低脂"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "简单快捷的家常汤品",
+    "steps": [
+      "锅中加水烧开",
+      "放入紫菜",
+      "鸡蛋打散，缓缓倒入锅中成蛋花",
+      "加盐香油调味"
+    ],
+    "ingredients": [
+      {
+        "name": "紫菜",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": 1,
+        "unit": "个"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "土豆炖牛肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "下饭",
+      "高蛋白"
+    ],
+    "minutes": 60,
+    "difficulty": "中等",
+    "servings": 3,
+    "description": "软烂入味的牛肉炖土豆",
+    "steps": [
+      "牛肉切块焯水",
+      "热锅倒油，下牛肉翻炒",
+      "加酱油料酒姜葱八角",
+      "加水炖40分钟",
+      "下土豆块继续炖20分钟",
+      "加盐调味收汁"
+    ],
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "土豆",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "料酒",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "蛋炒饭",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": [
+      "快手",
+      "主食"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 1,
+    "description": "快手主食，粒粒分明",
+    "steps": [
+      "鸡蛋打散",
+      "热锅倒油，倒入蛋液炒散",
+      "下米饭翻炒均匀",
+      "加盐酱油调味出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "大米",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": 2,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 1,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "蒜蓉西兰花",
+    "category": "家常菜",
+    "cuisine": "粤菜",
+    "tags": [
+      "清淡",
+      "素菜",
+      "高纤维"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "清淡健康的时蔬",
+    "steps": [
+      "西兰花掰小朵焯水",
+      "热锅倒油，爆香蒜末",
+      "下西兰花翻炒",
+      "加盐调味出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "酸辣土豆丝",
+    "category": "家常菜",
+    "cuisine": "川菜",
+    "tags": [
+      "辣",
+      "下饭",
+      "素菜"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "酸辣爽脆的土豆丝",
+    "steps": [
+      "土豆切丝泡水去淀粉",
+      "干辣椒切段",
+      "热锅倒油，爆香干辣椒花椒",
+      "下土豆丝大火快炒",
+      "加醋盐调味翻炒出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "土豆",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "辣椒",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "醋",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "香菇炒青菜",
+    "category": "家常菜",
+    "cuisine": "粤菜",
+    "tags": [
+      "清淡",
+      "素菜",
+      "高纤维"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "清淡鲜美的菌菇时蔬",
+    "steps": [
+      "香菇切片，青菜洗净",
+      "热锅倒油，下香菇炒软",
+      "加青菜翻炒",
+      "加盐调味出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "香菇",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "白菜",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "金针菇炒蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "快手",
+      "高蛋白"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "简单快手的菌菇炒蛋",
+    "steps": [
+      "金针菇去根撕开焯水",
+      "鸡蛋打散",
+      "热锅倒油，倒入蛋液炒散",
+      "下金针菇翻炒",
+      "加盐调味出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "金针菇",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": 3,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "海带豆腐汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "低脂",
+      "豆制品"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "清淡鲜美的家常汤",
+    "steps": [
+      "海带切段，豆腐切块",
+      "锅中加水烧开，放海带",
+      "加入豆腐煮5分钟",
+      "加盐调味，淋香油"
+    ],
+    "ingredients": [
+      {
+        "name": "海带",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "豆腐",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "咖喱鸡",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "下饭",
+      "微辣",
+      "高蛋白"
+    ],
+    "minutes": 40,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "土豆鸡块裹上浓稠咖喱汁，一锅出的下饭硬菜",
+    "steps": [
+      "鸡腿肉切块，冷水下锅焯去血沫捞出",
+      "土豆、胡萝卜、洋葱切滚刀块",
+      "热锅倒油，下洋葱炒香，加鸡块翻炒至表面变色",
+      "加清水没过食材，大火烧开转小火煮 15 分钟",
+      "放土豆和胡萝卜再煮 10 分钟至软烂",
+      "关火放入咖喱块搅至化开，小火再煮 5 分钟收稠"
+    ],
+    "ingredients": [
+      {
+        "name": "鸡腿肉",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "土豆",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "胡萝卜",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "洋葱",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "咖喱块",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "青椒肉丝",
+    "category": "家常菜",
+    "cuisine": "川菜",
+    "tags": [
+      "下饭",
+      "快手",
+      "辣"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "肉丝滑嫩、青椒脆爽，最经典的下饭快手菜",
+    "steps": [
+      "猪瘦肉切丝，用料酒、酱油、淀粉抓匀腌 10 分钟",
+      "青椒去籽切丝",
+      "热锅倒油，下肉丝滑散至变色盛出",
+      "锅留底油，下青椒丝大火翻炒 1 分钟",
+      "倒回肉丝，加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "青椒",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "料酒",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "淀粉",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "洋葱炒蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "快手",
+      "清淡",
+      "高蛋白"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "洋葱回甜、鸡蛋松软，十分钟搞定的家常味",
+    "steps": [
+      "洋葱切丝，鸡蛋打散加少许盐",
+      "热锅倒油，倒入蛋液炒至凝固盛出",
+      "锅中留油，下洋葱翻炒至变软透明",
+      "倒回鸡蛋，加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "amount": 3,
+        "unit": "个"
+      },
+      {
+        "name": "洋葱",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "韭菜炒鸡蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "快手",
+      "高蛋白",
+      "清淡"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "韭菜鲜香配嫩蛋，早餐晚餐都合适",
+    "steps": [
+      "韭菜洗净沥干切段，鸡蛋打散加少许盐",
+      "热锅倒油，倒入蛋液炒至半凝固盛出",
+      "锅中补少许油，下韭菜大火快炒 30 秒",
+      "倒回鸡蛋，加盐翻匀立刻出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "韭菜",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": 3,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "木须肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "高蛋白",
+      "下饭"
+    ],
+    "minutes": 20,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "肉片、鸡蛋、木耳、黄瓜同炒，荤素搭配一盘齐全",
+    "steps": [
+      "猪瘦肉切片，用酱油、淀粉抓匀腌制",
+      "木耳提前泡发撕小朵，黄瓜切片，鸡蛋打散",
+      "热锅倒油，炒散鸡蛋盛出",
+      "下肉片滑炒至变色，加木耳翻炒 2 分钟",
+      "加黄瓜片和鸡蛋，盐调味炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": 2,
+        "unit": "个"
+      },
+      {
+        "name": "木耳",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "黄瓜",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "淀粉",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "番茄牛腩",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "下饭",
+      "高蛋白",
+      "酸甜"
+    ],
+    "minutes": 90,
+    "difficulty": "中等",
+    "servings": 3,
+    "description": "牛腩炖到酥烂，番茄的酸甜全渗进汤里",
+    "steps": [
+      "牛腩切块冷水下锅，加料酒焯水后冲净",
+      "番茄切块，洋葱切丝，姜切片",
+      "热锅倒油，下洋葱和姜片炒香，加番茄炒出沙",
+      "放入牛腩翻炒，加清水没过，大火烧开转小火炖 60 分钟",
+      "加盐调味，再炖 10 分钟收汁出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "牛腩",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "番茄",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "洋葱",
+        "amount": 80,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "料酒",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "清蒸鲈鱼",
+    "category": "家常菜",
+    "cuisine": "粤菜",
+    "tags": [
+      "清淡",
+      "高蛋白",
+      "低脂"
+    ],
+    "minutes": 25,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "少油少盐的蒸鱼，肉质细嫩、蛋白质充足",
+    "steps": [
+      "鲈鱼处理干净，两面划刀，用姜片和料酒腌 10 分钟",
+      "盘中垫葱段姜片，放上鲈鱼",
+      "水开后上锅大火蒸 8 分钟，关火焖 2 分钟",
+      "倒掉盘中腥水，淋上酱油，铺葱丝",
+      "烧热食用油浇在葱丝上激香即可"
+    ],
+    "ingredients": [
+      {
+        "name": "鲈鱼",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "香煎三文鱼",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "高蛋白",
+      "低脂",
+      "快手"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 1,
+    "description": "外焦里嫩的煎三文鱼，优质蛋白和好脂肪来源",
+    "steps": [
+      "三文鱼用盐和柠檬汁腌 10 分钟",
+      "平底锅刷薄油，鱼皮朝下中火煎 3 分钟",
+      "翻面再煎 2 分钟至中心刚熟",
+      "出锅后挤柠檬汁，配蔬菜食用"
+    ],
+    "ingredients": [
+      {
+        "name": "三文鱼",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "柠檬",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "冬瓜排骨汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "低脂"
+    ],
+    "minutes": 60,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "冬瓜吸走油腻，汤清味鲜，夏天喝最舒服",
+    "steps": [
+      "排骨冷水下锅焯水，冲净浮沫",
+      "冬瓜去皮切厚片，姜切片",
+      "排骨加姜片和清水，大火烧开转小火炖 40 分钟",
+      "下冬瓜再煮 15 分钟至透明",
+      "加盐调味出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "排骨",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "冬瓜",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "玉米排骨汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "甜鲜",
+      "高纤维"
+    ],
+    "minutes": 70,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "玉米的清甜融进汤里，不用味精也够鲜",
+    "steps": [
+      "排骨焯水冲净，玉米切段，胡萝卜切块",
+      "排骨加姜片和清水，大火烧开转小火炖 30 分钟",
+      "下玉米和胡萝卜再炖 25 分钟",
+      "加盐调味出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "排骨",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "玉米",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "胡萝卜",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "鲫鱼豆腐汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": [
+      "高蛋白",
+      "清淡"
+    ],
+    "minutes": 35,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "奶白鱼汤配嫩豆腐，补蛋白又不油腻",
+    "steps": [
+      "鲫鱼处理干净擦干，两面划刀",
+      "热锅倒油，下姜片，鲫鱼两面煎至微黄",
+      "加开水没过鱼身，大火滚 10 分钟至汤色变白",
+      "下豆腐块转中火煮 10 分钟",
+      "加盐调味，撒葱花出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "鲫鱼",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "豆腐",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "香菇滑鸡",
+    "category": "家常菜",
+    "cuisine": "粤菜",
+    "tags": [
+      "下饭",
+      "高蛋白"
+    ],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "香菇的鲜味渗进鸡肉，蒸出来嫩滑不柴",
+    "steps": [
+      "鸡腿肉切块，用酱油、淀粉、料酒抓匀腌 15 分钟",
+      "香菇泡发切片，姜切丝",
+      "鸡块与香菇、姜丝拌匀，淋少许食用油",
+      "水开后上锅大火蒸 15 分钟",
+      "出锅撒葱花即可"
+    ],
+    "ingredients": [
+      {
+        "name": "鸡腿肉",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "香菇",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "淀粉",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "蒜蓉生菜",
+    "category": "家常菜",
+    "cuisine": "粤菜",
+    "tags": [
+      "快手",
+      "清淡",
+      "素菜",
+      "低脂"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "大火快炒保住脆嫩，蒜香清爽解腻",
+    "steps": [
+      "生菜洗净沥干，蒜切末",
+      "热锅倒油，下蒜末炒香",
+      "下生菜大火快炒 1 分钟至变软",
+      "加盐炒匀立刻出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "生菜",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "手撕包菜",
+    "category": "家常菜",
+    "cuisine": "川菜",
+    "tags": [
+      "下饭",
+      "辣",
+      "素菜",
+      "快手"
+    ],
+    "minutes": 12,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "手撕的包菜更入味，酸辣脆爽很下饭",
+    "steps": [
+      "包菜用手撕成小片洗净沥干",
+      "蒜切片，辣椒切段",
+      "热锅倒油，下蒜片和辣椒爆香",
+      "下包菜大火翻炒 2 分钟",
+      "沿锅边淋醋，加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "卷心菜",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "辣椒",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "醋",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "地三鲜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "下饭",
+      "素菜"
+    ],
+    "minutes": 25,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "茄子土豆青椒三样，酱香浓郁的下饭素菜",
+    "steps": [
+      "茄子、土豆切滚刀块，青椒切块",
+      "茄子撒少许盐腌 10 分钟挤去水分",
+      "热锅倒油，土豆块煎至金黄盛出",
+      "下茄子煎软，再下青椒翻炒",
+      "倒回土豆，加酱油、白糖、蒜末和少许水焖 2 分钟收汁"
+    ],
+    "ingredients": [
+      {
+        "name": "茄子",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "土豆",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "青椒",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 25,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "白糖",
+        "amount": 3,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "干煸豆角",
+    "category": "家常菜",
+    "cuisine": "川菜",
+    "tags": [
+      "下饭",
+      "辣",
+      "素菜"
+    ],
+    "minutes": 20,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "豆角煸到起皱，干香带辣，越嚼越香",
+    "steps": [
+      "豆角去筋掰段，洗净彻底沥干",
+      "热锅倒油，下豆角中火煸至表皮起皱盛出",
+      "锅留底油，下辣椒和蒜末炒香",
+      "倒回豆角，加酱油和盐翻炒均匀",
+      "沿锅边淋少许水焖 1 分钟至熟透出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "豆角",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "辣椒",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "清炒油麦菜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "快手",
+      "清淡",
+      "素菜",
+      "低脂"
+    ],
+    "minutes": 8,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "八分钟出锅的清爽绿叶菜",
+    "steps": [
+      "油麦菜洗净切段，蒜切末",
+      "热锅倒油，下蒜末炒香",
+      "下油麦菜大火快炒 1 分钟",
+      "加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "油麦菜",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "蒜蓉空心菜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "快手",
+      "清淡",
+      "素菜",
+      "高纤维"
+    ],
+    "minutes": 8,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "猛火快炒不出水，蒜香配脆嫩菜梗",
+    "steps": [
+      "空心菜洗净切段，菜梗菜叶分开",
+      "蒜切末",
+      "热锅倒油，下蒜末炒香，先下菜梗炒 1 分钟",
+      "下菜叶大火翻炒 30 秒，加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "空心菜",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "番茄豆腐汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "低脂",
+      "素菜",
+      "酸甜"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "番茄的酸配豆腐的嫩，清爽解腻的一碗汤",
+    "steps": [
+      "番茄切块，豆腐切小块",
+      "热锅倒油，下番茄炒出汁",
+      "加清水烧开，下豆腐煮 5 分钟",
+      "加盐调味，撒葱花出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "番茄",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "豆腐",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "黄瓜炒虾仁",
+    "category": "家常菜",
+    "cuisine": "粤菜",
+    "tags": [
+      "清淡",
+      "高蛋白",
+      "快手",
+      "低脂"
+    ],
+    "minutes": 12,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "虾仁弹牙、黄瓜清口，高蛋白低脂的清爽组合",
+    "steps": [
+      "虾仁去虾线，用盐和淀粉抓匀腌 5 分钟",
+      "黄瓜去皮切滚刀块",
+      "热锅倒油，下虾仁炒至变色卷曲",
+      "下黄瓜块大火翻炒 1 分钟",
+      "加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "虾仁",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "黄瓜",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      },
+      {
+        "name": "淀粉",
+        "amount": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "鸡蛋羹",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "高蛋白",
+      "快手"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "水蛋比例 1:1.5，蒸出来像布丁一样嫩",
+    "steps": [
+      "鸡蛋打散，加盐和 1.5 倍温水搅匀",
+      "过筛去掉泡沫，倒入碗中盖上保鲜膜",
+      "水开后中小火蒸 10 分钟",
+      "出锅淋酱油、撒葱花"
+    ],
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "amount": 3,
+        "unit": "个"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "小米粥",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "主食"
+    ],
+    "minutes": 40,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "米油浓稠、入口绵软，早餐或养胃首选",
+    "steps": [
+      "小米淘洗两遍",
+      "小米加 8 倍清水大火烧开",
+      "转小火煮 30 分钟，期间搅拌防粘底",
+      "关火焖 5 分钟至表面结米油"
+    ],
+    "ingredients": [
+      {
+        "name": "小米",
+        "amount": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "燕麦牛奶粥",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "快手",
+      "高纤维"
+    ],
+    "minutes": 10,
+    "difficulty": "简单",
+    "servings": 1,
+    "description": "十分钟早餐，燕麦的纤维配上牛奶的蛋白",
+    "steps": [
+      "牛奶倒入锅中加热至微沸",
+      "下燕麦片搅拌，小火煮 3-5 分钟",
+      "煮至粘稠关火，可加少许蜂蜜调味"
+    ],
+    "ingredients": [
+      {
+        "name": "燕麦片",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "牛奶",
+        "amount": 250,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "红薯粥",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "高纤维",
+      "主食"
+    ],
+    "minutes": 40,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "红薯的自然甜味让白粥不再寡淡",
+    "steps": [
+      "红薯去皮切小块，大米淘洗",
+      "大米加 8 倍清水烧开",
+      "下红薯块转小火煮 25 分钟至软糯",
+      "搅拌几下再焖 5 分钟出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "红薯",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "大米",
+        "amount": 80,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "山药排骨汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "高纤维"
+    ],
+    "minutes": 60,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "山药粉糯、汤味清甜，秋冬暖胃的一锅",
+    "steps": [
+      "排骨焯水冲净，山药去皮切段泡水防氧化",
+      "排骨加姜片和清水，大火烧开转小火炖 35 分钟",
+      "下山药再煮 15 分钟",
+      "加盐调味出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "排骨",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "山药",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "莲藕排骨汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "高纤维"
+    ],
+    "minutes": 70,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "莲藕炖到粉糯，汤色清亮带甜",
+    "steps": [
+      "排骨焯水冲净，莲藕去皮切块",
+      "排骨加姜片和清水，大火烧开转小火炖 30 分钟",
+      "下莲藕再炖 30 分钟",
+      "加盐调味出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "排骨",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "莲藕",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "芹菜炒香干",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "素菜",
+      "高纤维",
+      "快手"
+    ],
+    "minutes": 12,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "芹菜爽脆配豆干有嚼劲，低脂又顶饱",
+    "steps": [
+      "芹菜去老筋切段，豆腐干切条",
+      "芹菜下沸水焯 30 秒捞出过凉",
+      "热锅倒油，下豆腐干煎至微黄",
+      "下芹菜大火翻炒 1 分钟",
+      "加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "芹菜",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "豆腐干",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 12,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "凉拌木耳",
+    "category": "凉菜",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "素菜",
+      "低脂",
+      "快手"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "酸辣开胃、几乎零负担的凉拌小菜",
+    "steps": [
+      "木耳提前泡发，撕成小朵",
+      "木耳下沸水焯 2 分钟后过凉水沥干",
+      "蒜切末，与醋、酱油、辣椒油调成料汁",
+      "料汁倒入木耳拌匀，冷藏 10 分钟更入味"
+    ],
+    "ingredients": [
+      {
+        "name": "木耳",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "醋",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "辣椒油",
+        "amount": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "酸辣白菜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "辣",
+      "下饭",
+      "素菜"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "醋香打头、辣椒提味，便宜又下饭",
+    "steps": [
+      "白菜洗净，帮子斜刀片薄，叶子切大片",
+      "辣椒切段",
+      "热锅倒油，下辣椒炒香，先下白菜帮炒 2 分钟",
+      "下白菜叶，加醋、白糖和盐大火翻炒",
+      "炒至断生带一点汤汁时出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "白菜",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "醋",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "辣椒",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 12,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      },
+      {
+        "name": "白糖",
+        "amount": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "莴笋炒肉片",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "快手",
+      "下饭"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "莴笋脆生、肉片滑嫩，清淡但不寡味",
+    "steps": [
+      "猪瘦肉切片，用酱油、淀粉抓匀腌 5 分钟",
+      "莴笋去皮切薄片",
+      "热锅倒油，下肉片滑炒至变色盛出",
+      "下莴笋片大火炒 2 分钟",
+      "倒回肉片，加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "莴笋",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "猪瘦肉",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 12,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 8,
+        "unit": "g"
+      },
+      {
+        "name": "淀粉",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "苦瓜炒蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "高蛋白",
+      "快手"
+    ],
+    "minutes": 12,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "苦瓜先焯水去苦，配鸡蛋清淡又爽口",
+    "steps": [
+      "苦瓜去瓤切薄片，用淡盐水泡 10 分钟后焯水",
+      "鸡蛋打散加少许盐",
+      "热锅倒油，倒蛋液炒至凝固盛出",
+      "锅中下苦瓜大火翻炒 1 分钟",
+      "倒回鸡蛋，加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "苦瓜",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": 3,
+        "unit": "个"
+      },
+      {
+        "name": "食用油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "香煎带鱼",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "高蛋白",
+      "下饭"
+    ],
+    "minutes": 25,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "拍薄粉煎到两面金黄，外酥里嫩不腥",
+    "steps": [
+      "带鱼处理干净切段，用料酒、盐、姜片腌 15 分钟",
+      "擦干表面水分，两面拍一层薄淀粉",
+      "平底锅倒油烧热，下带鱼中小火煎 3 分钟",
+      "翻面再煎 3 分钟至两面金黄",
+      "出锅沥油即可"
+    ],
+    "ingredients": [
+      {
+        "name": "带鱼",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 20,
+        "unit": "g"
+      },
+      {
+        "name": "料酒",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 3,
+        "unit": "g"
+      },
+      {
+        "name": "淀粉",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "amount": 8,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "干锅花菜",
+    "category": "家常菜",
+    "cuisine": "川菜",
+    "tags": [
+      "下饭",
+      "辣"
+    ],
+    "minutes": 25,
+    "difficulty": "中等",
+    "servings": 2,
+    "description": "花菜煸得干香，五花肉的油脂把味道带起来",
+    "steps": [
+      "菜花掰小朵，沸水焯 1 分钟沥干",
+      "五花肉切薄片，辣椒切段，蒜切片",
+      "热锅少油，下五花肉煸出油",
+      "下辣椒和蒜片炒香",
+      "下菜花大火翻炒 3 分钟，加酱油和盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "菜花",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "五花肉",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "辣椒",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "酱油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "香菇油菜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": [
+      "清淡",
+      "素菜",
+      "低脂",
+      "快手"
+    ],
+    "minutes": 12,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "香菇的鲜配油菜的清，一盘绿意十足",
+    "steps": [
+      "油菜洗净对半切，香菇切片，蒜切末",
+      "油菜下沸水焯 30 秒摆盘",
+      "热锅倒油，下蒜末和香菇炒至变软出汁",
+      "加盐和少许水烧开，浇在油菜上"
+    ],
+    "ingredients": [
+      {
+        "name": "油菜",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "香菇",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "芦笋炒虾仁",
+    "category": "家常菜",
+    "cuisine": "粤菜",
+    "tags": [
+      "清淡",
+      "高蛋白",
+      "低脂"
+    ],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "芦笋脆嫩、虾仁弹牙，高蛋白低脂的清爽搭配",
+    "steps": [
+      "芦笋去老根切段，沸水焯 30 秒过凉",
+      "虾仁用盐和淀粉抓匀腌 5 分钟",
+      "热锅倒油，下虾仁炒至变色",
+      "下芦笋大火翻炒 1 分钟",
+      "加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {
+        "name": "芦笋",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "虾仁",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "食用油",
+        "amount": 10,
+        "unit": "g"
+      },
+      {
+        "name": "盐",
+        "amount": 2,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "name": "甘蔗羊肉汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["炖汤", "甜鲜"],
+    "minutes": 120,
+    "difficulty": "简单",
+    "servings": 4,
+    "description": "甘蔗与羊肉直接同煮，汤味带清甜。甘蔗只煮味后弃渣，糖分溶出未计，不能据此判断低糖或整份热量。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "检查甘蔗，发现霉变、红芯或异味时整根丢弃，不靠削除或加热处理；完好甘蔗洗净去皮切短段，称取250g，姜切片",
+      "羊肉切约3厘米块，直接放入炖锅，加1600毫升清水煮沸，撇净浮沫，不需预炒",
+      "加入甘蔗和姜，转小火加盖炖90分钟，至羊肉熟透且软烂；若仍硬则继续炖，水少时补清水",
+      "捞出全部甘蔗弃渣，再滤去汤中的碎蔗纤维，蔗渣不吞食",
+      "将过滤的汤和羊肉放回原炖锅，加盐再煮沸2分钟后分碗"
+    ],
+    "ingredients": [
+      {"name": "甘蔗", "amount": 250, "unit": "g"},
+      {"name": "羊肉", "amount": 450, "unit": "g"},
+      {"name": "姜", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 3, "unit": "g"}
+    ]
+  },
+  {
+    "name": "甘蔗马蹄水",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["甜鲜", "汤水"],
+    "minutes": 50,
+    "difficulty": "简单",
+    "servings": 4,
+    "description": "用甘蔗和荸荠煮成的家常汤水，马蹄即荸荠。甘蔗只煮味后弃渣，糖分溶出未计，不能据此判断低糖或整份热量。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "检查甘蔗，发现霉变、红芯或异味时整根丢弃，不靠削除或加热处理；完好甘蔗洗净去皮切短段，称取300g",
+      "荸荠刷净泥沙，彻底去皮并削去芽头和底部，洗净后对半切，不生吃",
+      "甘蔗和荸荠直接放入炖锅，加1200毫升清水，大火煮沸后转小火煮30分钟，至荸荠中心熟透",
+      "捞出全部甘蔗弃渣，滤去汤中碎蔗纤维，蔗渣不吞食；荸荠可连同汤水食用"
+    ],
+    "ingredients": [
+      {"name": "甘蔗", "amount": 300, "unit": "g"},
+      {"name": "荸荠", "amount": 250, "unit": "g"}
+    ]
+  },
+  {
+    "name": "甘蔗排骨汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["炖汤", "甜鲜"],
+    "minutes": 95,
+    "difficulty": "简单",
+    "servings": 4,
+    "description": "甘蔗搭配排骨和胡萝卜，直接入锅慢煮。甘蔗只煮味后弃渣，糖分溶出未计，不能据此判断低糖或整份热量。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "检查甘蔗，发现霉变、红芯或异味时整根丢弃，不靠削除或加热处理；完好甘蔗洗净去皮切短段，称取250g",
+      "排骨请商家切段，胡萝卜去皮切块，姜切片；排骨直接放入炖锅，加1500毫升清水煮沸并撇净浮沫，不需预炒",
+      "加入甘蔗和姜，小火加盖炖40分钟，再加入胡萝卜炖25分钟，至排骨熟透软烂、胡萝卜变软",
+      "捞出全部甘蔗弃渣，滤去汤中的碎蔗纤维，蔗渣不吞食",
+      "将过滤的汤、排骨和胡萝卜放回原炖锅，加盐煮沸2分钟后食用"
+    ],
+    "ingredients": [
+      {"name": "甘蔗", "amount": 250, "unit": "g"},
+      {"name": "排骨", "amount": 450, "unit": "g"},
+      {"name": "胡萝卜", "amount": 150, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 3, "unit": "g"}
+    ]
+  },
+  {
+    "name": "茨菇烧肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["下饭", "酱香"],
+    "minutes": 85,
+    "difficulty": "中等",
+    "servings": 3,
+    "description": "茨菇与五花肉同烧，茨菇粉糯、酱汁咸香。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "茨菇洗净去皮，削去硬芽和根蒂后切块；五花肉切约2厘米块，姜切片",
+      "五花肉放入炒锅，加清水没过，煮沸3分钟后捞出冲净；倒掉焯水并擦干原炒锅",
+      "原炒锅放食用油和姜，小火炒香，加入五花肉翻炒3分钟，加入酱油和白糖炒匀",
+      "加清水没过肉，煮沸后盖盖小火烧35分钟，加入茨菇再烧20至25分钟，水少时补清水",
+      "确认肉熟透软烂、茨菇中心无硬芯且完全熟透，开盖翻动收汁后出锅"
+    ],
+    "ingredients": [
+      {"name": "茨菇", "amount": 300, "unit": "g"},
+      {"name": "五花肉", "amount": 350, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 18, "unit": "g"},
+      {"name": "白糖", "amount": 5, "unit": "g"}
+    ]
+  },
+  {
+    "name": "清炒茨菇",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "清淡"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "茨菇切薄片炒焖至熟，做法简单、口感粉糯。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "茨菇洗净去皮，削去硬芽和根蒂，切约3毫米薄片后冲洗沥干；蒜切片",
+      "炒锅烧热加食用油，下蒜片炒香，再下茨菇翻炒2分钟",
+      "加100毫升清水，盖盖中小火焖8至10分钟，中途翻动，水干时补少许清水",
+      "检查茨菇中心无硬芯且完全熟透，加盐翻匀，开盖收去多余水分出锅"
+    ],
+    "ingredients": [
+      {"name": "茨菇", "amount": 300, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "茨菇焖鸡",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["下饭", "酱香"],
+    "minutes": 45,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "鸡腿肉与茨菇在炒锅中焖熟，汤汁拌饭也合适。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "鸡腿肉去骨切约2厘米块；茨菇去皮，削去硬芽和根蒂后切约1厘米厚块；姜切片",
+      "炒锅放食用油和姜炒香，加入鸡腿肉翻炒3至4分钟至表面变色",
+      "加入茨菇和酱油炒匀，加清水至食材大半高度，煮沸后盖盖小火焖20至25分钟，中途翻动",
+      "确认鸡肉中心熟透无生肉、茨菇中心无硬芯且完全熟透；未熟则加水延长焖煮",
+      "加入盐，开盖略收汁，翻匀出锅"
+    ],
+    "ingredients": [
+      {"name": "茨菇", "amount": 300, "unit": "g"},
+      {"name": "鸡腿肉", "amount": 350, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "酱油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "白萝卜炖羊肉",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["炖汤", "家常"],
+    "minutes": 130,
+    "difficulty": "简单",
+    "servings": 4,
+    "description": "羊肉和白萝卜直接在炖锅中慢煮，肉软、萝卜入味。营养为原料估算，不是成菜实测结果。",
+    "steps": [
+      "羊肉切约3厘米块，白萝卜去皮切块，姜切片，葱切段",
+      "羊肉直接放入炖锅，加1600毫升清水，煮沸后撇净浮沫，不需预炒",
+      "加入姜和葱，盖盖小火炖75分钟，加入白萝卜再炖30分钟",
+      "检查羊肉熟透且软烂、白萝卜中心变软；若羊肉仍硬则继续炖，水少时补清水",
+      "加入盐煮2分钟，分碗食用"
+    ],
+    "ingredients": [
+      {"name": "羊肉", "amount": 500, "unit": "g"},
+      {"name": "白萝卜", "amount": 400, "unit": "g"},
+      {"name": "姜", "amount": 15, "unit": "g"},
+      {"name": "葱", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 3, "unit": "g"}
+    ]
+  },
+  {
+    "name": "洋葱炒羊肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["下饭", "快手"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "羊肉薄片配洋葱同炒，调味简明、便于家常采购。营养为原料估算，不是成菜实测结果。",
+    "steps": [
+      "羊肉逆纹切约2毫米薄片，加酱油和淀粉抓匀腌10分钟；洋葱切丝，姜切丝",
+      "炒锅烧热加食用油，下姜丝炒香，加入羊肉摊开翻炒3至4分钟",
+      "加入洋葱炒3至4分钟，至洋葱变软、羊肉中心完全熟透无生肉；太干可加少许清水继续炒熟",
+      "加盐翻匀出锅，不以羊肉表面变色代替熟透判断"
+    ],
+    "ingredients": [
+      {"name": "羊肉", "amount": 300, "unit": "g"},
+      {"name": "洋葱", "amount": 200, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "荸荠炒肉片",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["下饭", "家常"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "荸荠去皮熟制后与肉片同炒，搭配简单。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "荸荠刷净泥沙，彻底去皮并削去芽头和底部，洗净切约3毫米片，不生吃；猪瘦肉切薄片，加酱油和淀粉抓匀腌10分钟，姜切丝",
+      "炒锅加清水烧开，下荸荠片煮5分钟至中心熟透，捞出沥干；倒掉水，擦干原炒锅",
+      "原炒锅加食用油，下姜丝炒香，放肉片炒散3至4分钟，至中心完全熟透",
+      "加入熟荸荠片翻炒2分钟，加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {"name": "荸荠", "amount": 250, "unit": "g"},
+      {"name": "猪瘦肉", "amount": 180, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 8, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "茭白炒肉丝",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["下饭", "快手"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "茭白切丝配猪瘦肉，炒熟后吸收少量酱汁。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "茭白剥去外壳、削去老硬部分，洗净切细丝；猪瘦肉切丝，加酱油和淀粉抓匀腌10分钟，姜切丝",
+      "炒锅加食用油烧热，下姜丝和肉丝，翻炒3至4分钟至肉丝熟透后盛出",
+      "原炒锅下茭白丝翻炒2分钟，加30毫升清水盖盖焖3分钟至熟透",
+      "倒回肉丝，加盐再翻炒1分钟，食材全部热透后出锅"
+    ],
+    "ingredients": [
+      {"name": "茭白", "amount": 300, "unit": "g"},
+      {"name": "猪瘦肉", "amount": 180, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "菱角排骨汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["炖汤", "家常"],
+    "minutes": 100,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "去壳菱角与排骨煮至软熟，汤中带有菱角的粉糯口感。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "购买正规来源的食用菱角，刷洗干净后去硬壳和内皮，也可购买新鲜去壳菱角仁，称取250g洗净，不生吃；排骨切段，姜切片",
+      "排骨直接放入炖锅，加1300毫升清水煮沸，撇净浮沫，不需预炒",
+      "加姜片，小火加盖炖30分钟，加入菱角仁继续炖35至40分钟",
+      "确认排骨熟透软烂、菱角中心熟透无硬芯，加盐再煮2分钟；未软熟时补水延长炖煮"
+    ],
+    "ingredients": [
+      {"name": "菱角", "amount": 250, "unit": "g"},
+      {"name": "排骨", "amount": 400, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 3, "unit": "g"}
+    ]
+  },
+  {
+    "name": "清炒沙葛",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "清淡"],
+    "minutes": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "沙葛块根切丝炒熟，搭配少量胡萝卜。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "选购正规来源的食用沙葛，只用去皮块根，不吃豆荚和种子；块根洗净去皮切细丝，胡萝卜去皮切丝，蒜切末",
+      "炒锅烧热加食用油，下蒜末炒香，再下胡萝卜丝翻炒2分钟",
+      "加入沙葛丝翻炒3分钟，加30毫升清水盖盖焖3至4分钟至全部熟透",
+      "开盖加盐，翻炒收去多余水分后出锅"
+    ],
+    "ingredients": [
+      {"name": "沙葛", "amount": 300, "unit": "g"},
+      {"name": "胡萝卜", "amount": 80, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "粉葛排骨汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["炖汤", "家常"],
+    "minutes": 110,
+    "difficulty": "简单",
+    "servings": 4,
+    "description": "鲜粉葛根与排骨慢煮，粉葛切小块便于煮软。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "选购正规来源的食用粉葛，仅用鲜根，洗净彻底去皮后切约2厘米块，不用葛根粉或干药材替代；排骨切段，姜切片",
+      "排骨直接放入炖锅，加1600毫升清水煮沸并撇净浮沫，不需预炒",
+      "加入粉葛和姜，盖盖小火炖80至90分钟，中途查看水量，水少时补清水",
+      "检查排骨熟透软烂、粉葛中心熟透且能轻松夹开，加盐煮2分钟；如粉葛仍硬则延长炖煮"
+    ],
+    "ingredients": [
+      {"name": "粉葛", "amount": 350, "unit": "g"},
+      {"name": "排骨", "amount": 450, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 3, "unit": "g"}
+    ]
+  },
+  {
+    "name": "清炒佛手瓜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "清淡"],
+    "minutes": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "佛手瓜切片炒熟，少量蒜末提味。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "佛手瓜洗净去皮，切开去籽，切约3毫米薄片；处理黏液时可戴手套，蒜切末",
+      "炒锅烧热加食用油，下蒜末炒香",
+      "加入佛手瓜片翻炒3分钟，再加30毫升清水，盖盖焖3至4分钟至中心熟透",
+      "开盖加盐翻匀，收去多余水分后出锅"
+    ],
+    "ingredients": [
+      {"name": "佛手瓜", "amount": 350, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "清炒藕带",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "快手"],
+    "minutes": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "新鲜藕带切段炒熟，用少量醋调味。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "购买正规来源的新鲜食用藕带，不用腌渍品替代；切去老硬部分，流水冲净孔洞泥沙后斜切段，蒜切片",
+      "炒锅加清水烧开，下藕带煮3分钟后捞出沥干；倒掉水并擦干原炒锅",
+      "原炒锅加食用油，下蒜片炒香，再下藕带翻炒3分钟至完全熟透",
+      "加入醋和盐翻炒均匀后出锅"
+    ],
+    "ingredients": [
+      {"name": "藕带", "amount": 300, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "醋", "amount": 8, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "蒜蓉炒芥蓝",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "清淡"],
+    "minutes": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "芥蓝梗叶分开下锅，炒至熟透后保留适口口感。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "芥蓝去老叶，粗梗削去老皮后斜切薄片，叶切段并与梗分开洗净沥干；蒜切末",
+      "炒锅烧热加食用油，下蒜末炒香，先下芥蓝梗翻炒2分钟",
+      "加30毫升清水，盖盖焖2分钟，再下芥蓝叶翻炒2至3分钟",
+      "确认梗叶均熟透、粗梗无硬芯，加盐翻匀出锅"
+    ],
+    "ingredients": [
+      {"name": "芥蓝", "amount": 350, "unit": "g"},
+      {"name": "蒜", "amount": 12, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "清炒儿菜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "清淡"],
+    "minutes": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "儿菜切片炒焖至熟，保留本身的蔬菜风味。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "儿菜掰开，削去根部老硬外皮，洗净切约3毫米薄片；蒜切片",
+      "炒锅加食用油烧热，下蒜片炒香，加入儿菜翻炒3分钟",
+      "加40毫升清水，盖盖中小火焖3至4分钟，至儿菜中心熟透、能轻松夹断",
+      "开盖加盐翻匀，收去多余水分后出锅"
+    ],
+    "ingredients": [
+      {"name": "儿菜", "amount": 350, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "清炒红菜苔",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "快手"],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "红菜苔梗叶分炒，蒜香与菜香相配。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "红菜苔去掉老硬根部和坏叶，较粗菜梗削去老皮后切薄段，梗叶分开洗净沥干；蒜切片",
+      "炒锅烧热加食用油，下蒜片炒香，再下菜梗翻炒2分钟",
+      "加入菜叶和30毫升清水，盖盖焖2分钟，再开盖翻炒1至2分钟至梗叶完全熟透",
+      "加盐翻匀出锅"
+    ],
+    "ingredients": [
+      {"name": "红菜苔", "amount": 350, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "蒜蓉炒菜心",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "快手"],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "菜心洗净切段，用蒜末同炒，适合日常配餐。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "菜心去老根和坏叶，粗梗纵向剖开后切段，梗叶分开洗净沥干；蒜切末",
+      "炒锅烧热加食用油，下蒜末炒香，先下菜梗炒2分钟",
+      "加入菜叶和30毫升清水，盖盖焖2分钟，开盖再翻炒1至2分钟至菜梗熟透",
+      "加入盐翻匀出锅"
+    ],
+    "ingredients": [
+      {"name": "菜心", "amount": 350, "unit": "g"},
+      {"name": "蒜", "amount": 12, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "鱼腥草炒肉丝",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["下饭", "家常"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "食用鱼腥草嫩根茎与肉丝同炒，具有自身鲜明气味。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "只用正规来源的栽培食用鱼腥草嫩根茎，不自行野采；去须根和老硬部分，反复冲净泥沙后切短段，蒜切片",
+      "猪瘦肉切丝，加酱油和淀粉抓匀腌10分钟",
+      "炒锅放食用油烧热，下蒜片和肉丝翻炒3至4分钟至肉丝完全熟透",
+      "加入鱼腥草翻炒2分钟，加30毫升清水盖盖焖3分钟至根茎熟透",
+      "加盐翻匀，开盖略收水分后出锅"
+    ],
+    "ingredients": [
+      {"name": "鱼腥草", "amount": 180, "unit": "g"},
+      {"name": "猪瘦肉", "amount": 180, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 8, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "木耳菜豆腐汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["素菜", "汤水"],
+    "minutes": 20,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "木耳菜与豆腐直接煮汤，叶片软滑、做法简明。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "购买正规来源的栽培食用木耳菜，去老梗和坏叶，洗净切段；豆腐切约2厘米块，姜切片",
+      "炖锅加900毫升清水和姜片直接煮沸，放入豆腐，小火煮5分钟，不需预炒",
+      "加入木耳菜，再煮4至5分钟至梗叶完全熟透",
+      "加入盐和食用油，轻轻搅匀，再煮沸1分钟后分碗"
+    ],
+    "ingredients": [
+      {"name": "木耳菜", "amount": 250, "unit": "g"},
+      {"name": "豆腐", "amount": 250, "unit": "g"},
+      {"name": "姜", "amount": 5, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"},
+      {"name": "食用油", "amount": 5, "unit": "g"}
+    ]
+  },
+  {
+    "name": "清炒豌豆苗",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "快手"],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "豌豆苗摘去老梗后炒熟，少量蒜末调味。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "购买正规来源的栽培食用豌豆苗，去根和老硬茎，洗净沥干，过长的切段；蒜切末",
+      "炒锅烧热加食用油，下蒜末炒香",
+      "下豌豆苗翻炒2分钟，加20毫升清水，盖盖焖1分钟",
+      "开盖再翻炒1至2分钟，确认茎叶全部熟透后加盐炒匀出锅"
+    ],
+    "ingredients": [
+      {"name": "豌豆苗", "amount": 300, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "清炒冰菜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "快手"],
+    "minutes": 15,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "冰菜采用熟炒做法，去老梗后配蒜片炒匀。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "只用正规来源的栽培食用冰菜，不自行野采；去老梗和坏叶，流水洗净后沥干，粗嫩茎纵向切开，蒜切片",
+      "炒锅烧热加食用油，下蒜片炒香",
+      "加入冰菜翻炒2分钟，加20毫升清水，盖盖焖1分钟",
+      "开盖再翻炒1至2分钟，至茎叶完全熟透，加入盐翻匀后出锅"
+    ],
+    "ingredients": [
+      {"name": "冰菜", "amount": 300, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "鲜百合蒸南瓜",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "蒸菜"],
+    "minutes": 35,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "鲜百合与南瓜分时入蒸锅，蒸至软熟后直接食用。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "购买正规来源的食用鲜百合，不用观赏百合；掰开鳞片，去坏瓣和芯，逐瓣洗净沥干，南瓜去皮去籽切约1厘米厚片",
+      "南瓜平铺在耐热浅盘内；蒸锅加足清水烧开，放入南瓜盘，盖盖蒸10分钟",
+      "开盖时避开蒸汽，将鲜百合均匀铺在南瓜上，再蒸10至12分钟",
+      "确认南瓜和百合中心均熟透、能轻松夹断后取出，不另用锅浇热油"
+    ],
+    "ingredients": [
+      {"name": "鲜百合", "amount": 150, "unit": "g"},
+      {"name": "南瓜", "amount": 350, "unit": "g"}
+    ]
+  },
+  {
+    "name": "芡实小米粥",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["粥", "主食"],
+    "minutes": 330,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "干芡实泡发后与小米同煮，配方芡实40g为泡发前干重，总用时含泡发。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "选购去壳食用干芡实，称取泡发前干重40g，洗净加足清水冷藏浸泡4小时，倒掉泡发水后冲洗；如包装要求更久则按其说明泡发",
+      "小米淘洗，与泡发芡实一起放入电饭煲，加1000毫升清水，水位不超过电饭煲煮粥上限",
+      "选择煮粥程序煮约70至80分钟，使用有煮粥功能且容量足够的电饭煲，勿用煮饭程序代替",
+      "程序结束后检查芡实中心无硬芯、能轻松压碎；未软熟则补适量清水继续煮粥，熟后搅匀分碗"
+    ],
+    "ingredients": [
+      {"name": "芡实", "amount": 40, "unit": "g"},
+      {"name": "小米", "amount": 80, "unit": "g"}
+    ]
+  },
+  {
+    "name": "莲子大米粥",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["粥", "主食"],
+    "minutes": 200,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "去芯干莲子泡发后与大米煮粥，配方莲子50g为泡发前干重，总用时含泡发。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "选购去壳去芯的食用干莲子，称取泡发前干重50g，洗净加清水冷藏浸泡2小时，检查并去掉残留莲芯，倒掉泡发水后冲洗",
+      "大米淘洗，与泡发莲子放入电饭煲，加1000毫升清水，水位不超过电饭煲煮粥上限",
+      "选择煮粥程序煮约60至70分钟，使用有煮粥功能且容量足够的电饭煲，勿用煮饭程序代替",
+      "检查莲子中心无硬芯且软熟、大米煮开花；如未软熟则补适量清水继续煮粥，搅匀后分碗"
+    ],
+    "ingredients": [
+      {"name": "莲子", "amount": 50, "unit": "g"},
+      {"name": "大米", "amount": 80, "unit": "g"}
+    ]
+  },
+  {
+    "name": "姬松茸鸡汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["炖汤", "菌菇"],
+    "minutes": 115,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "干姬松茸泡发后与鸡腿肉直接煮汤，配方姬松茸20g为泡发前干重，总用时含泡发。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "购买正规来源的食用干姬松茸，称取泡发前干重20g；冲洗后加清水泡约30分钟至柔软，按包装说明调整时间，倒掉泡发水、去硬蒂并洗净泥沙",
+      "鸡腿肉去骨切约3厘米块，姜切片；鸡肉直接放入炖锅，加1200毫升清水煮沸，撇净浮沫，不需预炒",
+      "加入姬松茸和姜，盖盖小火炖60至70分钟，水少时补清水",
+      "确认鸡肉中心熟透、菌菇完全软熟，加盐再煮2分钟后食用"
+    ],
+    "ingredients": [
+      {"name": "姬松茸", "amount": 20, "unit": "g"},
+      {"name": "鸡腿肉", "amount": 400, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "茶树菇排骨汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["炖汤", "菌菇"],
+    "minutes": 145,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "干茶树菇泡发后和排骨慢煮，配方茶树菇30g为泡发前干重，总用时含泡发。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "购买正规来源的食用干茶树菇，称取泡发前干重30g；冲洗后加清水泡约60分钟至柔软，按包装说明调整时间，倒掉泡发水并去掉硬根老梗，洗净切段",
+      "排骨切段，姜切片；排骨直接放入炖锅，加1300毫升清水煮沸并撇净浮沫，不需预炒",
+      "加入茶树菇和姜，小火加盖炖60至70分钟，水少时补清水",
+      "确认排骨熟透软烂、茶树菇完全熟透，加入盐再煮2分钟；菇梗仍硬时继续煮软"
+    ],
+    "ingredients": [
+      {"name": "茶树菇", "amount": 30, "unit": "g"},
+      {"name": "排骨", "amount": 400, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 3, "unit": "g"}
+    ]
+  },
+  {
+    "name": "海鲜菇炒鸡蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["菌菇", "家常"],
+    "minutes": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "海鲜菇是食用菌菇，与鸡蛋分炒后合锅，不含额外海鲜配料。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "购买正规来源的栽培食用海鲜菇，去根部后洗净切段；鸡蛋打散，葱切末",
+      "炒锅烧热，先放一半食用油，倒入蛋液炒至完全凝固后盛出",
+      "原炒锅放剩余食用油，下海鲜菇翻炒2分钟，加40毫升清水盖盖焖5分钟至菌菇熟透",
+      "倒回鸡蛋，加入盐和葱末，再翻炒1至2分钟至全部热透后出锅"
+    ],
+    "ingredients": [
+      {"name": "海鲜菇", "amount": 250, "unit": "g"},
+      {"name": "鸡蛋", "amount": 150, "unit": "g"},
+      {"name": "葱", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "杏鲍菇炒青椒",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["素菜", "菌菇"],
+    "minutes": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "杏鲍菇切薄片炒熟，配青椒和少量酱油。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "购买正规来源的栽培食用杏鲍菇，去老硬根部，洗净切约3毫米片；青椒去蒂去籽切片，蒜切片",
+      "炒锅烧热加食用油，下蒜片炒香，加入杏鲍菇翻炒3分钟",
+      "加入青椒和40毫升清水，盖盖中小火焖4至5分钟，至杏鲍菇和青椒完全熟透",
+      "开盖加入酱油和盐，翻炒收去多余水分后出锅"
+    ],
+    "ingredients": [
+      {"name": "杏鲍菇", "amount": 300, "unit": "g"},
+      {"name": "青椒", "amount": 100, "unit": "g"},
+      {"name": "蒜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "酱油", "amount": 8, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "芥菜豆腐汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["素菜", "汤水"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "新鲜芥菜与豆腐直接煮汤，不使用腌制芥菜。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "选购新鲜食用芥菜，去老梗和坏叶，洗净后将梗切薄片、叶切段；豆腐切块，姜切丝",
+      "炖锅加900毫升清水和姜直接煮沸，放入豆腐及芥菜梗，小火煮5分钟，不需预炒",
+      "加入芥菜叶再煮4至5分钟，至梗叶完全熟透",
+      "加入盐和食用油，轻轻搅匀，再煮沸1分钟后分碗"
+    ],
+    "ingredients": [
+      {"name": "芥菜", "amount": 300, "unit": "g"},
+      {"name": "豆腐", "amount": 250, "unit": "g"},
+      {"name": "姜", "amount": 5, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"},
+      {"name": "食用油", "amount": 5, "unit": "g"}
+    ]
+  },
+  {
+    "name": "荠菜炒鸡蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["家常", "快手"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "栽培食用荠菜焯后切碎，与鸡蛋同炒至熟。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "只用正规来源的栽培食用荠菜，不自行野采；去根和坏叶，反复冲净叶间泥沙，鸡蛋打散",
+      "炒锅加清水烧开，放入荠菜焯2分钟，捞出沥干并切碎；倒掉焯水，擦干原炒锅",
+      "荠菜碎、蛋液和盐混合拌匀；原炒锅加食用油烧热后倒入混合物",
+      "中火翻炒3至4分钟至鸡蛋全部凝固且荠菜熟透，无流动蛋液后出锅"
+    ],
+    "ingredients": [
+      {"name": "荠菜", "amount": 200, "unit": "g"},
+      {"name": "鸡蛋", "amount": 150, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "香椿炒鸡蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["家常", "快手"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "食用香椿嫩芽先焯水，再与鸡蛋炒熟，焯水和炒制共用同一炒锅。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "只用正规来源的栽培食用香椿嫩芽，不自行野采；去老硬梗和坏叶后洗净，鸡蛋打散",
+      "炒锅加足清水烧至沸腾，下香椿，待水恢复沸腾后继续焯1至2分钟，捞出沥干切碎，不省略焯水",
+      "倒掉焯水并擦干原炒锅，将香椿碎、蛋液和盐拌匀",
+      "原炒锅加入食用油烧热，倒入混合蛋液，中火翻炒3至4分钟至鸡蛋完全凝固、香椿熟透后出锅"
+    ],
+    "ingredients": [
+      {"name": "香椿", "amount": 100, "unit": "g"},
+      {"name": "鸡蛋", "amount": 150, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ]
+  },
+  {
+    "name": "紫苏焖鸡",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["下饭", "家常"],
+    "minutes": 40,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "紫苏叶加入鸡腿肉中稍焖，保留紫苏自身香气。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "只用正规来源的栽培食用紫苏，不自行野采；去老梗和坏叶，洗净后切粗丝；鸡腿肉去骨切约2厘米块，姜切片",
+      "炒锅烧热加食用油，下姜片炒香，加入鸡腿肉翻炒3至4分钟至表面变色",
+      "加入酱油和250毫升清水，煮沸后盖盖小火焖15至20分钟，水少时补清水",
+      "确认鸡肉中心完全熟透无生肉后，加入紫苏和盐，再焖3分钟至紫苏熟透",
+      "开盖翻匀略收汁后出锅，全程使用同一炒锅"
+    ],
+    "ingredients": [
+      {"name": "紫苏", "amount": 30, "unit": "g"},
+      {"name": "鸡腿肉", "amount": 450, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "酱油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "芥蓝炒牛肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["下饭", "家常"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "芥蓝与牛肉分炒后合锅，梗切薄片更容易熟透。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "牛肉逆纹切约2毫米薄片，用酱油和淀粉抓匀腌10分钟；芥蓝去老叶、粗梗削皮切薄片，叶切段，姜切丝",
+      "炒锅加一半食用油烧热，下姜丝和牛肉翻炒3至4分钟，至肉片中心完全熟透后盛出",
+      "原炒锅加入剩余食用油，先下芥蓝梗炒2分钟，加30毫升清水盖盖焖2分钟",
+      "加入芥蓝叶翻炒2至3分钟至梗叶熟透，倒回牛肉，加盐再炒1分钟后出锅"
+    ],
+    "ingredients": [
+      {"name": "芥蓝", "amount": 250, "unit": "g"},
+      {"name": "牛肉", "amount": 250, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "杏鲍菇炒羊肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["下饭", "菌菇"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "羊肉薄片和杏鲍菇分炒后合锅，适合日常搭配米饭。部分食材营养待核验，数值仅为已知食材小计。",
+    "steps": [
+      "羊肉逆纹切约2毫米薄片，加酱油和淀粉抓匀腌10分钟；购买正规来源的栽培食用杏鲍菇，去老硬根部，洗净切约3毫米片，姜切丝",
+      "炒锅烧热加一半食用油，下姜丝和羊肉翻炒4至5分钟至肉片中心完全熟透后盛出",
+      "原炒锅加入剩余食用油，下杏鲍菇翻炒3分钟，加40毫升清水盖盖焖4至5分钟至菌菇完全熟透",
+      "倒回羊肉，加盐再翻炒1至2分钟，全部热透后出锅"
+    ],
+    "ingredients": [
+      {"name": "杏鲍菇", "amount": 250, "unit": "g"},
+      {"name": "羊肉", "amount": 250, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ]
+  },
+  {
+    "name": "鸡胸肉炒西葫芦",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["荤素搭配", "炒菜"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "鸡胸肉薄片与西葫芦分炒后合锅的家庭做法，鸡肉按去骨可食净重录入。",
+    "steps": [
+      "鸡胸肉取去皮去骨净肉250克，切约3毫米薄片，加酱油、淀粉和15毫升饮用水抓匀，冷藏腌10分钟；西葫芦去蒂后称净重300克切片，姜按去皮前重量称取后切丝。",
+      "炒锅烧热，倒入一半食用油，下姜丝和鸡肉，中火翻炒4至5分钟，至最厚肉片中心达到75℃后盛出。",
+      "同一炒锅加入剩余食用油，放入西葫芦炒2分钟，加30毫升饮用水，盖盖焖3至4分钟至熟软。",
+      "倒回鸡肉，加盐翻炒1至2分钟至全部热透，装盘食用。"
+    ],
+    "ingredients": [
+      {"name": "鸡胸肉", "amount": 250, "unit": "g"},
+      {"name": "西葫芦", "amount": 300, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "香菇蒸鸡胸肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蒸菜", "菌菇"],
+    "minutes": 45,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "鲜香菇和鸡胸肉平铺蒸熟的家庭示例，香菇为鲜品而非干菇。",
+    "steps": [
+      "鲜香菇按去根前重量称取200克，洗净去老根切片；鸡胸肉取去皮去骨净肉300克，切约1厘米小块；姜按去皮前重量称取后切丝。",
+      "鸡肉加酱油、料酒、淀粉、食用油、姜丝和20毫升饮用水拌匀，冷藏腌10分钟，再拌入香菇，平铺在耐热浅盘内，厚度不超过3厘米。",
+      "蒸锅加入1200毫升饮用水烧开，放入菜盘，盖盖中大火蒸18至20分钟，注意锅内水量，防止烧干。",
+      "用食品温度计检查最厚鸡肉中心达到75℃，未达到则继续蒸至达标；将盘内汁水与鸡肉拌匀后上桌。"
+    ],
+    "ingredients": [
+      {"name": "香菇", "amount": 200, "unit": "g"},
+      {"name": "鸡胸肉", "amount": 300, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 12, "unit": "g"},
+      {"name": "料酒", "amount": 8, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 6, "unit": "g"}
+    ],
+    "cookware": ["蒸锅"]
+  },
+  {
+    "name": "番茄炒牛肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["荤素搭配", "炒菜"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "采用牛肉薄片快炒后与番茄合锅，不采用牛腩长时间炖煮的做法。",
+    "steps": [
+      "牛肉取可食净肉250克，逆纹切约2毫米薄片，加一半酱油、淀粉和15毫升饮用水抓匀，冷藏腌10分钟；番茄按去蒂前重量称取350克，洗净去蒂切块，姜按去皮前重量称取后切丝。",
+      "炒锅放一半食用油烧热，下姜丝和牛肉翻炒4至5分钟，至肉片中心完全熟透后盛出，不保留生肉夹心。",
+      "同一炒锅放剩余食用油，下番茄炒3分钟，加入50毫升饮用水和剩余酱油，盖盖煮3分钟至番茄出汁。",
+      "倒回熟牛肉，加盐再翻炒1至2分钟至全部热透，收至略带汤汁后出锅。"
+    ],
+    "ingredients": [
+      {"name": "番茄", "amount": 350, "unit": "g"},
+      {"name": "牛肉", "amount": 250, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "芹菜炒牛肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["荤素搭配", "炒菜"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "芹菜茎和牛肉薄片搭配的家庭炒菜，芹菜按去老筋后的可食净重录入。",
+    "steps": [
+      "牛肉取净肉250克，逆纹切约2毫米薄片，加入酱油、淀粉和15毫升饮用水抓匀，冷藏腌10分钟；芹菜去老根老筋后称净重250克，洗净斜切段，姜按去皮前重量称取后切丝。",
+      "炒锅烧热放一半食用油，下姜丝和牛肉翻炒4至5分钟至肉片中心完全熟透，盛入干净盘中。",
+      "同一炒锅放剩余食用油，下芹菜翻炒2分钟，加30毫升饮用水，盖盖焖3分钟至菜茎熟透。",
+      "倒回牛肉，加盐再翻炒1至2分钟，待水分略收、全部热透后出锅。"
+    ],
+    "ingredients": [
+      {"name": "芹菜", "amount": 250, "unit": "g"},
+      {"name": "牛肉", "amount": 250, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "荷兰豆炒虾仁",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["海鲜", "荤素搭配"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "荷兰豆先在炒锅中煮熟，再与虾仁合炒，不以保持生脆代替充分加热。",
+    "steps": [
+      "荷兰豆去蒂去筋后称净重250克，洗净；虾仁使用去壳去虾线净料250克；蒜按去皮前重量称取后剁碎。",
+      "炒锅加入1000毫升饮用水烧开，下荷兰豆，水重新沸腾后煮5至6分钟至完全熟透、无生豆味，捞出沥水，倒掉锅中水。",
+      "同一炒锅擦干，放食用油和蒜末炒香，下虾仁翻炒3至4分钟，加30毫升饮用水焖2分钟，至虾肉内外不透明、中心熟透。",
+      "倒入煮熟的荷兰豆，加盐翻炒1至2分钟至全部热透；荷兰豆若仍有硬生芯，加20毫升饮用水继续焖熟再出锅。"
+    ],
+    "ingredients": [
+      {"name": "荷兰豆", "amount": 250, "unit": "g"},
+      {"name": "虾仁", "amount": 250, "unit": "g"},
+      {"name": "蒜", "amount": 12, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "蒜蓉粉丝蒸虾仁",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蒸菜", "海鲜"],
+    "minutes": 65,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "粉丝以干重录入，泡软后与去壳虾仁同蒸，盘中保留适量水使粉丝熟透。",
+    "steps": [
+      "干粉丝称60克，放入600毫升饮用水中，在4℃以下冷藏浸泡30分钟至柔软，沥水剪短；不使用泡发后重量代替干重。",
+      "虾仁取去壳去虾线净料300克；蒜按去皮前重量称取后剁末，与酱油、食用油和100毫升饮用水拌成汁。",
+      "耐热浅盘铺粉丝，单层摆上虾仁，均匀浇汁；蒸锅加入1200毫升饮用水烧开，上锅盖盖中大火蒸15至18分钟，期间确保锅内有水。",
+      "检查虾仁内外不透明、最厚处完全熟透，粉丝柔软无硬芯；如仍有硬芯或生虾，续蒸至熟后将盘汁拌匀食用。"
+    ],
+    "ingredients": [
+      {"name": "虾仁", "amount": 300, "unit": "g"},
+      {"name": "粉丝", "amount": 60, "unit": "g"},
+      {"name": "蒜", "amount": 25, "unit": "g"},
+      {"name": "酱油", "amount": 12, "unit": "g"},
+      {"name": "食用油", "amount": 8, "unit": "g"}
+    ],
+    "cookware": ["蒸锅"]
+  },
+  {
+    "name": "家常炖草鱼",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["炖菜", "鱼类"],
+    "minutes": 60,
+    "difficulty": "中等",
+    "servings": 4,
+    "description": "草鱼按整鱼处理前1200克录入并沿用原库食部率，不把鱼段净重作为整鱼重量。",
+    "steps": [
+      "先称整条草鱼1200克，再去鳞、鳃和内脏，洗净腹腔血污，切约3厘米厚鱼段，沥干；葱姜蒜按去根去皮前重量称取，处理后切段、片。",
+      "炒锅烧热加食用油，将鱼段分批两面各煎2分钟后放回锅中，下葱姜蒜煸香。",
+      "加入酱油、料酒、白糖和700毫升饮用水，煮沸后盖盖，中小火保持微沸炖25至30分钟，中途轻晃锅防粘底。",
+      "检查最厚鱼段近骨处熟透、鱼肉不透明且易分离，未熟则继续炖；加盐开盖收汁3至5分钟，食用时仔细剔除鱼刺。"
+    ],
+    "ingredients": [
+      {"name": "草鱼", "amount": 1200, "unit": "g"},
+      {"name": "葱", "amount": 25, "unit": "g"},
+      {"name": "姜", "amount": 15, "unit": "g"},
+      {"name": "蒜", "amount": 20, "unit": "g"},
+      {"name": "食用油", "amount": 20, "unit": "g"},
+      {"name": "酱油", "amount": 20, "unit": "g"},
+      {"name": "料酒", "amount": 15, "unit": "g"},
+      {"name": "白糖", "amount": 5, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "清蒸鳕鱼",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蒸菜", "鱼类"],
+    "minutes": 35,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "使用新鲜去骨鳕鱼可食净肉的家庭清蒸做法，重量不包含鱼骨等不可食部分。",
+    "steps": [
+      "选购新鲜冷藏鳕鱼净肉，检查并去除残刺，称可食净重400克，分成厚度不超过2厘米的鱼块；葱姜按去根去皮前重量称取后切丝。",
+      "将鳕鱼放在耐热浅盘中，加料酒、姜丝和一半葱丝，淋酱油及食用油，放置5分钟。",
+      "蒸锅加入1200毫升饮用水烧开，放入鱼盘盖盖，中大火蒸12至15分钟，至最厚鱼块中心熟透、肉质不透明并可轻松分层，必要时延长蒸制。",
+      "放入剩余葱丝再蒸1分钟后出锅，拌盘汁食用，食用时留意残刺。"
+    ],
+    "ingredients": [
+      {"name": "鳕鱼", "amount": 400, "unit": "g"},
+      {"name": "葱", "amount": 20, "unit": "g"},
+      {"name": "姜", "amount": 12, "unit": "g"},
+      {"name": "料酒", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 5, "unit": "g"}
+    ],
+    "cookware": ["蒸锅"]
+  },
+  {
+    "name": "葱烧大黄花鱼",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["鱼类", "下饭"],
+    "minutes": 40,
+    "difficulty": "中等",
+    "servings": 3,
+    "description": "以去骨大黄花鱼净肉配葱段煎烧，食材重量不包含鱼头、内脏和鱼骨。",
+    "steps": [
+      "大黄花鱼使用已去头、去内脏及去骨的可食净肉400克，检查残刺，切约2厘米厚块并吸干表面水分；葱姜按去根去皮前重量称取后切段、片。",
+      "炒锅放食用油烧热，下鱼块，两面各煎2分钟后轻推到锅边，下葱白和姜片煸香。",
+      "加入酱油、料酒、白糖和250毫升饮用水，煮开后盖盖，小火保持微沸烧12至15分钟，至鱼肉中心完全熟透。",
+      "加入葱绿，开盖再烧2至3分钟，轻晃锅使鱼块挂汁后出锅，食用时仍注意残留细刺。"
+    ],
+    "ingredients": [
+      {"name": "大黄花鱼", "amount": 400, "unit": "g"},
+      {"name": "葱", "amount": 60, "unit": "g"},
+      {"name": "姜", "amount": 12, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "酱油", "amount": 15, "unit": "g"},
+      {"name": "料酒", "amount": 10, "unit": "g"},
+      {"name": "白糖", "amount": 4, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "青椒炒鱿鱼",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["海鲜", "炒菜"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "使用去内脏、软骨等不可食部分后的鲜鱿鱼净料，焯煮与翻炒共用同一炒锅。",
+    "steps": [
+      "鱿鱼去内脏、眼、喙和软骨后称净重300克，切宽条；青椒按去蒂去籽前重量称取200克，洗净去蒂去籽切块，姜蒜按去皮前重量称取后切片。",
+      "炒锅加入1000毫升饮用水烧开，下鱿鱼条，重新沸腾后煮2至3分钟至内外不透明，捞出沥干并倒掉锅中水。",
+      "同一炒锅擦干加食用油，下姜蒜炒香，放青椒炒2分钟，加30毫升饮用水焖2分钟。",
+      "倒入鱿鱼，加酱油、料酒和盐，翻炒2至3分钟至鱿鱼最厚处完全熟透后出锅，不保留半生状态。"
+    ],
+    "ingredients": [
+      {"name": "鱿鱼", "amount": 300, "unit": "g"},
+      {"name": "青椒", "amount": 200, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "蒜", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "酱油", "amount": 8, "unit": "g"},
+      {"name": "料酒", "amount": 8, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "蛤蜊豆腐汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["海鲜", "豆制品"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "使用正规来源的去壳蛤蜊可食净肉煮汤，200克为肉重而非带壳重量。",
+    "steps": [
+      "取新鲜、冷藏保存的去壳蛤蜊净肉200克，剔除残壳、冲去泥沙；豆腐切约2厘米块，姜葱按去皮去根前重量称取后切丝、末。",
+      "炖锅加入800毫升饮用水和姜丝，煮开后下豆腐，小火保持微沸煮5分钟。",
+      "加入蛤蜊肉，煮至重新沸腾后继续煮5至8分钟，确保蛤蜊内外完全熟透，不以短暂烫热代替熟煮。",
+      "加入盐、食用油和葱末，再煮1分钟后盛出；贝肉如有异味或黏滑应弃用，不生食。"
+    ],
+    "ingredients": [
+      {"name": "蛤蜊", "amount": 200, "unit": "g"},
+      {"name": "豆腐", "amount": 300, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "葱", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"},
+      {"name": "食用油", "amount": 5, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "蒜蓉粉丝蒸扇贝",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蒸菜", "海鲜"],
+    "minutes": 65,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "以去壳、去内脏后的扇贝净肉铺在耐热盘中蒸制，不用整只带壳扇贝重量估算。",
+    "steps": [
+      "干粉丝称60克，放入600毫升饮用水，在4℃以下冷藏浸泡30分钟至柔软，沥干剪短；蒜按去皮前重量称取后剁末。",
+      "扇贝取正规来源的新鲜去壳可食净肉250克，去除残壳和不可食内脏，洗净沥干；蒜末加酱油、食用油和100毫升饮用水拌匀。",
+      "粉丝铺在耐热浅盘底部，扇贝肉单层摆在上面并浇蒜汁；蒸锅加入1200毫升饮用水烧开，放入盘子，盖盖中大火蒸15至18分钟。",
+      "确认最厚扇贝肉内外不透明且中心完全熟透、粉丝无硬芯，未熟则继续蒸；拌匀盘汁后食用，不生食或只将贝肉表面烫熟。"
+    ],
+    "ingredients": [
+      {"name": "扇贝", "amount": 250, "unit": "g"},
+      {"name": "粉丝", "amount": 60, "unit": "g"},
+      {"name": "蒜", "amount": 25, "unit": "g"},
+      {"name": "酱油", "amount": 12, "unit": "g"},
+      {"name": "食用油", "amount": 8, "unit": "g"}
+    ],
+    "cookware": ["蒸锅"]
+  },
+  {
+    "name": "河蟹肉蒸蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蒸菜", "蛋类"],
+    "minutes": 35,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "以已拆出的熟河蟹肉蒸蛋，河蟹120克指可食蟹肉净重，不是带壳蟹重；属于原料估算的家庭示例。",
+    "steps": [
+      "取正规来源、用鲜活河蟹充分煮熟后拆出的熟蟹肉120克，挑净碎壳，使用前保持4℃以下冷藏；不使用死河蟹或生蟹肉。鸡蛋带壳称180克后打入碗中，弃壳打散；葱按去根前重量称取后切末。",
+      "蛋液加入盐和210毫升饮用水搅匀，撇去浮沫，拌入熟蟹肉，倒入耐热浅碗，液面深度不超过3厘米，用耐热盘盖住碗口防滴水。",
+      "蒸锅加入1200毫升饮用水烧开，放入蛋碗，盖盖中火蒸18至20分钟，至蛋液完全凝固，中心温度达到75℃，未达标继续蒸。",
+      "撒葱末再蒸1分钟，取出后淋酱油及食用油，趁热食用；全程按已备好熟蟹肉操作，不包含另行处理整蟹。"
+    ],
+    "ingredients": [
+      {"name": "河蟹", "amount": 120, "unit": "g"},
+      {"name": "鸡蛋", "amount": 180, "unit": "g"},
+      {"name": "葱", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"},
+      {"name": "酱油", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 3, "unit": "g"}
+    ],
+    "cookware": ["蒸锅"]
+  },
+  {
+    "name": "冬瓜虾皮汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["家常汤", "海鲜"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "冬瓜与少量干虾皮煮成的家常汤，虾皮按干重计量，咸度随商品不同而变化。",
+    "steps": [
+      "冬瓜去皮去籽后称净重400克，切约5毫米片；干虾皮称10克，快速冲洗沥干；姜葱按去皮去根前重量称取后切丝、末。",
+      "炖锅放食用油，小火下姜丝和虾皮翻炒约1分钟，加入800毫升饮用水煮开。",
+      "下冬瓜片，盖盖小火保持微沸煮12至15分钟，至冬瓜熟软、虾皮充分煮透。",
+      "加入盐和葱末，再煮1分钟后盛出，不另加未列出的调味料。"
+    ],
+    "ingredients": [
+      {"name": "冬瓜", "amount": 400, "unit": "g"},
+      {"name": "虾皮", "amount": 10, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "葱", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 5, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "芋头烧鸭",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["炖菜", "荤素搭配"],
+    "minutes": 90,
+    "difficulty": "中等",
+    "servings": 3,
+    "description": "使用去皮去骨鸭胸净肉与芋头烧制，鸭肉形态按原库鸭胸肉口径，不以带骨鸭块计重。",
+    "steps": [
+      "鸭肉取去皮去骨鸭胸净肉400克，切约2厘米块；芋头戴手套去皮后称净重350克，切块；姜葱按去皮去根前重量称取后切片、段。",
+      "炖锅放鸭肉和1000毫升饮用水，煮开后焯3分钟，捞出鸭肉，用饮用水冲去浮沫，弃焯水并洗净炖锅。",
+      "同一炖锅擦干放食用油，下姜葱及鸭肉翻炒3分钟，加入酱油、料酒、白糖和600毫升饮用水，煮开后盖盖小火炖35分钟。",
+      "加入芋头和盐，继续微沸炖20至25分钟，至芋头无硬芯、可用筷子轻松穿透，最厚鸭肉中心达到75℃；中途若水量不足，补100毫升饮用水并重新煮沸。",
+      "开盖小火收汁3至5分钟，轻推锅底防粘，确保芋头完全熟透后出锅。"
+    ],
+    "ingredients": [
+      {"name": "芋头", "amount": 350, "unit": "g"},
+      {"name": "鸭肉", "amount": 400, "unit": "g"},
+      {"name": "姜", "amount": 15, "unit": "g"},
+      {"name": "葱", "amount": 20, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "酱油", "amount": 15, "unit": "g"},
+      {"name": "料酒", "amount": 10, "unit": "g"},
+      {"name": "白糖", "amount": 3, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "花生炖猪蹄",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["炖菜", "花生"],
+    "minutes": 390,
+    "difficulty": "中等",
+    "servings": 4,
+    "description": "生花生仁与已去骨猪蹄净料慢炖，时间包含4小时冷藏浸泡，不以带骨猪蹄整重计量。",
+    "steps": [
+      "生花生仁按干重称60克，洗净后加400毫升饮用水，在4℃以下冷藏浸泡4小时，沥去泡水；猪蹄使用生的去骨可食净料500克，切约3厘米块，姜按去皮前重量称取后切片。",
+      "炖锅放入猪蹄和1200毫升饮用水，煮开后焯5分钟，捞出冲净浮沫，弃水并洗净同一炖锅。",
+      "将猪蹄、花生仁、姜片、八角、酱油、料酒和1000毫升饮用水放回炖锅，煮开后盖盖，小火保持微沸炖100至120分钟。",
+      "每隔30分钟翻动检查，水不足时每次补100毫升饮用水并煮沸，直至猪蹄软烂、花生无硬芯且充分熟透；加盐再煮5分钟，捞出八角后食用。"
+    ],
+    "ingredients": [
+      {"name": "花生", "amount": 60, "unit": "g"},
+      {"name": "猪蹄", "amount": 500, "unit": "g"},
+      {"name": "姜", "amount": 15, "unit": "g"},
+      {"name": "八角", "amount": 2, "unit": "g"},
+      {"name": "酱油", "amount": 15, "unit": "g"},
+      {"name": "料酒", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "红烧鸡爪",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["红烧", "下饭"],
+    "minutes": 75,
+    "difficulty": "中等",
+    "servings": 3,
+    "description": "家庭红烧示例使用未调味的生去骨鸡爪净料，350克不含趾甲和骨头。",
+    "steps": [
+      "取正规来源、未调味的生去骨鸡爪净料350克，检查并去净残骨和趾甲；姜葱按去皮去根前重量称取后切片、段。",
+      "炖锅放鸡爪和1000毫升饮用水，煮开后焯3分钟，捞出用饮用水冲去浮沫，弃水并洗净同一炖锅。",
+      "炖锅擦干加食用油，下姜葱煸香，放回鸡爪，加酱油、料酒、白糖、八角及600毫升饮用水，煮开后盖盖小火微沸炖40至45分钟。",
+      "检查鸡爪厚实处中心达到75℃且软熟，未达标则继续炖；捞出八角，开盖收汁5分钟，中途翻动防粘，不收至干锅。"
+    ],
+    "ingredients": [
+      {"name": "鸡爪", "amount": 350, "unit": "g"},
+      {"name": "姜", "amount": 12, "unit": "g"},
+      {"name": "葱", "amount": 20, "unit": "g"},
+      {"name": "食用油", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 18, "unit": "g"},
+      {"name": "料酒", "amount": 10, "unit": "g"},
+      {"name": "白糖", "amount": 6, "unit": "g"},
+      {"name": "八角", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "菠菜猪肝汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["家常汤", "荤素搭配"],
+    "minutes": 35,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "菠菜先焯水，猪肝薄片在新汤水中充分煮熟，不能为追求嫩度保留生肝。",
+    "steps": [
+      "菠菜按去根前重量称取250克，择洗去根切段；新鲜猪肝去筋膜后称净重180克，冲净沥干切约2毫米薄片，加料酒拌匀，冷藏放置5分钟；姜按去皮前重量称取后切丝。",
+      "炖锅加入1000毫升饮用水烧开，下菠菜焯1分钟，捞出沥水，弃去焯水，洗净同一炖锅。",
+      "炖锅重新加入800毫升饮用水和姜丝煮开，沥去猪肝腌液，下猪肝片拨散，重新沸腾后煮5至8分钟；用食品温度计确认最厚肝片中心达到75℃，未达到则继续煮。",
+      "放入菠菜、盐和食用油，再煮2分钟至全部热透，确认猪肝完全熟透后盛出，生熟器具分开使用。"
+    ],
+    "ingredients": [
+      {"name": "菠菜", "amount": 250, "unit": "g"},
+      {"name": "猪肝", "amount": 180, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "料酒", "amount": 8, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"},
+      {"name": "食用油", "amount": 5, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "番茄炒鸭蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蛋类", "炒菜"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "使用新鲜鸭蛋而非咸鸭蛋，鸭蛋按去壳蛋液净重录入，与番茄分炒后合锅。",
+    "steps": [
+      "新鲜鸭蛋打入干净碗中，去壳后称蛋液净重150克，加入一半盐打散；番茄按去蒂前重量称取300克，洗净去蒂切块。",
+      "炒锅烧热放一半食用油，倒入鸭蛋液，中火翻炒3至4分钟至蛋液全部凝固、无流动生蛋液，盛入干净盘中。",
+      "同一炒锅放剩余食用油，下番茄炒3分钟，加入40毫升饮用水，盖盖煮3分钟至出汁。",
+      "倒回鸭蛋，加入剩余盐，翻炒2分钟至蛋块内外完全熟透、均匀裹汁后出锅。"
+    ],
+    "ingredients": [
+      {"name": "番茄", "amount": 300, "unit": "g"},
+      {"name": "鸭蛋", "amount": 150, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "家常卤鹌鹑蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["卤味", "蛋类"],
+    "minutes": 50,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "鹌鹑蛋按去壳可食净重200克计量；卤汁不要求喝完，原料营养估算不等同实际摄入。",
+    "steps": [
+      "准备足量新鲜鹌鹑蛋，放入炖锅，加800毫升饮用水没过蛋，煮开后小火煮8分钟至蛋白蛋黄完全凝固；姜按去皮前重量称取后切片。",
+      "将蛋捞出放入300毫升凉饮用水中降温至可操作，剥壳后称取200克，重量不含蛋壳；倒掉同一炖锅中的煮蛋水。",
+      "炖锅放入剥壳蛋、姜片、八角、酱油、白糖和300毫升饮用水，煮开后小火保持微沸煮15分钟，中途轻翻使上色均匀。",
+      "关火盖盖浸10分钟后捞出食用，丢弃八角；不在室温下长时间泡卤汁，剩余蛋及时冷藏并再次充分加热后食用。"
+    ],
+    "ingredients": [
+      {"name": "鹌鹑蛋", "amount": 200, "unit": "g"},
+      {"name": "姜", "amount": 10, "unit": "g"},
+      {"name": "八角", "amount": 2, "unit": "g"},
+      {"name": "酱油", "amount": 20, "unit": "g"},
+      {"name": "白糖", "amount": 5, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "榨菜肉丝面",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["面食", "汤面"],
+    "minutes": 35,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "干面条以干重录入，榨菜肉丝炒熟后加水做汤底，不另用未列出的高汤。",
+    "steps": [
+      "干面条称160克；猪瘦肉取净肉120克切细丝，加淀粉及10毫升饮用水抓匀；榨菜称40克切丝，葱按去根前重量称取后切末。",
+      "炒锅加1500毫升饮用水烧开，放入干面条，按包装煮制约6至10分钟至无硬芯，捞入两只大碗，弃煮面水。",
+      "同一炒锅擦干加食用油，下肉丝翻炒4至5分钟至中心完全熟透，加入榨菜和酱油再炒1分钟。",
+      "加入700毫升饮用水煮开，保持沸腾煮3分钟，放葱末，连汤带肉均分到面碗中，拌匀食用。"
+    ],
+    "ingredients": [
+      {"name": "面条", "amount": 160, "unit": "g"},
+      {"name": "猪瘦肉", "amount": 120, "unit": "g"},
+      {"name": "榨菜", "amount": 40, "unit": "g"},
+      {"name": "葱", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 3, "unit": "g"},
+      {"name": "食用油", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 5, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "青菜肉丝米粉",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["米粉", "荤素搭配"],
+    "minutes": 100,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "用油菜搭配肉丝和干米粉，米粉需先冷藏泡软再煮熟，时间包含1小时浸泡。",
+    "steps": [
+      "干米粉称160克，加1000毫升饮用水，在4℃以下冷藏浸泡60分钟至软，沥水；油菜去老根后称净重200克，洗净切段，猪瘦肉取净肉120克切丝，姜按去皮前重量称取后切丝。",
+      "炖锅加1200毫升饮用水烧开，下泡软的米粉，按包装煮约6至10分钟至完全熟透无硬芯，捞出沥水，弃去煮粉水。",
+      "同一炖锅擦干加食用油，下姜丝和肉丝翻炒4至5分钟，至肉丝中心完全熟透，加入酱油和700毫升饮用水煮开。",
+      "放入油菜煮3分钟，再放回米粉，加盐继续煮2分钟至青菜和米粉全部熟透、汤重新沸腾后分碗食用。"
+    ],
+    "ingredients": [
+      {"name": "米粉", "amount": 160, "unit": "g"},
+      {"name": "油菜", "amount": 200, "unit": "g"},
+      {"name": "猪瘦肉", "amount": 120, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "食用油", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 8, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "白菜炒年糕",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["年糕", "蔬菜"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "使用软质切片年糕搭配白菜炒焖，不使用干制年糕或糯米粉代替称重。",
+    "steps": [
+      "软质年糕称300克，切约3毫米片；白菜按去根去老叶前重量称取350克，择洗后将菜帮和菜叶分开切段；蒜按去皮前重量称取后切片。",
+      "炒锅加800毫升饮用水烧开，下年糕煮2至3分钟至变软，捞出沥水并倒掉锅中水。",
+      "同一炒锅擦干加食用油，下蒜片炒香，先放白菜帮炒2分钟，再放菜叶和60毫升饮用水，盖盖焖3分钟。",
+      "放回年糕，加酱油和盐，中火翻炒2至3分钟至白菜熟透、年糕软糯且中心热透，若粘锅加20毫升饮用水翻匀后出锅。"
+    ],
+    "ingredients": [
+      {"name": "白菜", "amount": 350, "unit": "g"},
+      {"name": "年糕", "amount": 300, "unit": "g"},
+      {"name": "蒜", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "鸡蛋煎馒头",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["面食", "早餐"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "熟馒头切片裹蛋液后小火煎透，鸡蛋重量包含蛋壳并沿用原库食部率。",
+    "steps": [
+      "熟馒头称200克切约1厘米厚片；鸡蛋带壳称120克后打入碗中，弃壳，加盐和20毫升饮用水打匀。",
+      "将馒头片两面蘸匀蛋液，每片浸约10秒；炒锅小火预热，刷入一半食用油。",
+      "分批放入馒头片，按需加入剩余食用油，两面各煎2至3分钟；剩余蛋液分次浇在馒头片上，翻面煎至全部凝固，不留生蛋液。",
+      "全部放回同一炒锅，沿锅边加入20毫升饮用水，盖盖小火焖2分钟至中心热透，开盖再煎1分钟收干表面水分后盛出。"
+    ],
+    "ingredients": [
+      {"name": "馒头", "amount": 200, "unit": "g"},
+      {"name": "鸡蛋", "amount": 120, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "南瓜玉米面粥",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["粥", "杂粮"],
+    "minutes": 50,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "南瓜丁与干玉米面煮成家常粥，玉米面按下锅前干重计量，不是熟粥重量。",
+    "steps": [
+      "南瓜去皮去籽后称净重300克，切约1厘米丁；玉米面按干重称80克，用200毫升凉饮用水搅成无干粉团的稀糊。",
+      "炖锅加入700毫升饮用水和南瓜丁，煮开后小火保持微沸煮12至15分钟至南瓜软熟。",
+      "边搅拌边缓缓倒入玉米面糊，重新煮开后小火煮15至20分钟，每隔1至2分钟搅拌锅底，避免结块糊底。",
+      "检查玉米面完全熟透、无生粉味，南瓜可轻松压碎；若过稠加100毫升饮用水再煮开2分钟，分碗晾至适口温度食用。"
+    ],
+    "ingredients": [
+      {"name": "南瓜", "amount": 300, "unit": "g"},
+      {"name": "玉米面", "amount": 80, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "黑米红豆粥",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["粥", "杂粮"],
+    "minutes": 600,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "黑米和赤小豆熬成的家常粥，两种原料均按干重计量，时间包含8小时冷藏浸泡。",
+    "steps": [
+      "黑米称干重90克、赤小豆称干重60克，分别淘洗，分别用500毫升饮用水在4℃以下冷藏浸泡8小时，泡后沥水；如出现异味或黏滑即弃用。",
+      "炖锅加入泡好的黑米、赤小豆和1300毫升新饮用水，大火煮开后继续沸煮10分钟，撇去浮沫并防止溢锅。",
+      "转小火留缝盖盖，保持微沸煮80至90分钟，每隔15分钟搅动锅底，至米粒软烂、豆粒可轻松压碎且无硬芯。",
+      "如仍有硬芯继续煮至完全熟透；水不足时每次补100毫升饮用水并重新煮沸，关火后焖5分钟再分碗食用。"
+    ],
+    "ingredients": [
+      {"name": "黑米", "amount": 90, "unit": "g"},
+      {"name": "赤小豆", "amount": 60, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "绿豆粥",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["粥", "杂粮"],
+    "minutes": 320,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "干绿豆与干大米搭配的家庭粥，时间包含4小时冷藏泡豆及随后煮至米豆软烂的过程。",
+    "steps": [
+      "绿豆按干重称60克，挑去坏豆并洗净，加500毫升饮用水在4℃以下冷藏浸泡4小时，沥去泡水；大米按干重称60克，煮前淘洗。",
+      "炖锅放泡好的绿豆和1100毫升新饮用水，煮开后保持沸腾10分钟，再转小火煮15分钟。",
+      "加入大米，重新煮开后小火微沸煮35至40分钟，留缝盖盖，每隔10分钟搅动，防止粘底或溢锅。",
+      "确认豆粒开花、无硬芯，大米软烂且全部熟透；若水不足补100毫升饮用水再煮开，关火焖5分钟后分碗。"
+    ],
+    "ingredients": [
+      {"name": "绿豆", "amount": 60, "unit": "g"},
+      {"name": "大米", "amount": 60, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "黄豆炖排骨",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["炖菜", "豆类"],
+    "minutes": 540,
+    "difficulty": "中等",
+    "servings": 4,
+    "description": "黄豆按干重录入，排骨使用去骨可食净肉，时间包含6小时冷藏泡豆及充分炖煮。",
+    "steps": [
+      "干黄豆称80克，洗净后加600毫升饮用水，在4℃以下冷藏浸泡6小时，沥去泡水；排骨取去骨可食净肉400克切约3厘米块，姜按去皮前重量称取后切片。",
+      "炖锅放排骨净肉及1000毫升饮用水，煮开后焯5分钟，捞出冲净浮沫，弃水并洗净同一炖锅。",
+      "炖锅放泡好的黄豆和1200毫升新饮用水，煮开后保持充分沸腾15分钟，撇沫并防止溢锅，不以豆腥味减弱判断已经熟透。",
+      "加入排骨净肉、姜片和料酒，重新煮开后盖盖，小火保持微沸炖90至110分钟，至黄豆一压即碎、没有硬芯且完全熟透，肉块软烂。",
+      "炖煮中水量不足时每次补100毫升饮用水并重新煮沸，最后加盐煮5分钟；黄豆若仍硬应继续煮，不生食或半熟食用。"
+    ],
+    "ingredients": [
+      {"name": "黄豆", "amount": 80, "unit": "g"},
+      {"name": "排骨", "amount": 400, "unit": "g"},
+      {"name": "姜", "amount": 15, "unit": "g"},
+      {"name": "料酒", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "番茄炖豆腐",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["豆制品", "下饭"],
+    "minutes": 35,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "豆腐先煎定形，再用番茄少水炖至挂汁，做成配饭菜而非大水量汤。",
+    "steps": [
+      "豆腐称400克，切约1.5厘米厚块，沥干表面水分；番茄按去蒂前重量称取350克，洗净去蒂切小块；蒜按去皮前重量称取后切末。",
+      "炒锅烧热放一半食用油，下豆腐，小火两面各煎3分钟至表面定形，轻轻盛出。",
+      "同一炒锅加入剩余食用油和蒜末炒香，放番茄炒3分钟，加入酱油及150毫升饮用水，煮开后放回豆腐。",
+      "盖盖小火炖8至10分钟，至豆腐中心热透、番茄软烂，加盐后开盖收汁2分钟，轻推豆腐使其裹汁后出锅。"
+    ],
+    "ingredients": [
+      {"name": "番茄", "amount": 350, "unit": "g"},
+      {"name": "豆腐", "amount": 400, "unit": "g"},
+      {"name": "蒜", "amount": 12, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "酱油", "amount": 8, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "清炒豆芽",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蔬菜", "炒菜"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "豆芽先煮后炒并确保充分熟透，不以生脆口感作为熟度目标。",
+    "steps": [
+      "豆芽去掉腐坏部分、洗净后称可食净重350克，发现异味或黏滑则弃用；蒜葱按去皮去根前重量称取后切末。",
+      "炒锅加入1000毫升饮用水烧开，下豆芽，水重新沸腾后煮5至8分钟，至豆瓣和芽茎均熟透、无硬生芯，捞出沥水并倒掉锅中水。",
+      "同一炒锅擦干加食用油，下蒜末炒香，放豆芽和盐，中火翻炒2至3分钟。",
+      "加入葱末再炒1分钟，确认豆芽全部熟透后出锅；较粗豆芽若仍未熟，加30毫升饮用水继续焖熟，不半生食用。"
+    ],
+    "ingredients": [
+      {"name": "豆芽", "amount": 350, "unit": "g"},
+      {"name": "蒜", "amount": 10, "unit": "g"},
+      {"name": "葱", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "茼蒿炒豆腐干",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["豆制品", "蔬菜"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "茼蒿茎叶分次下锅，与豆腐干炒匀，豆腐干是现成豆制品而不是干腐竹。",
+    "steps": [
+      "茼蒿去老根、坏叶后称净重300克，洗净沥干，茎叶分开切段；豆腐干称150克切细条；蒜按去皮前重量称取后切末。",
+      "炒锅加食用油烧热，下蒜末炒香，放豆腐干翻炒2分钟，加30毫升饮用水焖2分钟至热透。",
+      "先下茼蒿茎翻炒2分钟，再放茼蒿叶翻炒2分钟至熟软。",
+      "加入酱油和盐，再炒1分钟，确认菜茎熟透、豆腐干中心热透后出锅。"
+    ],
+    "ingredients": [
+      {"name": "茼蒿", "amount": 300, "unit": "g"},
+      {"name": "豆腐干", "amount": 150, "unit": "g"},
+      {"name": "蒜", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "酱油", "amount": 5, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "丝瓜炒鸡蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蛋类", "蔬菜"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "丝瓜炒软后与熟蛋块合锅，丝瓜按去皮净重、鸡蛋按带壳重量录入。",
+    "steps": [
+      "丝瓜去皮去蒂后称净重350克，切滚刀块；如丝瓜出现异常苦味应整份弃用，不靠烹煮去苦。鸡蛋带壳称180克后打入碗中，弃壳加一半盐打散。",
+      "炒锅烧热放一半食用油，倒蛋液炒2至3分钟至全部凝固，盛入干净盘中。",
+      "同一炒锅放剩余食用油，下丝瓜炒2分钟，加入60毫升饮用水，盖盖焖4至5分钟至丝瓜熟软。",
+      "倒回鸡蛋，加剩余盐再炒1至2分钟，确认蛋块中心熟透、无生蛋液后出锅。"
+    ],
+    "ingredients": [
+      {"name": "丝瓜", "amount": 350, "unit": "g"},
+      {"name": "鸡蛋", "amount": 180, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "蒜薹炒肉丝",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["荤素搭配", "下饭"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "蒜薹先炒焖至熟，再与熟肉丝合锅，保留蒜薹香味并确保肉丝熟透。",
+    "steps": [
+      "蒜薹去老硬端后称净重250克，洗净切约3厘米段；猪瘦肉取净肉180克切丝，加酱油、淀粉和15毫升饮用水抓匀，冷藏腌10分钟；姜按去皮前重量称取后切丝。",
+      "炒锅放一半食用油烧热，下姜丝、肉丝翻炒4至5分钟至肉丝中心完全熟透，盛入干净盘中。",
+      "同一炒锅加剩余食用油，下蒜薹炒2分钟，加50毫升饮用水，盖盖焖4至5分钟至菜段熟透。",
+      "倒回肉丝，加入盐翻炒1至2分钟，待全部热透、水分略收后出锅。"
+    ],
+    "ingredients": [
+      {"name": "蒜薹", "amount": 250, "unit": "g"},
+      {"name": "猪瘦肉", "amount": 180, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 4, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "清炒四季豆",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蔬菜", "炒菜"],
+    "minutes": 35,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "四季豆先沸水煮透再翻炒，不能只短时焯水或保留生脆口感。",
+    "steps": [
+      "四季豆去两端及老筋后称净重350克，洗净切约3厘米段，较粗的豆荚可纵向剖开；蒜按去皮前重量称取后剁末。",
+      "炒锅加1200毫升饮用水烧开，放四季豆，重新沸腾后继续煮12至15分钟，直到豆荚、豆粒全部熟软无硬生芯，捞出沥水，弃去煮豆水。",
+      "同一炒锅擦干加食用油，下蒜末炒香，放煮透的四季豆和盐，翻炒3分钟。",
+      "检查最厚豆段仍应彻底熟透；若有硬芯，加50毫升饮用水盖盖继续焖至熟软后出锅，不尝食生豆判断熟度。"
+    ],
+    "ingredients": [
+      {"name": "四季豆", "amount": 350, "unit": "g"},
+      {"name": "蒜", "amount": 15, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "豌豆炒鸡蛋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蛋类", "豆类"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "使用去荚鲜豌豆仁，不以干豌豆替换重量；豌豆煮熟后再与蛋液炒匀。",
+    "steps": [
+      "鲜豌豆去荚后称豆仁净重200克，洗净；鸡蛋带壳称180克后打入碗中，弃壳加盐打散。",
+      "炒锅加800毫升饮用水烧开，下豌豆仁，重新沸腾后煮8至10分钟至豆仁熟软、无硬芯，捞出沥水并倒掉锅中水。",
+      "同一炒锅擦干加食用油，放豌豆炒1分钟，倒入蛋液，中小火推炒3至4分钟至蛋液全部凝固。",
+      "把较大蛋块拨开检查中心，再翻炒1分钟，确认豌豆与鸡蛋完全熟透后装盘。"
+    ],
+    "ingredients": [
+      {"name": "豌豆", "amount": 200, "unit": "g"},
+      {"name": "鸡蛋", "amount": 180, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "清炒莴笋",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蔬菜", "炒菜"],
+    "minutes": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "莴笋使用削去外皮和老筋后的可食笋茎净重，切薄片清炒。",
+    "steps": [
+      "莴笋去叶、削去外皮和老筋后称净重350克，洗净切约2毫米薄片；蒜按去皮前重量称取后切片。",
+      "炒锅加食用油烧热，下蒜片炒香，放入莴笋片翻炒2分钟。",
+      "加入30毫升饮用水，盖盖焖2至3分钟至莴笋片熟透。",
+      "加入盐，开盖翻炒1分钟至水分略收，装盘食用。"
+    ],
+    "ingredients": [
+      {"name": "莴笋", "amount": 350, "unit": "g"},
+      {"name": "蒜", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "竹笋炒肉片",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["荤素搭配", "炒菜"],
+    "minutes": 50,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "鲜竹笋先切薄片、沸水煮透并弃水，再与熟肉片合炒，不直接生炒鲜笋。",
+    "steps": [
+      "鲜竹笋剥壳去老根后称可食净重250克，洗净切约2毫米薄片；猪瘦肉取净肉180克切薄片，加酱油、淀粉和15毫升饮用水抓匀，冷藏腌10分钟；姜按去皮前重量称取后切丝。",
+      "炒锅加入1500毫升饮用水烧开，放笋片，重新沸腾后敞盖煮20分钟至完全熟透，捞出沥水，弃去煮笋水，不用于做汤。",
+      "同一炒锅擦干，放一半食用油，下姜丝和肉片翻炒4至5分钟至肉片中心完全熟透，盛入干净盘中。",
+      "同一炒锅放剩余食用油和熟笋片，炒2分钟，加30毫升饮用水焖2分钟，倒回肉片，加盐再炒1至2分钟至全部热透后出锅。"
+    ],
+    "ingredients": [
+      {"name": "竹笋", "amount": 250, "unit": "g"},
+      {"name": "猪瘦肉", "amount": 180, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 4, "unit": "g"},
+      {"name": "食用油", "amount": 15, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "蒜蓉秋葵",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蔬菜", "蒜香"],
+    "minutes": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "秋葵先煮至熟透，再在同一炒锅中拌炒蒜蓉，不额外要求蒸锅。",
+    "steps": [
+      "秋葵去掉硬蒂后称净重300克，洗净；蒜按去皮前重量称取后剁末。",
+      "炒锅加1000毫升饮用水烧开，放秋葵，重新沸腾后煮3至5分钟至熟透，捞出沥干，稍凉后纵向切半；弃去锅中水。",
+      "同一炒锅擦干，放食用油，小火炒香蒜末，加入酱油和20毫升饮用水煮开。",
+      "放回秋葵，轻轻翻拌1至2分钟至全部热透并裹上蒜汁，装盘食用。"
+    ],
+    "ingredients": [
+      {"name": "秋葵", "amount": 300, "unit": "g"},
+      {"name": "蒜", "amount": 20, "unit": "g"},
+      {"name": "食用油", "amount": 10, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "平菇豆腐汤",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["菌菇", "豆制品"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "鲜平菇和豆腐同煮的家常汤，平菇按可食净重录入，不使用野采不明菌菇。",
+    "steps": [
+      "选购正规来源的栽培鲜平菇，去老根后称净重250克，洗净撕小片；豆腐称300克切约2厘米块；姜葱按去皮去根前重量称取后切丝、末。",
+      "炖锅放食用油，小火下姜丝煸香，加入平菇翻炒2分钟。",
+      "加入800毫升饮用水煮开，放豆腐，小火保持微沸煮10至12分钟至平菇充分熟透、豆腐中心热透。",
+      "加盐和葱末再煮1分钟后盛出，发现菌菇变质或有异味时弃用，不以烹煮挽救变质食材。"
+    ],
+    "ingredients": [
+      {"name": "平菇", "amount": 250, "unit": "g"},
+      {"name": "豆腐", "amount": 300, "unit": "g"},
+      {"name": "姜", "amount": 8, "unit": "g"},
+      {"name": "葱", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 5, "unit": "g"},
+      {"name": "盐", "amount": 2, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "腐竹炒木耳",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["豆制品", "菌菇"],
+    "minutes": 280,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "腐竹与木耳均用干重计量，分别冷藏泡发后煮熟再炒，时间包含4小时泡腐竹。",
+    "steps": [
+      "干腐竹称60克，加800毫升饮用水，在4℃以下冷藏浸泡4小时至无硬芯；在最后1小时，将干木耳8克放入另一碗300毫升饮用水中，同样冷藏泡1小时。",
+      "泡好立即沥水，腐竹切段，木耳去硬根撕小朵；木耳本次泡发控制在1小时，出现异味、黏滑等变质迹象即弃用。青椒按去蒂去籽前重量称取100克，处理后切块，蒜按去皮前重量称取后切末。",
+      "炒锅加入1200毫升饮用水烧开，放腐竹和木耳，重新沸腾后煮5至8分钟至全部熟透、腐竹无硬芯，捞出沥干，倒掉锅中水。",
+      "同一炒锅擦干加食用油，下蒜末和青椒炒2分钟，加入30毫升饮用水焖2分钟。",
+      "放回腐竹和木耳，加酱油及盐，翻炒2分钟至全部热透后出锅；泡发食材当次用完，不在室温下久放。"
+    ],
+    "ingredients": [
+      {"name": "腐竹", "amount": 60, "unit": "g"},
+      {"name": "木耳", "amount": 8, "unit": "g"},
+      {"name": "青椒", "amount": 100, "unit": "g"},
+      {"name": "蒜", "amount": 12, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "凉拌豆腐皮",
+    "category": "凉菜",
+    "cuisine": "家常",
+    "tags": ["豆制品", "凉拌"],
+    "minutes": 80,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "豆腐皮指干制腐皮薄片而非鲜千张，按干重泡发、煮熟并冷却后凉拌。",
+    "steps": [
+      "干制豆腐皮薄片称60克，加600毫升饮用水，在4℃以下冷藏浸泡30分钟至完全柔软，沥水切宽条；不要用鲜千张或泡发后重量替代。",
+      "炒锅加入1000毫升饮用水烧开，下泡好的豆腐皮，重新沸腾后煮5至8分钟至彻底熟透无硬芯，捞出沥水，放干净浅容器中加盖冷藏约20分钟至凉透。",
+      "蒜按去皮前重量称取后剁末；倒掉同一炒锅中的水并擦干，加食用油，小火炒香蒜末约1分钟，盛入干净碗中放凉，再加酱油和醋拌匀。",
+      "黄瓜按去蒂前重量称取150克，充分洗净去蒂，用清洁的即食专用刀板切丝，不与处理生肉的刀板混用。",
+      "将凉透的豆腐皮、黄瓜丝和凉蒜汁拌匀，立即食用；未立即食用时加盖冷藏，不在室温下久放。"
+    ],
+    "ingredients": [
+      {"name": "豆腐皮", "amount": 60, "unit": "g"},
+      {"name": "黄瓜", "amount": 150, "unit": "g"},
+      {"name": "蒜", "amount": 12, "unit": "g"},
+      {"name": "酱油", "amount": 8, "unit": "g"},
+      {"name": "醋", "amount": 10, "unit": "g"},
+      {"name": "食用油", "amount": 5, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "松子玉米",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["蔬菜", "坚果"],
+    "minutes": 35,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "鲜玉米配松子仁、鲜豌豆和胡萝卜，玉米沿用原库0.85食部率，称重时不以剥粒净重回填原料重量。",
+    "steps": [
+      "鲜玉米按去除不可食部分前重量称取350克，处理后取粒；胡萝卜按去皮去蒂前重量称80克，处理后切小丁；鲜豌豆称去荚豆仁净重60克，生松子取去壳仁25克。",
+      "炒锅保持干燥，小火放松子仁翻炒3至5分钟至微黄有香气，及时盛出，避免焦黑。",
+      "同一炒锅加1000毫升饮用水烧开，下玉米粒、豌豆仁和胡萝卜丁，重新沸腾后煮8至10分钟，至豆仁无硬芯、所有食材熟透，捞出沥水并倒掉锅中水。",
+      "同一炒锅擦干加食用油，放回熟玉米、豌豆、胡萝卜及盐，炒2分钟，最后放松子仁翻匀约30秒后出锅。"
+    ],
+    "ingredients": [
+      {"name": "玉米", "amount": 350, "unit": "g"},
+      {"name": "松子", "amount": 25, "unit": "g"},
+      {"name": "豌豆", "amount": 60, "unit": "g"},
+      {"name": "胡萝卜", "amount": 80, "unit": "g"},
+      {"name": "食用油", "amount": 8, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "西兰花炒鸡胸肉",
+    "category": "家常菜",
+    "cuisine": "家常",
+    "tags": ["荤素搭配", "炒菜"],
+    "minutes": 35,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "西兰花按去除老茎前重量录入并沿用0.83食部率，与熟鸡胸肉片合炒。",
+    "steps": [
+      "西兰花按去老茎前重量称取350克，去老硬部分后切小朵并洗净；鸡胸肉取去皮去骨净肉250克切约3毫米薄片，加酱油、淀粉及15毫升饮用水抓匀，冷藏腌10分钟；蒜按去皮前重量称取后切末。",
+      "炒锅加1200毫升饮用水烧开，下西兰花，重新沸腾后煮3分钟至基本熟，捞出沥水，弃去焯水。",
+      "同一炒锅擦干加食用油，下蒜末和鸡肉翻炒4至5分钟，至最厚鸡肉中心达到75℃，若未达到继续炒熟。",
+      "放入西兰花、盐和30毫升饮用水，翻炒后盖盖焖2分钟，再开盖翻炒1分钟至蔬菜完全熟透、鸡肉热透后出锅。"
+    ],
+    "ingredients": [
+      {"name": "西兰花", "amount": 350, "unit": "g"},
+      {"name": "鸡胸肉", "amount": 250, "unit": "g"},
+      {"name": "蒜", "amount": 12, "unit": "g"},
+      {"name": "酱油", "amount": 10, "unit": "g"},
+      {"name": "淀粉", "amount": 5, "unit": "g"},
+      {"name": "食用油", "amount": 12, "unit": "g"},
+      {"name": "盐", "amount": 1, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "山药小米粥",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["粥", "杂粮"],
+    "minutes": 60,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "干小米与去皮山药净料同煮的家庭粥，不把熟粥重量作为小米重量。",
+    "steps": [
+      "小米按干重称90克，淘洗沥水；戴手套将山药去皮，称可食净重250克，洗净切约1厘米丁。",
+      "炖锅加入1100毫升饮用水烧开，下小米，搅散后转小火，留缝盖盖微沸煮15分钟。",
+      "加入山药丁，重新煮开后小火煮20至25分钟，每隔5分钟搅动锅底，直至小米软烂、山药熟透无硬芯。",
+      "粥若过稠，补100毫升饮用水并再煮开2分钟，关火焖5分钟，分碗晾至适口温度食用。"
+    ],
+    "ingredients": [
+      {"name": "山药", "amount": 250, "unit": "g"},
+      {"name": "小米", "amount": 90, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "银耳雪梨羹",
+    "category": "汤羹",
+    "cuisine": "家常",
+    "tags": ["甜羹", "水果"],
+    "minutes": 150,
+    "difficulty": "简单",
+    "servings": 3,
+    "description": "雪梨使用原库梨条目，银耳以干重计量，时间包含1小时冷藏泡发；仅为家庭甜羹做法。",
+    "steps": [
+      "干银耳称12克，加600毫升饮用水，在4℃以下冷藏泡发1小时，泡软后立即沥水，去硬蒂并撕小朵；本次泡发控制在1小时，出现异味、黏滑等变质迹象即弃用。",
+      "炖锅加入银耳和1100毫升新饮用水，大火煮开后小火保持微沸炖50至60分钟，留缝盖盖，中途搅动防溢锅和粘底。",
+      "炖煮期间将梨洗净去皮去核，称可食净重300克，切约1.5厘米小块。",
+      "银耳煮至完全熟软后加入梨块，继续微沸煮15分钟，再加入白糖搅匀煮2分钟。",
+      "确认银耳和梨均熟软后分碗，晾至适口温度食用；银耳不在室温下长时间浸泡，泡发品当次煮完，不用加热挽救变质银耳。"
+    ],
+    "ingredients": [
+      {"name": "银耳", "amount": 12, "unit": "g"},
+      {"name": "梨", "amount": 300, "unit": "g"},
+      {"name": "白糖", "amount": 12, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "香蕉燕麦酸奶杯",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["早餐", "酸奶"],
+    "minutes": 75,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "燕麦片先用炖锅煮熟并充分冷却，再拌香蕉和酸奶；时间包含冷却，不加热酸奶。",
+    "steps": [
+      "燕麦片按干重称40克；炖锅加入180毫升饮用水煮开，倒入燕麦片，小火边搅拌边煮8至10分钟，按包装要求延长至完全熟透无硬芯。",
+      "将熟燕麦转入干净浅容器，用500毫升凉饮用水隔水冷却约15分钟，再加盖冷藏20至30分钟至完全凉透；冷却时不要把外层水混入燕麦，不在室温下久放。",
+      "香蕉去皮后称果肉净重200克，用干净刀切片；酸奶称300克，从冷藏室取出备用。",
+      "确认燕麦已经凉透后，与酸奶、香蕉片分层装入两只干净杯中，立即食用或加盖冷藏；不将酸奶倒入热锅，也不将整杯加热。"
+    ],
+    "ingredients": [
+      {"name": "香蕉", "amount": 200, "unit": "g"},
+      {"name": "燕麦片", "amount": 40, "unit": "g"},
+      {"name": "酸奶", "amount": 300, "unit": "g"}
+    ],
+    "cookware": ["炖锅"]
+  },
+  {
+    "name": "苹果核桃酸奶杯",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["早餐", "水果"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "苹果丁、放凉的炒香核桃仁与冷藏酸奶组合，核桃按去壳仁净重计量。",
+    "steps": [
+      "取去壳核桃仁30克，检查并去除残壳，掰成小块；炒锅保持干燥，小火翻炒4至5分钟至有香气，及时盛入干净盘中。",
+      "核桃仁摊开放凉约10分钟；苹果充分洗净去核，称可食净重250克，用清洁的即食专用刀板切丁。",
+      "酸奶称300克，从冷藏室取出，均分到两只干净杯中，加入苹果丁拌匀。",
+      "确认核桃仁已完全放凉后撒在表面，立即食用或加盖冷藏，不将热核桃拌入酸奶，不加热酸奶。"
+    ],
+    "ingredients": [
+      {"name": "苹果", "amount": 250, "unit": "g"},
+      {"name": "核桃", "amount": 30, "unit": "g"},
+      {"name": "酸奶", "amount": 300, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  },
+  {
+    "name": "奶酪鸡蛋三明治",
+    "category": "主食",
+    "cuisine": "家常",
+    "tags": ["早餐", "面包"],
+    "minutes": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "description": "普通奶酪配熟鸡蛋、番茄和面包的家庭三明治，不指定或虚构品牌。",
+    "steps": [
+      "面包称160克，准备四片；普通奶酪称40克切薄片；鸡蛋带壳称120克后打入碗中，弃壳打散。番茄按去蒂前重量称100克，充分洗净去蒂切片；生菜去坏叶后称净重40克，充分洗净沥干，使用即食专用刀板。",
+      "炒锅不放油，小火将面包片分批两面各烘约1分钟至温热，盛入干净盘中。",
+      "同一炒锅加入食用油，分两次倒入蛋液，煎成两片蛋饼，每片两面各煎约2分钟，确认蛋液全部凝固、中心完全熟透。",
+      "每片熟蛋饼放上一半奶酪，盖盖小火加热约30秒至奶酪稍软，关火取出。",
+      "在两片面包上分别铺生菜、番茄、奶酪蛋饼，盖上另外两片面包，轻压后切开，立即食用，不夹入流心生蛋。"
+    ],
+    "ingredients": [
+      {"name": "面包", "amount": 160, "unit": "g"},
+      {"name": "奶酪", "amount": 40, "unit": "g"},
+      {"name": "鸡蛋", "amount": 120, "unit": "g"},
+      {"name": "番茄", "amount": 100, "unit": "g"},
+      {"name": "生菜", "amount": 40, "unit": "g"},
+      {"name": "食用油", "amount": 5, "unit": "g"}
+    ],
+    "cookware": ["炒锅"]
+  }
+]

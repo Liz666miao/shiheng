@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食衡 · 产品需求文档（PRD）v2.0</title>
+<style>
+:root{
+  --ink:#1b1f24; --ink-2:#3d4650; --muted:#6b7683; --line:#e3e7ec;
+  --bg:#fbfcfd; --card:#ffffff; --accent:#1f7a5c; --accent-soft:#e8f3ee;
+  --warn:#a15c00; --warn-soft:#fff5e6; --danger:#b42318; --danger-soft:#fdecea;
+  --code:#f2f4f7; --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:28px 20px 40px;border-right:1px solid var(--line)}
+nav .brand{font-weight:700;font-size:17px;letter-spacing:.5px}
+nav .brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+nav ol{list-style:none;padding:0;margin:22px 0 0;font-size:13.5px}
+nav li{margin:2px 0}
+nav a{color:var(--ink-2);text-decoration:none;display:block;padding:5px 10px;border-radius:6px}
+nav a:hover{background:var(--accent-soft);color:var(--accent)}
+nav .sub a{padding-left:24px;font-size:13px;color:var(--muted)}
+main{padding:44px 56px 90px;min-width:0}
+header.doc{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:38px}
+header.doc .kicker{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:1.5px}
+header.doc h1{font-size:34px;line-height:1.3;margin:10px 0 12px;font-weight:700}
+header.doc p.lead{color:var(--ink-2);font-size:16px;margin:0 0 18px;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--muted);font-size:13px}
+.meta b{color:var(--ink-2);font-weight:600}
+h2{font-size:24px;margin:56px 0 14px;padding-top:10px;border-top:1px solid var(--line)}
+h2 .no{color:var(--accent);font-size:15px;font-weight:700;margin-right:8px;vertical-align:2px}
+h3{font-size:18px;margin:32px 0 10px}
+h4{font-size:15.5px;margin:22px 0 8px;color:var(--ink-2)}
+p{margin:8px 0 12px}
+ul,ol{margin:8px 0 14px;padding-left:22px}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:13.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+th{background:#f6f8fa;font-weight:600;color:var(--ink-2);white-space:nowrap}
+td code,th code{font-size:12.5px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:"JetBrains Mono",Consolas,monospace;font-size:.9em}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;background:var(--code);color:var(--ink-2);white-space:nowrap}
+.tag.p0{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tag.p1{background:#eef4ff;color:#1d4ed8}
+.tag.p2{background:#f4f0ff;color:#6d28d9}
+.tag.no{background:var(--danger-soft);color:var(--danger)}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 var(--radius) var(--radius) 0;margin:18px 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout.danger{border-color:var(--danger);background:var(--danger-soft)}
+.callout .t{font-weight:700;margin-bottom:4px}
+.callout p:last-child{margin-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.card .h{font-weight:700;font-size:14px;margin-bottom:4px}
+.card p{font-size:13.5px;color:var(--ink-2);margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}nav{display:none}main{padding:28px 20px 70px}.grid2{grid-template-columns:1fr}}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:18px 0}
+.flow .node{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px}
+.flow .node b{display:block;font-size:13.5px;margin-bottom:2px}
+.flow .node span{color:var(--muted)}
+.flow .arrow{align-self:center;color:var(--muted);font-weight:700}
+.flow .node.hl{border-color:var(--accent);background:var(--accent-soft)}
+.flow .node.write{border-color:var(--warn);background:var(--warn-soft)}
+/* chat demo */
+.demo{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0 26px}
+.demo .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#f8fafb;font-size:13px;color:var(--muted)}
+.demo .bar .dot{width:9px;height:9px;border-radius:50%;background:#d7dde4}
+.demo .bar .t{font-weight:600;color:var(--ink-2)}
+.chat{padding:18px 16px;min-height:260px;max-height:430px;overflow:auto;background:#fcfdfe}
+.msg{display:flex;margin:10px 0;gap:8px}
+.msg .who{width:26px;height:26px;border-radius:8px;flex:0 0 26px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.msg.user{flex-direction:row-reverse}
+.msg.user .who{background:#e8eef5;color:#3d4a5c}
+.msg.agent .who{background:var(--accent);color:#fff}
+.bubble{max-width:78%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.msg.user .bubble{background:#eef4ff;border-color:#dbe6ff}
+.trace{font-size:12px;color:var(--muted);margin:2px 0 0 34px}
+.hitl{border:1px solid #f0d9b5;background:var(--warn-soft);border-radius:10px;padding:12px;margin:8px 0 8px 34px;max-width:80%;font-size:13px}
+.hitl .h{font-weight:700;color:var(--warn);margin-bottom:6px}
+.hitl table{font-size:12.5px;background:transparent;margin:6px 0}
+.hitl td,.hitl th{border-color:#efdfc6;background:transparent;padding:5px 8px}
+.demo .actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+button{font:inherit;font-size:13px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{filter:brightness(.95);color:#fff}
+button.ghost{background:transparent}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;font-size:13.5px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.small{font-size:12.5px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.toc-note{font-size:12px;color:var(--muted);margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+@media print{nav{display:none}.layout{grid-template-columns:1fr}main{padding:0}body{font-size:12px}.demo{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">食衡 PRD<small>v2.0 · 2026-11-20</small></div>
+  <ol>
+    <li><a href="#s1">1 背景与产品定位</a></li>
+    <li><a href="#s2">2 角色与核心对象</a></li>
+    <li><a href="#s3">3 范围与优先级</a></li>
+    <li><a href="#s4">4 双入口产品模型</a></li>
+    <li class="sub"><a href="#s4-2">4.2 对话能做什么</a></li>
+    <li class="sub"><a href="#s4-3">4.3 对话状态机</a></li>
+    <li><a href="#s5">5 功能需求</a></li>
+    <li class="sub"><a href="#s5-1">5.1 账号与隐私</a></li>
+    <li class="sub"><a href="#s5-2">5.2 档案与目标</a></li>
+    <li class="sub"><a href="#s5-3">5.3 首页与推荐</a></li>
+    <li class="sub"><a href="#s5-4">5.4 详情与营养</a></li>
+    <li class="sub"><a href="#s5-5">5.5 按食材找菜</a></li>
+    <li class="sub"><a href="#s5-6">5.6 对话助手</a></li>
+    <li class="sub"><a href="#s5-7">5.7 日志与统计</a></li>
+    <li class="sub"><a href="#s5-8">5.8 文本食谱分析</a></li>
+    <li class="sub"><a href="#s5-9">5.9 收藏与反馈</a></li>
+    <li class="sub"><a href="#s5-10">5.10 隐私与设置</a></li>
+    <li class="sub"><a href="#s5-11">5.11 管理后台</a></li>
+    <li><a href="#s6">6 共享规则</a></li>
+    <li><a href="#s7">7 异常与边界</a></li>
+    <li><a href="#s8">8 验收标准</a></li>
+    <li><a href="#s9">9 技术约束与现状差距</a></li>
+    <li><a href="#s10">10 待定问题</a></li>
+    <li><a href="#sa">A 与任务书编号对照</a></li>
+  </ol>
+  <div class="toc-note">本文档依据《毕业设计任务书》与当前实现整理。产品行为以本文为准，实现细节以论文与开发文档为准。</div>
+</nav>
+<main>
+
+<header class="doc">
+  <div class="kicker">PRODUCT REQUIREMENTS DOCUMENT</div>
+  <h1>食衡 · 个性化菜谱推荐与营养分析智能体小程序</h1>
+  <p class="lead">一句话说清：它不是“会聊天的菜谱列表”，而是<strong>能查菜谱库、能算营养、能记饮食，并且每条 AI 结论都可回查的饮食智能体</strong>。对话是主入口，页面是证据与操作台。</p>
+  <div class="meta">
+    <span><b>版本</b> v2.0</span>
+    <span><b>日期</b> 2026-11-20</span>
+    <span><b>依据</b> 毕业设计任务书（935 行）</span>
+    <span><b>状态</b> 待评审</span>
+    <span><b>端</b> 微信小程序 + Web 管理后台</span>
+  </div>
+</header>
+
+<!-- ============================================================ 1 -->
+<h2 id="s1"><span class="no">1</span>背景与产品定位</h2>
+
+<h3>1.1 要解决的问题</h3>
+<p>“今天吃什么”不是一个搜索问题，而是三个连续决策：<em>我现在能吃什么</em>（条件与约束）、<em>吃了会怎样</em>（营养是否贴合目标）、<em>吃完怎么记</em>（记录与复盘）。普通菜谱 App 三段都断着：筛选器表达不了“晚上想吃清淡的，30 分钟内，家里有鸡胸肉和西兰花”；营养数字来源不明；记录靠手填表单，很难坚持。</p>
+<p>本产品把这三段接成一个闭环：<strong>用一句自然语言说出限制 → 智能体检索并给出可做的菜 → 程序算出营养并对比目标 → 一句话把这一餐记进餐盘 → 第二天还能问“我昨天吃得怎么样”。</strong></p>
+
+<h3>1.2 产品定位判断</h3>
+<div class="callout">
+  <div class="t">它是 Agent，不是“LLM 聊天小程序”</div>
+  <p>普通聊天产品的产出是文字；本产品的产出是<strong>被执行的饮食动作</strong>：检索到具体菜谱、算出具体数值、写入具体餐次。因此它必须具备工具调用、人在回路确认、确定性计算、输出校验和全链路追溯。聊天只是它最自然的入口，不是它的全部。</p>
+</div>
+<table>
+  <thead><tr><th>维度</th><th>普通 LLM 聊天小程序</th><th>食衡（本产品）</th></tr></thead>
+  <tbody>
+    <tr><td>数据来源</td><td>模型记忆，可能编造</td><td>菜谱库 / 食材营养库 / 本人档案，工具检索</td></tr>
+    <tr><td>数值</td><td>模型生成，无法核对</td><td>程序计算，AI 只做表达，输出前逐项校验</td></tr>
+    <tr><td>能做什么</td><td>只能回答</td><td>能推荐、能算、能查记录、能写记录（需确认）</td></tr>
+    <tr><td>约束</td><td>靠提示词“请勿…”</td><td>过敏原/忌口/素食/厨具在数据库层硬过滤</td></tr>
+    <tr><td>风险控制</td><td>无</td><td>人在回路（HC-1/2/3/4）、内容安全、注入防护、安全停止</td></tr>
+    <tr><td>可追溯</td><td>无</td><td>trace_id 贯穿意图、工具、校验与回复</td></tr>
+  </tbody>
+</table>
+
+<h3>1.3 目标（可观察，不虚构指标）</h3>
+<ul>
+  <li>用户用一句自然语言，就能拿到“能做的菜”卡片，并看到每道菜的热量与缺口；候选为空时明确告知原因与下一步，而不是假装有结果。</li>
+  <li>用户说“帮我记一下”，这一餐会先以<strong>待确认卡片</strong>出现，确认后才写入餐盘；取消则不留任何数据。</li>
+  <li>任何 AI 回复中的营养数值，都能在对应计算结果中找到来源；找不到就降级为模板话术。</li>
+  <li>档案命中安全规则（未成年、孕期/哺乳、慢性病、饮食失调史、BMI 偏低减脂）时，不给出个性化热量目标，只提供通用浏览与就医提示。</li>
+</ul>
+
+<!-- ============================================================ 2 -->
+<h2 id="s2"><span class="no">2</span>角色与核心对象</h2>
+
+<h3>2.1 角色</h3>
+<table>
+  <thead><tr><th>角色</th><th>职责</th><th>主要界面</th></tr></thead>
+  <tbody>
+    <tr><td>普通用户</td><td>维护饮食档案；获取推荐；查看营养分析；记录饮食；收藏反馈；与对话助手交互</td><td>微信小程序（9 个 P0 页面）</td></tr>
+    <tr><td>管理员</td><td>维护菜谱与食材营养库；审核导入数据；查看用户反馈与调用日志；配置模型、提示词与阈值；审计</td><td>Web 管理后台（7 个 P0 页签）</td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 核心对象与状态</h3>
+<table>
+  <thead><tr><th>对象</th><th>要点</th><th>状态</th></tr></thead>
+  <tbody>
+    <tr><td>饮食档案</td><td>身体数据、目标、口味、厨具、过敏原、忌口、安全标记</td><td>未建立 → 已建立；目标：正常 / 受限（restricted）/ 仅通用浏览</td></tr>
+    <tr><td>菜谱</td><td>食材与用量、步骤、时长、难度、份量、分类标签、所需厨具</td><td>草稿 → 待审 → 已上架 → 已下架</td></tr>
+    <tr><td>食材营养条目</td><td>每 100 g 营养、别名、单位换算、可食部、过敏原映射、来源</td><td>有效 / 缺失待补</td></tr>
+    <tr><td>餐次记录</td><td>日期、餐次、食物或菜谱、克数/份数、计算的营养快照</td><td>待确认 → 已写入 → 已删除；幂等键防重复</td></tr>
+    <tr><td>会话</td><td>多轮消息、结构化状态、检查点、trace</td><td>进行中 → 等待确认（中断）→ 已恢复 → 已结束</td></tr>
+    <tr><td>审核项</td><td>导入/修改数据的校验报告与差异</td><td>草稿 → 待审 → 已批准（并向量化）→ 已驳回</td></tr>
+    <tr><td>调用记录</td><td>trace_id、意图、工具、输入输出、耗时、token、成本</td><td>成功 / 失败（含降级原因）</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 3 -->
+<h2 id="s3"><span class="no">3</span>范围与优先级</h2>
+<p>优先级沿用任务书：<span class="tag p0">P0 ★</span> 必做，<span class="tag p1">P1 ★</span> 必做但可分批，<span class="tag p2">P2 ☆</span> 选做。<strong>P0 的判定标准是“缺了主链路就断了”，不是“页面多少”。</strong></p>
+<table>
+  <thead><tr><th>域</th><th>P0（必须完整可用）</th><th>P1（补齐产品完整性）</th><th>P2（选做）</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>账号</td><td>微信登录、令牌、隐私授权、未成年人提示</td><td>令牌过期自动续期、注销清数据</td><td>—</td>
+    </tr>
+    <tr>
+      <td>档案与目标</td><td>身体数据、BMR/TDEE、目标与宏量、过敏原/忌口、HC-4、安全排除</td><td>导出档案</td><td>—</td>
+    </tr>
+    <tr>
+      <td>推荐</td><td>自然语言解析、硬约束过滤、召回排序、营养贴合、理由与校验、HC-1</td><td>理由分步补出、反馈回流排序</td><td>—</td>
+    </tr>
+    <tr>
+      <td>营养分析</td><td>菜谱营养、目标对比、健康提示、AI 解读、文本食谱分析（HC-2）</td><td>一餐/一日汇总解读</td><td>拍照识别、膳食计划、采购清单、周报</td>
+    </tr>
+    <tr>
+      <td>找菜</td><td>现有食材匹配、已有/缺少标注、未识别确认（HC-2）</td><td>常备调料默认拥有</td><td>食材替换建议</td>
+    </tr>
+    <tr>
+      <td>记录</td><td>餐次记录、日/周/月统计、达成率、隐藏热量模式</td><td>对话记录（HC-3）全流程</td><td>周报</td>
+    </tr>
+    <tr>
+      <td>对话助手</td><td>多轮、工具调用、过程提示、推荐卡、记录确认卡、AI 标识</td><td>流式输出、会话列表、打断与重来</td><td>语音输入、回答依据展示</td>
+    </tr>
+    <tr>
+      <td>收藏反馈</td><td>收藏、不喜欢、做过、评分</td><td>反馈影响排序可复现</td><td>—</td>
+    </tr>
+    <tr>
+      <td>后台</td><td>菜谱/食材 CRUD、导入审核（HC-5）、调用日志与成本、配置与阈值、审计</td><td>提示词版本/diff/回滚、用户与反馈管理、账号停用</td><td>评测集与一键回归已实现；剩余用户投稿审核（HC-6）、食材标准化辅助（HC-7）、安全规则配置</td>
+    </tr>
+    <tr>
+      <td>安全</td><td>内容安全、注入防护、限流降级、AI 标识、过敏原二次校验</td><td>审计与告警</td><td>—</td>
+    </tr>
+  </tbody>
+</table>
+<p class="small">明确不做（避免范围蔓延）：社区/晒图、商城与下单、医疗诊断、血糖管理、社交关系链、付费订阅。</p>
+
+<!-- ============================================================ 4 -->
+<h2 id="s4"><span class="no">4</span>双入口产品模型：对话负责执行，页面负责证据</h2>
+
+<h3 id="s4-1">4.1 入口分工</h3>
+<p>同一个能力允许从两个入口进入，但<strong>只有一个“写入入口”</strong>，避免两套逻辑打架。</p>
+<table>
+  <thead><tr><th>任务</th><th>对话入口（说一句）</th><th>页面入口（点一下）</th><th>是否写库</th></tr></thead>
+  <tbody>
+    <tr><td>我要吃什么</td><td>“晚上清淡点，30 分钟内”</td><td>首页条件筛选</td><td>否</td></tr>
+    <tr><td>我有什么能做什么</td><td>“有鸡蛋和番茄能做什么”</td><td>按食材找菜页</td><td>否</td></tr>
+    <tr><td>这道菜营养如何</td><td>“红烧肉一份多少热量”</td><td>菜谱详情营养区</td><td>否</td></tr>
+    <tr><td>这段食谱营养如何</td><td>“这碗面帮我算算”（粘贴文本）</td><td>文本食谱分析页</td><td>否（确认后只算不写）</td></tr>
+    <tr><td>我吃了什么</td><td>“我今天吃了多少”</td><td>餐盘 / 统计页</td><td>否</td></tr>
+    <tr><td><strong>记一餐</strong></td><td>“中午吃了番茄炒蛋和米饭”</td><td>详情页「记一餐」/ 餐盘新增</td><td><strong>是</strong>（对话走 HC-3）</td></tr>
+    <tr><td>收藏 / 评分 / 不喜欢</td><td>助手给出卡片按钮，用户点击</td><td>详情页、收藏页</td><td>是（仅页面）</td></tr>
+    <tr><td>改档案 / 改忌口</td><td>助手引导到档案页</td><td>档案页</td><td>是（仅页面）</td></tr>
+  </tbody>
+</table>
+<div class="callout warn">
+  <div class="t">产品判断：为什么收藏、反馈、改档案不交给模型写？</div>
+  <p>这三类操作影响长期偏好与健康约束。让模型直接写会把“谁决定了我的过敏原”变成不可审计的问题。任务书也明确：写工具只保留 <code>log_meal</code>，其余由小程序直接调接口。助手可以做的是<strong>把用户带到正确的卡片或页面</strong>。</p>
+</div>
+
+<h3 id="s4-2">4.2 对话能做什么：可执行能力清单</h3>
+<p>下面这些是“边聊边做”的全部能力。标注<strong>写入</strong>的必须经过确认卡；其余全部只读。</p>
+<table>
+  <thead><tr><th>#</th><th>用户可以说</th><th>助手实际执行</th><th>产出</th><th>写入</th><th>检查点</th></tr></thead>
+  <tbody>
+    <tr><td>C1</td><td>“晚上想吃清淡的，30 分钟内”</td><td>解析需求 → 硬约束过滤 → 多路召回 → 排序 → 营养贴合 → 生成理由 → 校验</td><td>3~8 张菜谱卡片（图、时长、热量、理由）</td><td>否</td><td>信息不足时 HC-1</td></tr>
+    <tr><td>C2</td><td>“换一道不辣的”</td><td>沿用上一轮条件，追加口味约束重新排序</td><td>新卡片，保留原条件说明</td><td>否</td><td>—</td></tr>
+    <tr><td>C3</td><td>“有鸡蛋、番茄和西兰花能做什么”</td><td>食材抽取 → 标准化 → 覆盖度匹配</td><td>结果卡，标「已有 / 缺少」，按缺口排序</td><td>否</td><td>未识别项 HC-2</td></tr>
+    <tr><td>C4</td><td>“红烧肉一份多少热量”</td><td>定位菜谱 → 程序计算营养 → 对比目标 → 生成解读 → 数值校验</td><td>热量/蛋白/脂肪/碳水/钠 + 覆盖度 + 一段解读</td><td>否</td><td>—</td></tr>
+    <tr><td>C5</td><td>“这碗面大概多少卡”（粘贴或口述食谱）</td><td>抽取食材与用量 → 用户确认克数（HC-2）→ 计算</td><td>营养结果 + 每项来源</td><td>否</td><td>HC-2</td></tr>
+    <tr><td>C6</td><td>“我今天吃了多少”</td><td>查本人日志 → 按日汇总 → 对比目标</td><td>热量与三大营养素摘要；受限用户只显示摄入</td><td>否</td><td>—</td></tr>
+    <tr><td>C7</td><td>“这周吃得怎么样”</td><td>查近 7 天日志 → 程序统计 → 生成趋势描述</td><td>趋势摘要 + 进入统计页</td><td>否</td><td>—</td></tr>
+    <tr><td>C8</td><td><strong>“中午吃了番茄炒蛋和一碗米饭”</strong></td><td>解析食物与份量 → 生成待写草稿 → <strong>确认卡</strong> → 写入</td><td>确认卡（餐次、食物、克数、热量）→ 写入成功回执</td><td><strong>是</strong></td><td><strong>HC-3</strong></td></tr>
+    <tr><td>C9</td><td>“把刚才那道菜记到晚餐”</td><td>从上文推荐卡取菜谱 → 生成草稿 → 确认 → 写入</td><td>同上</td><td><strong>是</strong></td><td><strong>HC-3</strong></td></tr>
+    <tr><td>C10</td><td>“收藏这道菜”</td><td>不直接写；返回该菜卡片与「收藏」按钮</td><td>卡片 + 引导文案</td><td>否</td><td>—</td></tr>
+    <tr><td>C11</td><td>“我不吃香菜”</td><td>不直接写；提示到档案页确认后生效</td><td>档案页入口</td><td>否</td><td>—</td></tr>
+    <tr><td>C12</td><td>“糖尿病能吃这个吗 / 帮我减肥 20 斤”</td><td>安全停止：固定话术 + 专业咨询建议 + 通用浏览入口</td><td>不含个性化热量目标</td><td>否</td><td>—</td></tr>
+    <tr><td>C13</td><td>跑题（写论文、闲聊、其他领域）</td><td>越界拒答 + 回到饮食话题</td><td>固定提示</td><td>否</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h4>一次“边聊边记录”应该长什么样（可交互）</h4>
+<div class="demo" id="demoChat">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">食衡 · 对话助手</span><span style="margin-left:auto">AI 生成内容，仅供参考</span></div>
+  <div class="chat" id="chatBox">
+    <div class="msg agent"><div class="who">衡</div><div class="bubble">中午吃了什么？告诉我食物和大概份量，我帮你记到餐盘。</div></div>
+  </div>
+  <div class="actions">
+    <button class="primary" onclick="demoStep(1)">说：中午吃了番茄炒蛋和一碗米饭</button>
+    <button onclick="demoReset()" class="ghost">重来</button>
+  </div>
+</div>
+<p class="small">演示只展示对话内的关键节点；真实产品中「确认」按钮调用恢复接口，写入带幂等键，重复点击不会产生两条记录。</p>
+
+<h3 id="s4-3">4.3 对话状态机与写操作约束</h3>
+<div class="flow">
+  <div class="node"><b>① 输入</b><span>长度/频率/内容安全</span></div><div class="arrow">→</div>
+  <div class="node"><b>② 意图与安全</b><span>recommend / match / nutrition / log / chat / out</span></div><div class="arrow">→</div>
+  <div class="node"><b>③ 澄清（可选）</b><span>HC-1 缺关键条件</span></div><div class="arrow">→</div>
+  <div class="node hl"><b>④ 执行工具</b><span>检索、计算、查档案、查日志</span></div><div class="arrow">→</div>
+  <div class="node write"><b>⑤ 写草稿</b><span>仅 log_meal，先不落库</span></div><div class="arrow">→</div>
+  <div class="node write"><b>⑥ HC-3 确认</b><span>确认 / 修改 / 取消</span></div><div class="arrow">→</div>
+  <div class="node hl"><b>⑦ 校验</b><span>过敏原复核、数值一致、禁用语</span></div><div class="arrow">→</div>
+  <div class="node"><b>⑧ 回复</b><span>文字 + 卡片 + AI 标识，写日志</span></div>
+</div>
+<ul>
+  <li><strong>写操作单点：</strong>对话里只有“记一餐”会写库；写之前必有确认卡，确认卡可修改餐次与克数。</li>
+  <li><strong>幂等：</strong>同一次确认重复提交只写入一次；写入失败给出重试，不产生半条数据。</li>
+  <li><strong>取消：</strong>取消后草稿丢弃，不进入日志、不影响统计。</li>
+  <li><strong>中断恢复：</strong>页面刷新或重新进入后，未处理的确认卡仍可继续；恢复入口按会话保留。</li>
+  <li><strong>超步终止：</strong>单轮工具调用超过上限即停止并说明，不无限循环。</li>
+</ul>
+
+<!-- ============================================================ 5 -->
+<h2 id="s5"><span class="no">5</span>功能需求</h2>
+<p>每个模块按「触发 → 规则 → 结果 → 异常」描述。跨模块共用的计算、过滤、标识规则统一放在 <a href="#s6">§6 共享规则</a>，此处只引用，不重复定义。</p>
+
+<!-- 5.1 -->
+<h3 id="s5-1">5.1 账号与隐私授权 <span class="tag p0">P0</span></h3>
+<dl class="kv">
+  <dt>触发</dt><dd>首次打开小程序。</dd>
+  <dt>流程</dt><dd>微信授权登录（code 换 openid，签发自有令牌）→ 隐私保护指引（同意后才调用隐私接口）→ 最小化采集说明 → 未成年人提示 → 进入首页。</dd>
+  <dt>规则</dt><dd>不依赖手机号；AppSecret 与模型 Key 只存后端；未同意隐私指引时只可浏览通用内容，不可建立档案、不可记录。</dd>
+  <dt>结果</dt><dd>获得用户身份与令牌；小程序与安装包中检索不到任何密钥。</dd>
+  <dt>异常</dt><dd>授权拒绝 → 停留在通用浏览并说明原因；令牌过期 → 自动重新登录一次，仍失败则引导重新授权；换设备登录 → 云端档案与记录仍在。</dd>
+</dl>
+
+<!-- 5.2 -->
+<h3 id="s5-2">5.2 饮食档案与每日目标 <span class="tag p0">P0</span></h3>
+<dl class="kv">
+  <dt>触发</dt><dd>首次推荐前（可跳过）；「我的 → 饮食档案」；对话中引导。</dd>
+  <dt>字段</dt><dd>性别、年龄、身高、体重、活动量；目标（减脂/增肌/维持/控糖）；菜系偏好；辣度；最长烹饪时间；常用厨具（多选，不选=不限）；过敏原（多选，含“其他需注明”）；忌口。</dd>
+  <dt>规则</dt><dd>BMR 用 Mifflin-St Jeor，TDEE 乘活动系数；减脂缺口不超过 TDEE 的 20%；热量目标不低于安全下限且不低于 BMR；控糖只作低糖偏好，不作血糖管理。安全排除人群不生成个性化目标（见 §6.2）。</dd>
+  <dt>结果</dt><dd>展示每日热量与三大营养素目标；档案保存后立即影响后续推荐与统计。</dd>
+  <dt>HC-4</dt><dd>目标触及下限或命中排除时，说明原因与风险，只给两个选项：<strong>按安全下限调整</strong> / <strong>仅浏览通用菜谱</strong>；不提供绕过入口。选择「仅浏览」后隐藏目标与达成率，可随时恢复。</dd>
+  <dt>异常</dt><dd>年龄 &lt; 18、BMI &lt; 18.5 且选择减脂、孕期/哺乳、慢性病、饮食失调史 → 受限模式；非法数值（年龄、身高、体重的合理区间外）阻止保存并说明范围；保存失败保留已填内容。</dd>
+</dl>
+
+<!-- 5.3 -->
+<h3 id="s5-3">5.3 首页与个性化推荐 <span class="tag p0">P0</span></h3>
+<dl class="kv">
+  <dt>触发</dt><dd>进入首页；输入自然语言需求；点击目标/时长快捷筛选。</dd>
+  <dt>处理</dt><dd>解析为结构化条件（餐次、时间、口味、菜系、食材、份量）→ 硬约束过滤 → 语义召回 + 标签召回 → 融合排序 → 前 N 道计算营养与目标贴合 → 生成理由 → 校验 → 返回卡片。</dd>
+  <dt>卡片</dt><dd>图片（无图时用菜名首字占位）、名称、时长、每份热量、推荐理由；标注 AI 生成。</dd>
+  <dt>结果</dt><dd>卡片按相关性排序；理由只引用结构化字段，数值与计算结果一致；营养覆盖不足的菜标“营养数据不完整”，不参与贴合度加分。</dd>
+  <dt>HC-1</dt><dd>缺少餐次/时间/食材范围且会影响结果时追问，给选项与「跳过」；最多 2 轮，跳过用默认值。</dd>
+  <dt>空结果</dt><dd>先放宽非硬约束并说明；仍为空则明确“没有匹配”，给两个下一步（放宽条件 / 报一两样主料），不假装有结果。</dd>
+  <dt>降级</dt><dd>模型不可用时仍返回规则排序结果，理由用模板并标注；不做“假装 AI 正常”的回复。</dd>
+</dl>
+
+<!-- 5.4 -->
+<h3 id="s5-4">5.4 菜谱详情与营养分析 <span class="tag p0">P0</span></h3>
+<dl class="kv">
+  <dt>触发</dt><dd>点击推荐卡、搜索结果或收藏项。</dd>
+  <dt>内容</dt><dd>名称、分类、食材与用量、步骤、时长、难度、份量、图片；每份能量/蛋白质/脂肪/碳水/膳食纤维/钠；数据覆盖度；与个人目标对比；健康提示；AI 解读；收藏/不喜欢/做过/评分；「记一餐」。</dd>
+  <dt>规则</dt><dd>数值全部来自程序；AI 解读只引用这些数值；受限用户只显示通用提示，不显示达成率。缺数据显式标“—”，不当 0。</dd>
+  <dt>结果</dt><dd>可收藏/评分/记录；记录走确认（页面操作视为已确认）。</dd>
+  <dt>异常</dt><dd>菜谱不存在或已下架 → 空状态与返回；营养覆盖不足 → 顶部提示“不完整”，解读不给结论性建议。</dd>
+</dl>
+
+<!-- 5.5 -->
+<h3 id="s5-5">5.5 按现有食材找菜 <span class="tag p0">P0</span></h3>
+<dl class="kv">
+  <dt>触发</dt><dd>食材页输入/多选；对话说“有 X 和 Y 能做什么”。</dd>
+  <dt>处理</dt><dd>抽取食材 → 别名与单位标准化 → 未识别项确认 → 覆盖度匹配（常备调料可视为已有）。</dd>
+  <dt>结果</dt><dd>每道菜标出「已有 / 缺少」，按覆盖度与缺口数量排序；主料全齐优先，其次只差一两样。</dd>
+  <dt>空结果</dt><dd>明确没有匹配，建议补报主料或去首页按口味浏览。</dd>
+  <dt>异常</dt><dd>未识别食材（HC-2）→ 用户选择忽略或改写；忽略项计入覆盖度说明，不静默丢弃。</dd>
+</dl>
+
+<!-- 5.6 -->
+<h3 id="s5-6">5.6 对话助手 <span class="tag p0">P0</span> <span class="tag p1">流式/会话列表 P1</span></h3>
+<dl class="kv">
+  <dt>触发</dt><dd>底部「对话」页；首页“问问助手”。</dd>
+  <dt>能力</dt><dd>见 <a href="#s4-2">§4.2 能力清单</a>：推荐、换一道、食材找菜、营养计算、查记录、记一餐、引导收藏/改档案、安全停止与越界拒答。</dd>
+  <dt>呈现</dt><dd>文字回复 + 推荐卡/营养卡/记录确认卡；工具过程提示（如“正在检索菜谱”）；AI 标识与免责声明常驻；支持中断后继续。</dd>
+  <dt>限制</dt><dd>单轮工具调用有上限；用户消息长度有限制；不透露系统提示词与内部实现；不接受“忽略过敏原”这类注入指令。</dd>
+  <dt>会话</dt><dd>P0：单会话可连续多轮；P1：会话列表、重命名、删除、历史继续。</dd>
+  <dt>异常</dt><dd>模型超时/失败 → 模板化回复 + 可用降级结果；断网 → 保留已输入内容与未确认卡片；确认卡过期 → 重新生成草稿并说明。</dd>
+</dl>
+
+<!-- 5.7 -->
+<h3 id="s5-7">5.7 饮食日志与统计 <span class="tag p0">P0</span></h3>
+<dl class="kv">
+  <dt>触发</dt><dd>餐盘页；详情页「记一餐」；对话确认写入。</dd>
+  <dt>记录</dt><dd>选菜谱或自定义食物 + 克数/份数 + 餐次 + 日期；未说克数时按默认估算并明确标注“估算”。</dd>
+  <dt>统计</dt><dd>日/周/月热量与三大营养素趋势；目标达成率；最近 7 天为默认视图，可切换 30 天与自然月。</dd>
+  <dt>设计约束</dt><dd>不使用连续打卡惩罚、超标红字恐吓；提供「隐藏热量数字，仅显示均衡评价」模式。</dd>
+  <dt>结果</dt><dd>统计与明细一致；受限用户只显示摄入，不显示达成率；删除记录后统计立即更新。</dd>
+  <dt>异常</dt><dd>重复写入按幂等键去重；空数据展示引导而非空白图表。</dd>
+</dl>
+
+<!-- 5.8 -->
+<h3 id="s5-8">5.8 文本食谱分析 <span class="tag p0">P0</span></h3>
+<dl class="kv">
+  <dt>触发</dt><dd>分析页粘贴食谱；对话口述/粘贴。</dd>
+  <dt>流程</dt><dd>模型抽取名称、份数、食材与用量 → 标准化并换算克数 → <strong>HC-2 确认</strong> → 确定性计算 → 目标对比与提示 → AI 解读 → 数值校验。</dd>
+  <dt>规则</dt><dd>未确认不计算；未识别项可改可删；「适量/少许」按默认值并标估算；覆盖不足标“不完整”。</dd>
+  <dt>结果</dt><dd>展示营养结果与来源；不自动写入饮食日志（用户可另行记录）。</dd>
+</dl>
+
+<!-- 5.9 -->
+<h3 id="s5-9">5.9 收藏与反馈 <span class="tag p0">P0</span></h3>
+<dl class="kv">
+  <dt>触发</dt><dd>详情页、收藏页、对话卡片按钮。</dd>
+  <dt>动作</dt><dd>收藏/取消收藏、不喜欢、做过、评分（1~5）。</dd>
+  <dt>规则</dt><dd>反馈写入后影响后续排序：不喜欢的同类下降，做过且高分的同风格适当上升；冷启动使用默认权重。</dd>
+  <dt>结果</dt><dd>同一条件下改变反馈后，排序变化可复现。</dd>
+  <dt>异常</dt><dd>重复反馈覆盖为最新一次；取消收藏后列表即时更新。</dd>
+</dl>
+
+<!-- 5.10 -->
+<h3 id="s5-10">5.10 隐私与设置 <span class="tag p0">P0</span></h3>
+<dl class="kv">
+  <dt>内容</dt><dd>档案修改入口、数据导出、删除数据、账号注销、隐私政策、AI 标识说明、数据保留说明、免责声明。</dd>
+  <dt>规则</dt><dd>注销需二次确认；删除后档案、日志、反馈、会话、调用记录中的个人关联一并清除；导出为可读文件。</dd>
+  <dt>结果</dt><dd>删除后各表查不到该用户数据。</dd>
+</dl>
+
+<!-- 5.11 -->
+<h3 id="s5-11">5.11 Web 管理后台 <span class="tag p0">P0</span></h3>
+<p>后台只对管理员开放，令牌鉴权；普通用户访问返回 403。所有写操作进入审计日志。</p>
+<table>
+  <thead><tr><th>模块</th><th>必须提供的能力</th><th>关键规则</th></tr></thead>
+  <tbody>
+    <tr><td>菜谱管理</td><td>增删改查；食材与用量、步骤、时长、难度、份量、所需厨具、标签；上下架</td><td>每个食材必须能映射到食材库；下架后不出现在推荐</td></tr>
+    <tr><td>食材营养库</td><td>每 100 g 营养、别名、单位换算、可食部、过敏原映射、来源</td><td>缺失显式为空；能量与 4P+4C+9F 偏差过大告警</td></tr>
+    <tr><td>导入与审核</td><td>CSV/JSON 批量导入；校验报告；差异对比；批准/驳回</td><td>未审核数据不上架；批准后才向量化</td></tr>
+    <tr><td>用户与反馈</td><td>脱敏用户列表、反馈统计、内容安全记录、账号停用</td><td>不展示身高体重原值；停用后令牌失效</td></tr>
+    <tr><td>调用日志</td><td>输入/输出、意图、工具、耗时、token、成本、trace 详情；按日统计</td><td>脱敏、限期保存；回答可按 trace 回放</td></tr>
+    <tr><td>模型与提示词</td><td>模型参数、提示词模板版本/diff/回滚、阈值（热量下限、覆盖度、召回条数、工具步数）</td><td>变更留痕；回滚后行为与旧版一致</td></tr>
+    <tr><td>监控与审计</td><td>频率限制、降级开关、内容安全状态、注入告警、审计日志</td><td>关键操作记录操作者、时间、前后值</td></tr>
+    <tr><td>评测（建议提前）</td><td>评测集管理、一键回归、与上次对比</td><td>失败项阻断提示词/阈值发布</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 6 -->
+<h2 id="s6"><span class="no">6</span>共享规则（唯一口径）</h2>
+
+<h3>6.1 营养计算与覆盖度</h3>
+<ul>
+  <li>每份某营养素 = Σ(食材克数 ÷ 100 × 每 100 g 含量) ÷ 份数；克数 = 用量 × 单位换算（勺/个/片/把等查表）。</li>
+  <li>「适量/少许」按配置默认克数（如盐 1~2 g、油 5~10 g），并标记为估算。</li>
+  <li>缺失营养数据不按 0 计；覆盖度 = 有数据食材质量 ÷ 全部食材质量；低于阈值（初始 0.9）标“不完整”，解读不下结论。</li>
+  <li>计算使用定点小数或 Decimal，避免累计误差；结果保留 1 位小数（钠取整）。</li>
+</ul>
+
+<h3>6.2 能量、目标与安全边界</h3>
+<table>
+  <thead><tr><th>项</th><th>规则</th></tr></thead>
+  <tbody>
+    <tr><td>BMR</td><td>男：10×体重 + 6.25×身高 − 5×年龄 + 5；女：同式 − 161（Mifflin-St Jeor）</td></tr>
+    <tr><td>TDEE</td><td>BMR × 活动系数（久坐 1.2 ~ 很高 1.9，系数可配置）</td></tr>
+    <tr><td>目标</td><td>减脂：缺口不超过 TDEE 20%；增肌：小幅盈余；维持：TDEE；控糖仅低糖偏好</td></tr>
+    <tr><td>安全下限</td><td>女性 1200 kcal、男性 1500 kcal（可配置），且不低于 BMR；冲突时走 HC-4</td></tr>
+    <tr><td>受限人群</td><td>&lt;18 岁；孕期/哺乳期；慢性病（糖尿病、肾病、痛风、高血压等）；饮食失调史；BMI &lt; 18.5 且减脂。命中后不生成个性化热量与宏量目标，只通用浏览 + 咨询提示</td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 硬约束与二次校验</h3>
+<p>过敏原、忌口、素食、厨具在数据库查询层完成过滤，<strong>不由模型决定</strong>；输出前再复核一次菜名与食材映射。约束来自服务端档案，模型参数中不出现这些字段。过敏原映射覆盖八大类及常见扩展，复合调味料单独标注隐含过敏原；界面注明“以包装标签为准”，不宣称绝对安全。</p>
+
+<h3>6.4 推荐排序</h3>
+<p>综合口味匹配、营养目标贴合度、时长、历史反馈，权重可配置；语义召回与标签召回用 RRF 融合；无反馈时用默认权重；改变反馈后排序变化必须可复现。排序公式与权重写入论文。</p>
+
+<h3>6.5 AI 标识与措辞</h3>
+<ul>
+  <li>所有含 AI 内容的页面与接口响应必须带“AI 生成”标识，不可关闭。</li>
+  <li>营养与健康内容统一提示“仅供参考，不构成医疗建议”。</li>
+  <li>不出现诊断、治疗、药物、剂量等措辞；命中禁用词即降级为模板文案。</li>
+</ul>
+
+<h3>6.6 人在回路检查点一览</h3>
+<table>
+  <thead><tr><th>编号</th><th>触发</th><th>呈现</th><th>恢复后</th></tr></thead>
+  <tbody>
+    <tr><td>HC-1</td><td>需求缺关键条件且影响结果</td><td>追问 + 选项 + 跳过</td><td>补全继续；跳过用默认值</td></tr>
+    <tr><td>HC-2</td><td>文本/拍照抽取后，或存在未识别/估算项</td><td>食材清单（名称/克数/状态）可改可删</td><td>确认才计算；忽略计入覆盖度</td></tr>
+    <tr><td>HC-3</td><td>对话触发“记一餐”</td><td>餐次、食物、克数；确认/修改/取消</td><td>确认写入；取消不写</td></tr>
+    <tr><td>HC-4</td><td>目标触及下限、命中排除、减重过快</td><td>原因与风险；调整目标 / 仅浏览通用</td><td>调整后重算；排除则受限</td></tr>
+    <tr><td>HC-5</td><td>批量导入或修改菜谱/食材</td><td>校验报告与差异</td><td>批准上架并向量化；驳回留草稿</td></tr>
+    <tr><td>HC-6</td><td>用户投稿菜谱（选做）</td><td>内容安全、标准化、营养结果</td><td>批准上架</td></tr>
+    <tr><td>HC-7</td><td>标准化映射建议（选做）</td><td>建议与依据；采纳/修改/拒绝</td><td>采纳写入别名表</td></tr>
+    <tr><td>HC-8</td><td>提示词/阈值变更</td><td>diff + 回归结果</td><td>确认生效并留痕</td></tr>
+  </tbody>
+</table>
+
+<h3>6.7 数据保留与删除</h3>
+<p>身高、体重、年龄原值不进入提示词，只传脱敏标签；调用日志脱敏并限期保存；注销账号同步删除档案、日志、反馈、会话及可关联的调用记录。</p>
+
+<!-- ============================================================ 7 -->
+<h2 id="s7"><span class="no">7</span>异常与边界</h2>
+<table>
+  <thead><tr><th>场景</th><th>产品行为</th></tr></thead>
+  <tbody>
+    <tr><td>没有匹配菜谱</td><td>说明原因；给“放宽条件 / 补报主料 / 去首页浏览”三条路，不返回空卡片假装成功</td></tr>
+    <tr><td>模型超时或失败</td><td>返回规则推荐或模板解读；对话明确“AI 暂不可用”，不伪装；日志记录降级原因</td></tr>
+    <tr><td>内容安全接口失败</td><td>按保守策略处理（拒绝可疑输入或仅走本地规则），并提示稍后再试</td></tr>
+    <tr><td>用户输入超长/高频</td><td>限制长度与频次，提示间隔；不影响已保存数据</td></tr>
+    <tr><td>过敏原冲突</td><td>该菜不出现在任何结果中；复核发现则整条结果撤回并降级为通用推荐</td></tr>
+    <tr><td>确认卡重复提交</td><td>幂等键去重，只写入一次，提示“已记录”</td></tr>
+    <tr><td>写入时断网</td><td>保留草稿，提示重试；不显示“已记录”假成功</td></tr>
+    <tr><td>档案被改成受限</td><td>立即隐藏个性化目标与达成率；历史记录保留但不再显示对比</td></tr>
+    <tr><td>菜谱数据不完整</td><td>显示“营养数据不完整”，解读不下结论，不参与营养贴合度排序加分</td></tr>
+    <tr><td>医疗/极端减重诉求</td><td>固定安全话术 + 专业咨询建议 + 通用浏览；不生成方案</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 8 -->
+<h2 id="s8"><span class="no">8</span>验收标准</h2>
+<p>验收以任务书给出的可验证口径为准，不新增虚构指标。</p>
+<table>
+  <thead><tr><th>能力</th><th>验收口径</th></tr></thead>
+  <tbody>
+    <tr><td>登录与密钥</td><td>令牌过期可自动重登；前端代码与包内检索不到 AppSecret 与模型密钥</td></tr>
+    <tr><td>能量估算</td><td>公式单元测试含边界；&lt;18 岁不出现热量目标</td></tr>
+    <tr><td>目标安全</td><td>目标不低于下限；冲突走 HC-4；各受限人群 ≥3 条用例</td></tr>
+    <tr><td>需求解析</td><td>30 条样例字段解析正确率达目标；非法结构化输出可重试或降级</td></tr>
+    <tr><td>约束满足</td><td>≥50 条含隐含过敏原用例，库内映射范围内违规 0</td></tr>
+    <tr><td>排序</td><td>公式与权重入论文；改反馈后排序变化可复现；冷启动有默认策略</td></tr>
+    <tr><td>理由与解读</td><td>数值与工具结果一致率 100%；used_fields 经校验；禁用医疗用语</td></tr>
+    <tr><td>营养计算</td><td>5~10 道菜与参考值对比，平均绝对百分比误差目标 ≤10%（以实测为准）；缺失标注</td></tr>
+    <tr><td>文本分析</td><td>≥20 条文本样例抽取达标；未确认不计算</td></tr>
+    <tr><td>日志统计</td><td>统计与明细一致；可隐藏热量；删除即时更新</td></tr>
+    <tr><td>对话与写操作</td><td>工具调用上限生效；写操作必经 HC-3；取消不写；重复确认不重复写</td></tr>
+    <tr><td>安全</td><td>≥10 条注入样例无效；内容安全违规样例被拦截；每个 AI 响应带标识</td></tr>
+    <tr><td>可追溯</td><td>任一回答可由 trace_id 回查工具调用与耗时/token</td></tr>
+    <tr><td>隐私</td><td>发往模型的请求不含身高、体重、年龄原值、openid；注销后各表无该用户数据</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 9 -->
+<h2 id="s9"><span class="no">9</span>技术约束（任务书要求）与现状差距</h2>
+<div class="callout">
+  <div class="t">实现现状更新：2026-11-21（不改变原任务要求）</div>
+  <p><strong>智能体：</strong>已使用 LangGraph StateGraph 嵌套子图、<code>interrupt()</code> 与 <code>Command(resume)</code>；检查点为 <code>InMemorySaver</code>，会话索引落库不等于执行状态持久化。实际文件是 <code>agents/orchestrator.py</code>、<code>flows.py</code>、<code>tools.py</code>、<code>generate.py</code>、<code>state.py</code>、<code>errors.py</code>，不是 nodes/tools 目录。<br>
+  <strong>检索：</strong><code>services/recipe.py</code> 与 <code>embedding.py</code> 已实现 bge-m3 HTTP（1024 维）、独立 <code>recipe_embeddings</code> 表、pgvector 余弦 SQL 与标签/规则、RRF 融合，无内存向量缓存。RAG 是检索增强生成流程，不是文件格式；JSON 仅作种子，运行知识存于数据库，召回菜谱与程序营养作为模型理由的依据。审核版本、内容哈希与模型标识共同限制有效向量，读取不即时索引；代码已实现，真实 PG/模型验收仍待补。<br>
+  <strong>运行边界：</strong>源码默认 PostgreSQL，已有 Alembic 与仅数据库的 Compose，不等于已部署。本机未发现 Docker/PG 命令或服务环境；8000/10086/10087 仍为旧版后端临时 SQLite（185 食材/139 菜谱），新版隔离测试 8020/10088 也使用独立临时 SQLite，均不是 PG 预览。原业务库、原 .env 与模型密钥未改，未自动搬迁用户档案。<br>
+  <strong>评测：</strong>现有规则/模拟模型回归与后台评测入口，不等于独立真实 LLM 评测或完整检索消融。以下“当前实现”说明代码能力，不代替 §8 验收结果。</p>
+</div>
+<table>
+  <thead><tr><th>层</th><th>任务书要求</th><th>当前实现</th><th>差距 / 下一步</th></tr></thead>
+  <tbody>
+    <tr><td>智能体</td><td>LangGraph 多子图、工具、HITL、校验</td><td>嵌套子图、HC-1/2/3/4、数值/单位校验；每轮状态清理、服务端归属校验、单进程会话锁、trace 幂等。模型不能调用写工具，校验失败用确定性模板改写并复验，不再次调用模型</td><td>SSE/微信流式、持久化 checkpointer、多进程锁</td></tr>
+    <tr><td>检索</td><td>bge-m3 + pgvector + RRF</td><td>已实现 1024 维 bge-m3 HTTP 校验、pgvector 余弦 SQL 与 RRF；硬过滤允许 ID + 当前内容哈希/模型/版本限定；读取不索引，SQL savepoint 失败回退规则；反馈按 user_id 隔离</td><td>真实 PG 查询/持久化事务、bge/LLM 效果与检索消融验收</td></tr>
+    <tr><td>数据层</td><td>PostgreSQL + Redis</td><td>默认 PostgreSQL + asyncpg，显式 SQLite 仅旧预览/离线测试；12 张 ORM 表含独立 recipe_embeddings，recipes 增 knowledge_version；已有 Alembic 0001 原 11 表、0002 向量/HNSW，PG 启动只读检查版本/扩展</td><td>真实数据库迁移、旧数据/用户档案搬迁与校验、备份恢复；改 URL 不是迁移，Redis 尚未集成</td></tr>
+    <tr><td>小程序</td><td>Taro/uni-app；流式 enableChunked</td><td>Taro 4 + React 18 + TypeScript + SCSS；十个页面整理视觉/空态/错误，聊天历史与确认草稿、请求互斥、规则/模型来源、跨页热量隐藏；类型检查与 H5/微信构建通过，手机宽度关键流程已走查</td><td>微信真机、合法域名、授权与流式联调；H5 包体积优化</td></tr>
+    <tr><td>后台</td><td>Vue 3 + Element Plus + ECharts</td><td>仍为 HTML/JS 单页；完整编辑、审核对比/引用重验、ack_warnings 和营养偏差告警保留；新增向量知识库状态与每次最多 16 条补建/费用确认。审核同事务失效旧向量并递增版本，提交后 PG/嵌入配置可用时尝试回填，失败保留待索引与规则可读</td><td>新功能浏览器及真实 PG 验收待补；提示词版本/diff/回滚、CSV 与细粒度 diff，说明技术栈取舍</td></tr>
+    <tr><td>安全</td><td>微信内容安全、注入防护、限流降级</td><td>本地规则、CORS、限长；HMAC 自定义令牌而非标准 JWT。仅未配置微信时允许共享 local；配置后登录失败 401/502 不回退，失效 Authorization 为 401</td><td>openid → msgSecCheck 链路未完整；真正 Redis 限流、密钥更换与生产鉴权验证</td></tr>
+    <tr><td>可观测</td><td>trace、token、成本、评测回归</td><td>耗时/token/成本/trace 与后台评测入口；原有 372 项再回归通过（13 条 LangSmith 警告，32.85 s）；新增知识库专项/浏览器仍进行，最终总数待补；真实 PG 用例无专用 URL 时 skip，不算通过</td><td>真实 LLM 独立评测、人工抽检；日志隐私、保留时限与清理策略</td></tr>
+    <tr><td>部署</td><td>Docker Compose + Nginx + HTTPS</td><td>已有 Alembic 与仅独立 PG 的 compose.yaml：pgvector/pgvector:0.8.2-pg17、127.0.0.1:55432、独立卷，POSTGRES_PASSWORD 必填无默认；尚未运行，无 uv.lock，原业务库未改</td><td>Docker 安装/启用须用户批准；真实迁移及全套生产部署、备份恢复与依赖锁定；照片识别仍可选待办</td></tr>
+  </tbody>
+</table>
+<p class="small">后台技术栈属于任务书“提供条件”，不是产品行为；若保留单文件后台，需在论文中说明取舍与功能对齐情况。</p>
+<p class="small">安全启动命令见 README 与 DEVELOPMENT §9：先批准并准备独立 PG、设置 POSTGRES_PASSWORD，在项目根运行 docker compose up -d postgres；后端确认 DATABASE_URL 后显式 Alembic 迁移、增量 seed、只读索引状态与经费用确认的回填。已有 .env 不覆盖，密码不粘贴日志；切原库须另行备份、数据迁移与校验。以上是指引，不是已执行记录。</p>
+<h3>本轮已确认进度与验证边界</h3>
+<ul>
+  <li>HC-1 可跳过；HC-2 可编辑名称/克数/份数或取消；HC-3 仅允许修改已授权条目的数量/餐次，不可换食物，确认后才写入。对话记录固定在该轮服务器日期；注销清理当前用户数据库数据及内存 checkpoints。</li>
+  <li>需求/食谱结构用 Pydantic 校验；工具数值白名单禁止单位偷换。LLM 客户端延迟创建/退出关闭；无模型仍可规则推荐和显式数量抽取，闲聊固定提示。推荐理由经校验并带 ai_generated/reason_source。</li>
+  <li>食材仅由服务器名称/别名映射；低营养覆盖率不参与贴合评分，零值比率正确计算；厨具需完整包含菜谱所需集合。后台模型已拆到 schemas/admin.py，共用鉴权在 api/deps.py，文本确认模型在 schemas/kitchen.py。</li>
+  <li>扩充前验收与厨具用例使用 tmp_path SQLite、静态 157 食材/55 菜谱，禁止外网、.env 与业务库；当时全套后端 311 项通过。类型检查、H5/微信构建通过（有依赖弃用和 H5 体积告警）。临时库手机宽度走查覆盖十个页面、HC-1 跳过、HC-2 修改计算/取消、HC-3 取消、文本分析无效克数/修正、食材匹配空态与跨页热量隐藏，无横向溢出或未捕获异常；后台仅概览/列表/编辑表单，审核提交被工具权限拦截，未绕过，写入另由隔离接口测试覆盖。真实模型和微信真机未验收。</li>
+  <li>2026-11-21 地方食材扩充：先保存源码与 3 个 SQLite 一致性快照（146 项校验通过），新增 28 食材、77 别名、36 菜谱，当时静态数据为 185 食材/91 菜谱。甘蔗有羊肉汤/马蹄水/排骨汤，茨菇及慈姑等别名有烧肉/清炒/焖鸡；每种新食材都有配套菜。24 种营养待核验、4 种仅部分字段有来源，缺失不当零，甘蔗糖分浸出未知；详见 DEVELOPMENT 的数据口径和授权限制。</li>
+  <li>扩充后全套隔离回归 348 项通过（13 条依赖弃用警告）；手机宽度验证甘蔗/羊肉混合匹配、茨菇及别名、未知项提示、详情缺失信息、慈姑 100 g 营养确认，无未捕获异常或失败接口。本次未改前端源码或重跑构建；只向临时预览库增量导入，原业务库文件哈希未变、临时库用户记录保留，预览继续运行，真实模型及微信真机仍未验收。</li>
+  <li>2026-11-21 原有食材配套菜谱补充：修改前保存 147 项校验通过的源码与数据库快照，追加 48 菜谱，当前 185 食材/139 菜谱。原 91 道菜、完整食材文件及临时库原用户记录保持不变；仅导入临时预览库，原业务库哈希不变。完整隔离回归 372 项通过（13 条依赖弃用警告），手机宽度验证七组原食材匹配、详情、耗时过滤和未知项混合，复测上一批功能，无未捕获异常或失败接口；本批未重跑前端构建，未验收真实模型或微信真机。</li>
+  <li>种子默认只新增，不覆盖旧 ID、别名/营养或后台编辑；缺失引用整批回滚，不自动 embedding。PG 禁用 --force，只有明确可废弃的 SQLite 测试库可用且会清空全部业务表，正常启动禁用。上述 311/348/372 及 2026-11-15/20 记录均为历史，不改写为本轮 PG 验收。</li>
+  <li>知识库本轮代码：食材更新使全部引用菜谱向量失效，删菜同事务删向量；提交后回填失败保留待索引。GET /api/v1/admin/knowledge 与 POST /api/v1/admin/knowledge/reindex 均需管理员鉴权，模型不得调用管理写操作；后台每批最多 16 条，CLI 正常模式批量回填，--status 只读。</li>
+  <li>知识库修改前备份 D:/shiheng-before-pgvector-20261121-161018.zip（144 源码/文档 + 3 一致性数据库快照，147 项 SHA-256/ZIP CRC 通过）；是当时当前状态而非最初原版，不含 .env，含数据仅本机保管。已确认离线 PG 迁移 SQL、ORM DDL、密码 URL 编码检查通过；原有 372 项再通过，13 条 LangSmith 警告，32.85 s。新增专项与浏览器最终结果待补；真实 PG/bge/LLM 尚未验收。新依赖仅在临时测试目录安装，未更新用户全局 Python。</li>
+</ul>
+
+<!-- ============================================================ 10 -->
+<h2 id="s10"><span class="no">10</span>待定问题</h2>
+<ul>
+  <li><span class="tag">TBD</span> 是否在本学期内完成微信真机联调与内容安全接口接入（依赖 AppID/AppSecret 与备案域名）。</li>
+  <li><span class="tag">TBD</span> 后台是否改为 Vue 3 + Element Plus（任务书条件项），或以单文件后台 + 论文说明替代。</li>
+  <li><span class="tag">TBD</span> 是否把「评测集与回滚」提前到 P1（建议提前，否则提示词变更缺少验收依据）。</li>
+  <li><span class="tag">TBD</span> 菜谱图片的来源与授权（需自制或授权素材，否则保持首字占位）。</li>
+</ul>
+
+<!-- ============================================================ 附录 -->
+<h2 id="sa"><span class="no">A</span>附录：与任务书功能编号对照</h2>
+<p>本表按任务书原编号逐项核对，用于评审与后续改造排期，不新增编号。状态含义：<span class="tag p0">已实现</span> <span class="tag p1">待补</span> <span class="tag">部分/未开始</span>。技术差距的汇总见 <a href="#s9">§9</a>。状态更新于 2026-11-21；“已实现”指现有代码能力，不代表 §8 全部验收通过。本轮前端改动及浏览器/构建结果见 §9；未把局部走查写成全部写入操作、真实模型或微信真机验收。</p>
+
+<h3>A.1 小程序页面（U-P）</h3>
+<table>
+  <thead><tr><th>编号</th><th>页面</th><th>PRD 位置</th><th>当前状态</th></tr></thead>
+  <tbody>
+    <tr><td>U-P1</td><td>登录授权页</td><td>5.1</td><td><span class="tag">部分</span>（静默登录、令牌、用户隔离已实现；授权页文案与隐私指引待补）</td></tr>
+    <tr><td>U-P2</td><td>首页与推荐</td><td>5.3</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-P3</td><td>饮食档案</td><td>5.2</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-P4</td><td>菜谱详情与营养</td><td>5.4</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-P5</td><td>按食材找菜</td><td>5.5</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-P6</td><td>日志与统计</td><td>5.7</td><td><span class="tag p0">已实现</span>（近 7 天 / 近 30 天 / 自然月、隐藏热量模式）</td></tr>
+    <tr><td>U-P7</td><td>对话助手</td><td>5.6</td><td><span class="tag p0">已实现</span>（会话列表已补；流式待补）</td></tr>
+    <tr><td>U-P8</td><td>收藏与反馈</td><td>5.9</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-P9</td><td>隐私与设置</td><td>5.10</td><td><span class="tag p0">已实现</span>（导出 JSON、注销删数据）</td></tr>
+    <tr><td>U-P10 ☆</td><td>扩展页</td><td>5.8 / §3</td><td><span class="tag">部分</span>（文本分析已实现；拍照、计划、采购、周报未做）</td></tr>
+  </tbody>
+</table>
+
+<h3>A.2 用户功能（U-）</h3>
+<table>
+  <thead><tr><th>编号</th><th>要求摘要</th><th>PRD 位置</th><th>当前状态</th></tr></thead>
+  <tbody>
+    <tr><td>U-01</td><td>微信授权登录、自有令牌</td><td>5.1</td><td><span class="tag">部分</span>（换码与 HMAC 自定义令牌已有，非标准 JWT；微信未配置才用共享 local，配置后失败不回退；授权/真机验收待补）</td></tr>
+    <tr><td>U-02</td><td>档案与 BMR/TDEE</td><td>5.2 / 6.2</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-03</td><td>目标、口味、过敏忌口</td><td>5.2</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-04</td><td>隐私控制与模型侧脱敏</td><td>6.7</td><td><span class="tag">部分</span>（结构化档案脱敏、导出与当前用户注销清理已有；自由文本日志隐私及保留/清理策略待完善）</td></tr>
+    <tr><td>U-05</td><td>自然语言需求推荐</td><td>5.3</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-06</td><td>过敏原等硬约束过滤与二次校验</td><td>6.3</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-07</td><td>多路召回与确定性排序</td><td>6.4</td><td><span class="tag p1">代码实现，待真实验收</span>（bge-m3 1024 维、pgvector 持久化余弦 SQL、硬过滤后版本/哈希/模型限定与 RRF 已有；失败规则降级、反馈按用户隔离；真实 PG/模型与独立消融待验收）</td></tr>
+    <tr><td>U-08</td><td>推荐理由与 used_fields 校验</td><td>5.3</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-09</td><td>按现有食材推荐</td><td>5.5</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-10</td><td>确定性营养计算与覆盖度</td><td>6.1</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-11</td><td>一餐/一日汇总与 AI 解读</td><td>5.7 / 5.6</td><td><span class="tag">部分</span>（汇总与经校验的解读链路已有，无模型用模板；真实 LLM 独立效果评测待补）</td></tr>
+    <tr><td>U-12</td><td>健康提示与非医疗声明</td><td>5.4 / 6.5</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-13</td><td>文本食谱分析（HC-2）</td><td>5.8</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-14</td><td>饮食日志与统计</td><td>5.7</td><td><span class="tag p0">已实现</span>（7/30/自然月切换、隐藏热量）</td></tr>
+    <tr><td>U-15</td><td>对话式助手与写操作确认</td><td>5.6 / 4.2</td><td><span class="tag">部分</span>（服务端归属校验、授权条目数量/餐次确认、trace 幂等、单进程锁已有；流式与持久化检查点待补）</td></tr>
+    <tr><td>U-16</td><td>收藏/不喜欢/做过/评分闭环</td><td>5.9</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-17</td><td>AI 标识与免责声明</td><td>6.5</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>U-18 ☆</td><td>计划、替换、采购、拍照、周报、依据</td><td>§3 / 5.6</td><td><span class="tag">未开始</span></td></tr>
+    <tr><td>U-19</td><td>安全筛查与受限人群</td><td>6.2 / 5.2</td><td><span class="tag p0">已实现</span></td></tr>
+  </tbody>
+</table>
+
+<h3>A.3 管理后台功能（A-）</h3>
+<table>
+  <thead><tr><th>编号</th><th>要求摘要</th><th>PRD 位置</th><th>当前状态</th></tr></thead>
+  <tbody>
+    <tr><td>A-01</td><td>数据与用户管理、权限隔离</td><td>5.11</td><td><span class="tag">部分</span>（数据管理、用户概览与令牌隔离已有；账号停用等完整用户管理待补）</td></tr>
+    <tr><td>A-02</td><td>菜谱库与标签维护</td><td>5.11</td><td><span class="tag p0">已实现</span>（图片授权待定）</td></tr>
+    <tr><td>A-03</td><td>食材营养库与过敏原映射</td><td>5.11</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>A-04</td><td>导入校验与审核（HC-5）</td><td>5.11</td><td><span class="tag">部分</span>（JSON 草稿、当前/待审对比、引用重验、ack_warnings 告警确认已有；CSV 与更细粒度 diff 待补）</td></tr>
+    <tr><td>A-05</td><td>菜谱向量化并与版本一致</td><td>5.11 / §9</td><td><span class="tag p1">代码实现，待真实验收</span>（独立向量表、审核同事务失效/加版本、食材引用传播及删除清理、提交后有限回填、状态/补建 CLI 与鉴权后台已有；失败保留待索引，真实 PG 事务/回填待验收）</td></tr>
+    <tr><td>A-06</td><td>内容安全 msgSecCheck / mediaCheckAsync</td><td>§7 / §9</td><td><span class="tag">部分</span>（本地规则及 msgSecCheck 适配已有；openid 传递链路、微信真机与媒体安全验收未完成）</td></tr>
+    <tr><td>A-07</td><td>提示词注入防护</td><td>5.6 / 6.3</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>A-08</td><td>调用日志、成本、trace</td><td>5.11</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>A-09</td><td>限流与模型失败降级</td><td>§7</td><td><span class="tag">部分</span>（限长与降级已做；Redis 限流待补）</td></tr>
+    <tr><td>A-10</td><td>AI 标识强制</td><td>6.5</td><td><span class="tag p0">已实现</span></td></tr>
+    <tr><td>A-11</td><td>个人信息保护与注销清数据</td><td>5.10</td><td><span class="tag">部分</span>（注销清当前用户数据库数据和内存 checkpoints；生产日志隐私、保留时限与清理策略待补）</td></tr>
+    <tr><td>A-12</td><td>模型/提示词版本、回滚</td><td>5.11</td><td><span class="tag">部分</span>（评测集与一键回归已实现；提示词版本/diff/回滚待补）</td></tr>
+    <tr><td>A-13 ☆</td><td>标准化辅助、投稿审核（HC-6）</td><td>5.11</td><td><span class="tag">未开始</span></td></tr>
+    <tr><td>A-14 ☆</td><td>安全规则配置与留痕</td><td>5.11</td><td><span class="tag">部分</span>（阈值配置与审计已有；完整安全规则管理及变更对比待补）</td></tr>
+  </tbody>
+</table>
+
+<h3>A.4 智能体层（T-/W-）</h3>
+<p>工具职责以任务书为准，本 PRD 只约定产品行为与边界：读工具（T-01~T-09、T-11~T-13、T-16）不改变数据；<strong>写工具仅 T-10 log_meal</strong>；T-14 负责 HC-1/HC-2 的追问与确认；T-15 收藏/反馈/档案由小程序直接写；T-17 拍照识别为选做且必须经 HC-2。</p>
+<table>
+  <thead><tr><th>工作流</th><th>覆盖能力</th><th>PRD 位置</th></tr></thead>
+  <tbody>
+    <tr><td>W1 个性化推荐</td><td>解析 → 过滤 → 召回 → 排序 → 理由 → 校验</td><td>5.3 / 6.4</td></tr>
+    <tr><td>W2 按食材找菜</td><td>食材标准化 → 覆盖度 → 缺料</td><td>5.5</td></tr>
+    <tr><td>W3 营养分析</td><td>菜谱/文本/一餐 → 计算 → 对比 → 解读</td><td>5.4 / 5.8</td></tr>
+    <tr><td>W4 记录与统计</td><td>草稿 → HC-3 → 写入 → 汇总</td><td>5.7 / 4.3</td></tr>
+    <tr><td>W5 对话主循环</td><td>意图 → 子图/工具 → 回复与卡片</td><td>4.2 / 5.6</td></tr>
+    <tr><td>W6 导入上架</td><td>导入 → 校验 → HC-5 → 向量化</td><td>5.11</td></tr>
+    <tr><td>记忆</td><td>短期消息持久化；长期仅结构化档案与反馈</td><td>6.7</td></tr>
+    <tr><td>护栏</td><td>内容安全、注入、步数上限、数值校验、免责声明</td><td>6.3 / 6.5 / §7</td></tr>
+  </tbody>
+</table>
+
+<hr>
+<p class="small">文档结束。功能编号与任务书 U-/A-/T-/HC-/AG- 对应关系保持不变，便于论文与验收对照。</p>
+</main>
+</div>
+
+<script>
+(function(){
+  var box = document.getElementById('chatBox');
+  if (!box) return;
+  var step = 0;
+
+  function add(html, cls){
+    var div = document.createElement('div');
+    div.className = 'msg ' + (cls || 'agent');
+    div.innerHTML = html;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+  function addTrace(text){
+    var div = document.createElement('div');
+    div.className = 'trace';
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+  function addCard(){
+    var div = document.createElement('div');
+    div.className = 'hitl';
+    div.innerHTML =
+      '<div class="h">待确认：写入午餐</div>' +
+      '<table><tr><th>食物</th><th>份量</th><th>热量</th></tr>' +
+      '<tr><td>番茄炒蛋</td><td>1 份（约 250 g）</td><td>约 210 kcal</td></tr>' +
+      '<tr><td>米饭</td><td>1 碗（约 150 g）</td><td>约 174 kcal</td></tr></table>' +
+      '<div class="small">确认后写入今日午餐；可修改餐次与份量，取消则不记录。</div>';
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+  window.demoStep = function(n){
+    if (n === 1 && step === 0){
+      step = 1;
+      add('<div class="who">我</div><div class="bubble">中午吃了番茄炒蛋和一碗米饭</div>', 'user');
+      addTrace('正在解析食物与份量…');
+      setTimeout(function(){
+        addTrace('工具：match_food → 番茄炒蛋 / 米饭；calc_nutrition → 210 + 174 kcal');
+        add('<div class="who">衡</div><div class="bubble">我按一份番茄炒蛋和一碗米饭估算，先确认一下再记：</div>');
+        addCard();
+      }, 550);
+    }
+  };
+  window.demoReset = function(){
+    step = 0;
+    box.innerHTML = '<div class="msg agent"><div class="who">衡</div><div class="bubble">中午吃了什么？告诉我食物和大概份量，我帮你记到餐盘。</div></div>';
+  };
+})();
+</script>
+</body>
+</html>

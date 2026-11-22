@@ -1,0 +1,2332 @@
+[
+  {
+    "name": "大米",
+    "aliases": [
+      "粳米",
+      "米饭",
+      "稻米"
+    ],
+    "kcal": 346.0,
+    "protein": 7.4,
+    "fat": 0.8,
+    "carbs": 77.2,
+    "fiber": 0.7,
+    "sodium": 3.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "面条",
+    "aliases": [
+      "挂面",
+      "小麦面",
+      "面条(干)"
+    ],
+    "kcal": 355.0,
+    "protein": 11.0,
+    "fat": 0.1,
+    "carbs": 77.5,
+    "fiber": 0.2,
+    "sodium": 60.9,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "gluten"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "馒头",
+    "aliases": [
+      "馒头(蒸,标准粉)"
+    ],
+    "kcal": 233.0,
+    "protein": 7.8,
+    "fat": 1.0,
+    "carbs": 48.3,
+    "fiber": 1.5,
+    "sodium": 165.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "gluten"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鸡胸肉",
+    "aliases": [
+      "鸡脯肉",
+      "鸡大胸",
+      "鸡胸脯肉"
+    ],
+    "kcal": 133.0,
+    "protein": 19.4,
+    "fat": 5.0,
+    "carbs": 2.5,
+    "fiber": 0.0,
+    "sodium": 34.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鸡腿肉",
+    "aliases": [
+      "鸡腿"
+    ],
+    "kcal": 181.0,
+    "protein": 16.4,
+    "fat": 13.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 64.4,
+    "edible_rate": 0.69,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鸡蛋",
+    "aliases": [
+      "鸡子",
+      "鹌鹑蛋",
+      "鸡蛋(白皮)"
+    ],
+    "kcal": 138.0,
+    "protein": 12.7,
+    "fat": 9.0,
+    "carbs": 1.5,
+    "fiber": 0.0,
+    "sodium": 94.7,
+    "edible_rate": 0.88,
+    "allergen_codes": [
+      "egg"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "猪瘦肉",
+    "aliases": [
+      "猪里脊",
+      "瘦猪肉",
+      "猪肉(瘦)"
+    ],
+    "kcal": 143.0,
+    "protein": 20.3,
+    "fat": 6.2,
+    "carbs": 1.5,
+    "fiber": 0.0,
+    "sodium": 57.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "五花肉",
+    "aliases": [
+      "猪五花",
+      "猪肉(肥,瘦)"
+    ],
+    "kcal": 395.0,
+    "protein": 13.2,
+    "fat": 37.0,
+    "carbs": 2.4,
+    "fiber": 0.0,
+    "sodium": 59.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "牛肉",
+    "aliases": [
+      "牛瘦肉",
+      "牛腩",
+      "牛肉(瘦)"
+    ],
+    "kcal": 106.0,
+    "protein": 20.2,
+    "fat": 2.3,
+    "carbs": 1.2,
+    "fiber": 0.0,
+    "sodium": 53.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "草鱼",
+    "aliases": [
+      "鲩鱼",
+      "混子"
+    ],
+    "kcal": 112.0,
+    "protein": 16.6,
+    "fat": 5.2,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 46.0,
+    "edible_rate": 0.58,
+    "allergen_codes": [
+      "fish"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "虾仁",
+    "aliases": [
+      "虾米",
+      "对虾仁",
+      "海虾"
+    ],
+    "kcal": 79.0,
+    "protein": 16.8,
+    "fat": 0.6,
+    "carbs": 1.5,
+    "fiber": 0.0,
+    "sodium": 302.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "crustacean"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "豆腐",
+    "aliases": [
+      "北豆腐",
+      "嫩豆腐"
+    ],
+    "kcal": 81.0,
+    "protein": 8.1,
+    "fat": 3.7,
+    "carbs": 3.8,
+    "fiber": 0.4,
+    "sodium": 7.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "soy"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "牛奶",
+    "aliases": [
+      "纯牛奶",
+      "牛乳"
+    ],
+    "kcal": 54.0,
+    "protein": 3.0,
+    "fat": 3.2,
+    "carbs": 3.4,
+    "fiber": 0.0,
+    "sodium": 37.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "milk"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "番茄",
+    "aliases": [
+      "西红柿",
+      "洋柿子"
+    ],
+    "kcal": 19.0,
+    "protein": 0.9,
+    "fat": 0.2,
+    "carbs": 3.5,
+    "fiber": 0.5,
+    "sodium": 5.0,
+    "edible_rate": 0.97,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "黄瓜",
+    "aliases": [
+      "青瓜",
+      "胡瓜"
+    ],
+    "kcal": 15.0,
+    "protein": 0.8,
+    "fat": 0.2,
+    "carbs": 2.4,
+    "fiber": 0.5,
+    "sodium": 4.9,
+    "edible_rate": 0.92,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "土豆",
+    "aliases": [
+      "马铃薯",
+      "洋芋"
+    ],
+    "kcal": 76.0,
+    "protein": 2.0,
+    "fat": 0.2,
+    "carbs": 16.5,
+    "fiber": 0.7,
+    "sodium": 2.7,
+    "edible_rate": 0.94,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "茄子",
+    "aliases": [
+      "落苏",
+      "矮瓜"
+    ],
+    "kcal": 21.0,
+    "protein": 1.1,
+    "fat": 0.2,
+    "carbs": 3.6,
+    "fiber": 1.3,
+    "sodium": 5.4,
+    "edible_rate": 0.93,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "西兰花",
+    "aliases": [
+      "绿菜花",
+      "花椰菜"
+    ],
+    "kcal": 33.0,
+    "protein": 4.1,
+    "fat": 0.6,
+    "carbs": 2.7,
+    "fiber": 1.6,
+    "sodium": 18.8,
+    "edible_rate": 0.83,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "菠菜",
+    "aliases": [
+      "赤根菜",
+      "鹦鹉菜"
+    ],
+    "kcal": 24.0,
+    "protein": 2.6,
+    "fat": 0.3,
+    "carbs": 1.8,
+    "fiber": 1.7,
+    "sodium": 85.2,
+    "edible_rate": 0.89,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "白菜",
+    "aliases": [
+      "大白菜",
+      "黄芽菜"
+    ],
+    "kcal": 15.0,
+    "protein": 1.5,
+    "fat": 0.3,
+    "carbs": 1.6,
+    "fiber": 1.1,
+    "sodium": 73.5,
+    "edible_rate": 0.92,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "青椒",
+    "aliases": [
+      "菜椒",
+      "灯笼椒",
+      "柿子椒"
+    ],
+    "kcal": 22.0,
+    "protein": 1.0,
+    "fat": 0.2,
+    "carbs": 4.0,
+    "fiber": 1.4,
+    "sodium": 3.3,
+    "edible_rate": 0.82,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "辣椒",
+    "aliases": [
+      "红辣椒",
+      "尖椒",
+      "辣椒(尖,青)"
+    ],
+    "kcal": 23.0,
+    "protein": 1.4,
+    "fat": 0.3,
+    "carbs": 3.7,
+    "fiber": 2.1,
+    "sodium": 2.2,
+    "edible_rate": 0.8,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "胡萝卜",
+    "aliases": [
+      "红萝卜",
+      "黄萝卜",
+      "胡萝卜(红)"
+    ],
+    "kcal": 37.0,
+    "protein": 1.0,
+    "fat": 0.2,
+    "carbs": 7.7,
+    "fiber": 1.1,
+    "sodium": 71.4,
+    "edible_rate": 0.96,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "洋葱",
+    "aliases": [
+      "葱头",
+      "圆葱"
+    ],
+    "kcal": 39.0,
+    "protein": 1.1,
+    "fat": 0.2,
+    "carbs": 8.1,
+    "fiber": 0.9,
+    "sodium": 4.4,
+    "edible_rate": 0.9,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "韭菜",
+    "aliases": [
+      "起阳草",
+      "懒人菜"
+    ],
+    "kcal": 26.0,
+    "protein": 2.4,
+    "fat": 0.4,
+    "carbs": 3.2,
+    "fiber": 1.4,
+    "sodium": 8.1,
+    "edible_rate": 0.91,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "蒜",
+    "aliases": [
+      "大蒜",
+      "蒜头"
+    ],
+    "kcal": 126.0,
+    "protein": 4.5,
+    "fat": 0.2,
+    "carbs": 26.5,
+    "fiber": 1.1,
+    "sodium": 19.6,
+    "edible_rate": 0.85,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "姜",
+    "aliases": [
+      "生姜",
+      "黄姜"
+    ],
+    "kcal": 41.0,
+    "protein": 1.3,
+    "fat": 0.6,
+    "carbs": 7.6,
+    "fiber": 2.7,
+    "sodium": 14.9,
+    "edible_rate": 0.95,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "葱",
+    "aliases": [
+      "大葱",
+      "青葱",
+      "大葱(鲜)"
+    ],
+    "kcal": 30.0,
+    "protein": 1.7,
+    "fat": 0.3,
+    "carbs": 5.2,
+    "fiber": 1.3,
+    "sodium": 4.8,
+    "edible_rate": 0.82,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "食用油",
+    "aliases": [
+      "植物油",
+      "菜籽油",
+      "花生油"
+    ],
+    "kcal": 899.0,
+    "protein": 0.0,
+    "fat": 99.9,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 3.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "peanut"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "盐",
+    "aliases": [
+      "食盐",
+      "精盐"
+    ],
+    "kcal": 0,
+    "protein": 0,
+    "fat": 0,
+    "carbs": 0,
+    "fiber": 0,
+    "sodium": 39311.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "理论值（NaCl 含钠 39.3%）"
+  },
+  {
+    "name": "酱油",
+    "aliases": [
+      "生抽",
+      "老抽"
+    ],
+    "kcal": 63.0,
+    "protein": 5.6,
+    "fat": 0.1,
+    "carbs": 9.9,
+    "fiber": 0.2,
+    "sodium": 5757.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "soy",
+      "wheat"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "白糖",
+    "aliases": [
+      "白砂糖",
+      "蔗糖"
+    ],
+    "kcal": 396.0,
+    "protein": 0.1,
+    "fat": 0.0,
+    "carbs": 98.9,
+    "fiber": 0.0,
+    "sodium": 2.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "料酒",
+    "aliases": [
+      "黄酒",
+      "绍酒"
+    ],
+    "kcal": 133,
+    "protein": 1.6,
+    "fat": 0.1,
+    "carbs": 30.1,
+    "fiber": 0,
+    "sodium": 20.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "原种子数据 · 待核对"
+  },
+  {
+    "name": "醋",
+    "aliases": [
+      "米醋",
+      "陈醋",
+      "香醋"
+    ],
+    "kcal": 31.0,
+    "protein": 2.1,
+    "fat": 0.3,
+    "carbs": 4.9,
+    "fiber": 0.0,
+    "sodium": 262.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鸡精",
+    "aliases": [
+      "鸡粉"
+    ],
+    "kcal": 204,
+    "protein": 10.7,
+    "fat": 2.8,
+    "carbs": 32.3,
+    "fiber": 0.4,
+    "sodium": 18000.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "原种子数据 · 待核对"
+  },
+  {
+    "name": "淀粉",
+    "aliases": [
+      "生粉",
+      "玉米淀粉",
+      "土豆淀粉",
+      "淀粉(玉米)"
+    ],
+    "kcal": 345.0,
+    "protein": 1.2,
+    "fat": 0.1,
+    "carbs": 84.9,
+    "fiber": 0.1,
+    "sodium": 6.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "gluten"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "木耳",
+    "aliases": [
+      "黑木耳",
+      "云耳"
+    ],
+    "kcal": 205.0,
+    "protein": 12.1,
+    "fat": 1.5,
+    "carbs": 35.7,
+    "fiber": 29.9,
+    "sodium": 48.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "香菇",
+    "aliases": [
+      "冬菇",
+      "香蕈",
+      "香菇(鲜)"
+    ],
+    "kcal": 19.0,
+    "protein": 2.2,
+    "fat": 0.3,
+    "carbs": 1.9,
+    "fiber": 3.3,
+    "sodium": 1.4,
+    "edible_rate": 0.72,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "金针菇",
+    "aliases": [
+      "毛柄金钱菌"
+    ],
+    "kcal": 26.0,
+    "protein": 2.4,
+    "fat": 0.4,
+    "carbs": 3.3,
+    "fiber": 2.7,
+    "sodium": 4.3,
+    "edible_rate": 0.76,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "豆芽",
+    "aliases": [
+      "绿豆芽",
+      "黄豆芽"
+    ],
+    "kcal": 18.0,
+    "protein": 2.1,
+    "fat": 0.1,
+    "carbs": 2.1,
+    "fiber": 0.8,
+    "sodium": 4.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "soy"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "玉米",
+    "aliases": [
+      "苞米",
+      "玉蜀黍",
+      "玉米(鲜)"
+    ],
+    "kcal": 106.0,
+    "protein": 4.0,
+    "fat": 1.2,
+    "carbs": 19.9,
+    "fiber": 2.9,
+    "sodium": 1.1,
+    "edible_rate": 0.85,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "紫菜",
+    "aliases": [
+      "海苔",
+      "子菜"
+    ],
+    "kcal": 207.0,
+    "protein": 26.7,
+    "fat": 1.1,
+    "carbs": 22.5,
+    "fiber": 21.6,
+    "sodium": 710.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "fish"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "海带",
+    "aliases": [
+      "昆布",
+      "江白菜",
+      "海带(鲜)"
+    ],
+    "kcal": 17.0,
+    "protein": 1.2,
+    "fat": 0.1,
+    "carbs": 1.6,
+    "fiber": 0.5,
+    "sodium": 8.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "花生",
+    "aliases": [
+      "花生米",
+      "落花生",
+      "花生仁(生)"
+    ],
+    "kcal": 563.0,
+    "protein": 25.0,
+    "fat": 44.3,
+    "carbs": 16.0,
+    "fiber": 5.5,
+    "sodium": 3.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "peanut"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "芝麻",
+    "aliases": [
+      "黑芝麻",
+      "白芝麻",
+      "芝麻(黑)"
+    ],
+    "kcal": 531.0,
+    "protein": 19.1,
+    "fat": 46.1,
+    "carbs": 10.0,
+    "fiber": 14.0,
+    "sodium": 8.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "treenut"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "粉丝",
+    "aliases": [
+      "粉条",
+      "细粉"
+    ],
+    "kcal": 335.0,
+    "protein": 0.8,
+    "fat": 0.2,
+    "carbs": 82.6,
+    "fiber": 1.1,
+    "sodium": 9.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "小米",
+    "aliases": [],
+    "kcal": 358.0,
+    "protein": 9.0,
+    "fat": 3.1,
+    "carbs": 73.5,
+    "fiber": 1.6,
+    "sodium": 4.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "糯米",
+    "aliases": [
+      "糯米（江米）"
+    ],
+    "kcal": 348.0,
+    "protein": 7.3,
+    "fat": 1.0,
+    "carbs": 77.5,
+    "fiber": 0.8,
+    "sodium": 1.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "黑米",
+    "aliases": [
+      "黑米（稻米(紫)）"
+    ],
+    "kcal": 333.0,
+    "protein": 9.4,
+    "fat": 2.5,
+    "carbs": 68.3,
+    "fiber": 3.9,
+    "sodium": 7.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "面粉",
+    "aliases": [
+      "小麦粉(特二粉)"
+    ],
+    "kcal": 349.0,
+    "protein": 10.4,
+    "fat": 1.1,
+    "carbs": 74.3,
+    "fiber": 1.6,
+    "sodium": 1.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "gluten"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "燕麦片",
+    "aliases": [],
+    "kcal": 367.0,
+    "protein": 15.0,
+    "fat": 6.7,
+    "carbs": 61.6,
+    "fiber": 5.3,
+    "sodium": 3.7,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "玉米面",
+    "aliases": [
+      "玉米面(黄)"
+    ],
+    "kcal": 340.0,
+    "protein": 8.1,
+    "fat": 3.3,
+    "carbs": 69.6,
+    "fiber": 5.6,
+    "sodium": 2.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "红薯",
+    "aliases": [
+      "甘薯(白心)"
+    ],
+    "kcal": 104.0,
+    "protein": 1.4,
+    "fat": 0.2,
+    "carbs": 24.2,
+    "fiber": 1.0,
+    "sodium": 58.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "山药",
+    "aliases": [],
+    "kcal": 56.0,
+    "protein": 1.9,
+    "fat": 0.2,
+    "carbs": 11.6,
+    "fiber": 0.8,
+    "sodium": 18.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "芋头",
+    "aliases": [],
+    "kcal": 79.0,
+    "protein": 2.2,
+    "fat": 0.2,
+    "carbs": 17.1,
+    "fiber": 1.0,
+    "sodium": 33.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "荞麦",
+    "aliases": [],
+    "kcal": 324.0,
+    "protein": 9.3,
+    "fat": 2.3,
+    "carbs": 66.5,
+    "fiber": 6.5,
+    "sodium": 4.7,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "年糕",
+    "aliases": [],
+    "kcal": 154.0,
+    "protein": 3.3,
+    "fat": 0.6,
+    "carbs": 33.9,
+    "fiber": 0.8,
+    "sodium": 56.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "gluten"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "米粉",
+    "aliases": [],
+    "kcal": 355.0,
+    "protein": 7.4,
+    "fat": 0.1,
+    "carbs": 81.2,
+    "fiber": 0.3,
+    "sodium": 16.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "油条",
+    "aliases": [],
+    "kcal": 386.0,
+    "protein": 6.9,
+    "fat": 17.6,
+    "carbs": 50.1,
+    "fiber": 0.9,
+    "sodium": 585.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "gluten"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "面包",
+    "aliases": [],
+    "kcal": 312.0,
+    "protein": 8.3,
+    "fat": 5.1,
+    "carbs": 58.1,
+    "fiber": 0.5,
+    "sodium": 230.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "gluten"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "饼干",
+    "aliases": [],
+    "kcal": 572.0,
+    "protein": 10.8,
+    "fat": 39.7,
+    "carbs": 42.9,
+    "fiber": 0.3,
+    "sodium": 113.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "gluten"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鸡翅",
+    "aliases": [],
+    "kcal": 194.0,
+    "protein": 17.4,
+    "fat": 11.8,
+    "carbs": 4.6,
+    "fiber": 0.0,
+    "sodium": 50.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鸡爪",
+    "aliases": [],
+    "kcal": 254.0,
+    "protein": 23.9,
+    "fat": 16.4,
+    "carbs": 2.7,
+    "fiber": 0.0,
+    "sodium": 169.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鸭肉",
+    "aliases": [
+      "鸭肉(胸脯肉)"
+    ],
+    "kcal": 90.0,
+    "protein": 15.0,
+    "fat": 1.5,
+    "carbs": 4.0,
+    "fiber": 0.0,
+    "sodium": 60.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "羊肉",
+    "aliases": [
+      "羊肉(肥,瘦)"
+    ],
+    "kcal": 198.0,
+    "protein": 19.0,
+    "fat": 14.1,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 80.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "猪肝",
+    "aliases": [],
+    "kcal": 129.0,
+    "protein": 19.3,
+    "fat": 3.5,
+    "carbs": 5.0,
+    "fiber": 0.0,
+    "sodium": 68.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "猪蹄",
+    "aliases": [],
+    "kcal": 266.0,
+    "protein": 22.6,
+    "fat": 20.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 101.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "排骨",
+    "aliases": [
+      "排骨(猪)"
+    ],
+    "kcal": 278.0,
+    "protein": 16.7,
+    "fat": 23.1,
+    "carbs": 0.7,
+    "fiber": 0.0,
+    "sodium": 62.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "火腿肠",
+    "aliases": [
+      "肠(火腿肠)"
+    ],
+    "kcal": 212.0,
+    "protein": 14.0,
+    "fat": 10.4,
+    "carbs": 15.6,
+    "fiber": 0.0,
+    "sodium": 771.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "gluten"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "牛腩",
+    "aliases": [
+      "牛肉(腑肋)"
+    ],
+    "kcal": 123.0,
+    "protein": 18.6,
+    "fat": 5.4,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 66.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鸭蛋",
+    "aliases": [],
+    "kcal": 180.0,
+    "protein": 12.6,
+    "fat": 13.0,
+    "carbs": 3.1,
+    "fiber": 0.0,
+    "sodium": 106.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "egg"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鹌鹑蛋",
+    "aliases": [],
+    "kcal": 160.0,
+    "protein": 12.8,
+    "fat": 11.1,
+    "carbs": 2.1,
+    "fiber": 0.0,
+    "sodium": 106.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "egg"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "培根",
+    "aliases": [
+      "腊肉(培根)"
+    ],
+    "kcal": 181.0,
+    "protein": 22.3,
+    "fat": 9.0,
+    "carbs": 2.6,
+    "fiber": 0.0,
+    "sodium": 51.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鲫鱼",
+    "aliases": [],
+    "kcal": 108.0,
+    "protein": 17.1,
+    "fat": 2.7,
+    "carbs": 3.8,
+    "fiber": 0.0,
+    "sodium": 41.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "fish"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鲤鱼",
+    "aliases": [],
+    "kcal": 109.0,
+    "protein": 17.6,
+    "fat": 4.1,
+    "carbs": 0.5,
+    "fiber": 0.0,
+    "sodium": 53.7,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "fish"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鲈鱼",
+    "aliases": [],
+    "kcal": 100.0,
+    "protein": 18.6,
+    "fat": 3.4,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 144.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "fish"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "带鱼",
+    "aliases": [],
+    "kcal": 127.0,
+    "protein": 17.7,
+    "fat": 4.9,
+    "carbs": 3.1,
+    "fiber": 0.0,
+    "sodium": 150.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "fish"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "三文鱼",
+    "aliases": [
+      "鲑鱼"
+    ],
+    "kcal": 117.0,
+    "protein": 19.9,
+    "fat": 4.2,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 68.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "fish"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鳕鱼",
+    "aliases": [
+      "鳕鱼(鳕狭)"
+    ],
+    "kcal": 88.0,
+    "protein": 20.4,
+    "fat": 0.5,
+    "carbs": 0.5,
+    "fiber": 0.0,
+    "sodium": 130.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "fish"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "大黄花鱼",
+    "aliases": [],
+    "kcal": 96.0,
+    "protein": 17.7,
+    "fat": 2.5,
+    "carbs": 0.8,
+    "fiber": 0.0,
+    "sodium": 120.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "fish"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "鱿鱼",
+    "aliases": [],
+    "kcal": 84.0,
+    "protein": 17.4,
+    "fat": 1.6,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 110.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "mollusk"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "扇贝",
+    "aliases": [
+      "鲜扇贝"
+    ],
+    "kcal": 60.0,
+    "protein": 11.1,
+    "fat": 0.6,
+    "carbs": 2.6,
+    "fiber": 0.0,
+    "sodium": 339.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "mollusk"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "蛤蜊",
+    "aliases": [],
+    "kcal": 31.0,
+    "protein": 5.8,
+    "fat": 0.4,
+    "carbs": 1.1,
+    "fiber": 0.0,
+    "sodium": 317.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "mollusk"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "河蟹",
+    "aliases": [
+      "蟹(河蟹)"
+    ],
+    "kcal": 103.0,
+    "protein": 17.5,
+    "fat": 2.6,
+    "carbs": 2.3,
+    "fiber": 0.0,
+    "sodium": 193.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "crustacean"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "海参",
+    "aliases": [],
+    "kcal": 262.0,
+    "protein": 50.2,
+    "fat": 4.8,
+    "carbs": 4.5,
+    "fiber": 0.0,
+    "sodium": 4967.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "虾米",
+    "aliases": [],
+    "kcal": 195.0,
+    "protein": 43.7,
+    "fat": 2.6,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 4891.9,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "crustacean"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "虾皮",
+    "aliases": [],
+    "kcal": 153.0,
+    "protein": 30.7,
+    "fat": 2.2,
+    "carbs": 2.5,
+    "fiber": 0.0,
+    "sodium": 5057.7,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "crustacean"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "生菜",
+    "aliases": [
+      "生菜(花叶)"
+    ],
+    "kcal": 13.0,
+    "protein": 1.3,
+    "fat": 0.3,
+    "carbs": 1.3,
+    "fiber": 0.7,
+    "sodium": 32.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "油麦菜",
+    "aliases": [],
+    "kcal": 15.0,
+    "protein": 1.4,
+    "fat": 0.4,
+    "carbs": 1.5,
+    "fiber": 0.6,
+    "sodium": 80.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "空心菜",
+    "aliases": [],
+    "kcal": 20.0,
+    "protein": 2.2,
+    "fat": 0.3,
+    "carbs": 2.2,
+    "fiber": 1.4,
+    "sodium": 94.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "油菜",
+    "aliases": [],
+    "kcal": 23.0,
+    "protein": 1.8,
+    "fat": 0.5,
+    "carbs": 2.7,
+    "fiber": 1.1,
+    "sodium": 55.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "芹菜",
+    "aliases": [
+      "芹菜(茎)"
+    ],
+    "kcal": 20.0,
+    "protein": 1.2,
+    "fat": 0.2,
+    "carbs": 3.3,
+    "fiber": 1.2,
+    "sodium": 159.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "香菜",
+    "aliases": [],
+    "kcal": 31.0,
+    "protein": 1.8,
+    "fat": 0.4,
+    "carbs": 5.0,
+    "fiber": 1.2,
+    "sodium": 48.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "茼蒿",
+    "aliases": [],
+    "kcal": 21.0,
+    "protein": 1.9,
+    "fat": 0.3,
+    "carbs": 2.7,
+    "fiber": 1.2,
+    "sodium": 161.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "莴笋",
+    "aliases": [
+      "莴苣"
+    ],
+    "kcal": 14.0,
+    "protein": 1.0,
+    "fat": 0.1,
+    "carbs": 2.2,
+    "fiber": 0.6,
+    "sodium": 36.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "芦笋",
+    "aliases": [],
+    "kcal": 18.0,
+    "protein": 1.4,
+    "fat": 0.1,
+    "carbs": 3.0,
+    "fiber": 1.9,
+    "sodium": 3.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "菜花",
+    "aliases": [],
+    "kcal": 24.0,
+    "protein": 2.1,
+    "fat": 0.2,
+    "carbs": 3.4,
+    "fiber": 1.2,
+    "sodium": 31.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "卷心菜",
+    "aliases": [],
+    "kcal": 22.0,
+    "protein": 1.5,
+    "fat": 0.2,
+    "carbs": 3.6,
+    "fiber": 1.0,
+    "sodium": 27.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "冬瓜",
+    "aliases": [],
+    "kcal": 11.0,
+    "protein": 0.4,
+    "fat": 0.2,
+    "carbs": 1.9,
+    "fiber": 0.7,
+    "sodium": 1.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "南瓜",
+    "aliases": [],
+    "kcal": 24.0,
+    "protein": 0.4,
+    "fat": 0.0,
+    "carbs": 5.7,
+    "fiber": 0.5,
+    "sodium": 1.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "苦瓜",
+    "aliases": [],
+    "kcal": 19.0,
+    "protein": 1.0,
+    "fat": 0.1,
+    "carbs": 3.5,
+    "fiber": 1.4,
+    "sodium": 2.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "西葫芦",
+    "aliases": [],
+    "kcal": 18.0,
+    "protein": 0.8,
+    "fat": 0.2,
+    "carbs": 3.2,
+    "fiber": 0.6,
+    "sodium": 5.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "丝瓜",
+    "aliases": [],
+    "kcal": 20.0,
+    "protein": 1.0,
+    "fat": 0.2,
+    "carbs": 3.6,
+    "fiber": 0.6,
+    "sodium": 2.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "豆角",
+    "aliases": [],
+    "kcal": 30.0,
+    "protein": 2.5,
+    "fat": 0.2,
+    "carbs": 4.6,
+    "fiber": 2.1,
+    "sodium": 3.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "四季豆",
+    "aliases": [
+      "四季豆(菜豆)"
+    ],
+    "kcal": 28.0,
+    "protein": 2.0,
+    "fat": 0.4,
+    "carbs": 4.2,
+    "fiber": 1.5,
+    "sodium": 8.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "豌豆",
+    "aliases": [],
+    "kcal": 105.0,
+    "protein": 7.4,
+    "fat": 0.3,
+    "carbs": 18.2,
+    "fiber": 3.0,
+    "sodium": 1.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "毛豆",
+    "aliases": [
+      "毛豆(青豆)"
+    ],
+    "kcal": 123.0,
+    "protein": 13.1,
+    "fat": 5.0,
+    "carbs": 6.5,
+    "fiber": 4.0,
+    "sodium": 3.9,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "荷兰豆",
+    "aliases": [],
+    "kcal": 27.0,
+    "protein": 2.5,
+    "fat": 0.3,
+    "carbs": 3.5,
+    "fiber": 1.4,
+    "sodium": 8.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "莲藕",
+    "aliases": [],
+    "kcal": 70.0,
+    "protein": 1.9,
+    "fat": 0.2,
+    "carbs": 15.2,
+    "fiber": 1.2,
+    "sodium": 44.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "竹笋",
+    "aliases": [],
+    "kcal": 19.0,
+    "protein": 2.6,
+    "fat": 0.2,
+    "carbs": 1.8,
+    "fiber": 1.8,
+    "sodium": 0.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "白萝卜",
+    "aliases": [
+      "萝卜(白萝卜)"
+    ],
+    "kcal": 20.0,
+    "protein": 0.9,
+    "fat": 0.1,
+    "carbs": 4.0,
+    "fiber": 1.0,
+    "sodium": 61.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "秋葵",
+    "aliases": [],
+    "kcal": 37.0,
+    "protein": 2.0,
+    "fat": 0.1,
+    "carbs": 7.1,
+    "fiber": 3.9,
+    "sodium": 3.9,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "蒜薹",
+    "aliases": [
+      "蒜苔（蒜苗）"
+    ],
+    "kcal": 37.0,
+    "protein": 2.1,
+    "fat": 0.4,
+    "carbs": 6.2,
+    "fiber": 1.8,
+    "sodium": 5.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "苹果",
+    "aliases": [],
+    "kcal": 52.0,
+    "protein": 0.2,
+    "fat": 0.2,
+    "carbs": 12.3,
+    "fiber": 1.2,
+    "sodium": 1.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "香蕉",
+    "aliases": [],
+    "kcal": 91.0,
+    "protein": 1.4,
+    "fat": 0.2,
+    "carbs": 20.8,
+    "fiber": 1.2,
+    "sodium": 0.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "橙",
+    "aliases": [],
+    "kcal": 47.0,
+    "protein": 0.8,
+    "fat": 0.2,
+    "carbs": 10.5,
+    "fiber": 0.6,
+    "sodium": 1.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "橘",
+    "aliases": [
+      "桔"
+    ],
+    "kcal": 43.0,
+    "protein": 0.8,
+    "fat": 0.1,
+    "carbs": 9.7,
+    "fiber": 0.5,
+    "sodium": 0.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "葡萄",
+    "aliases": [],
+    "kcal": 43.0,
+    "protein": 0.5,
+    "fat": 0.2,
+    "carbs": 9.9,
+    "fiber": 0.4,
+    "sodium": 1.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "西瓜",
+    "aliases": [],
+    "kcal": 25.0,
+    "protein": 0.6,
+    "fat": 0.1,
+    "carbs": 5.5,
+    "fiber": 0.3,
+    "sodium": 3.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "梨",
+    "aliases": [],
+    "kcal": 32.0,
+    "protein": 0.4,
+    "fat": 0.1,
+    "carbs": 7.3,
+    "fiber": 2.0,
+    "sodium": 3.9,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "桃",
+    "aliases": [],
+    "kcal": 48.0,
+    "protein": 0.9,
+    "fat": 0.1,
+    "carbs": 10.9,
+    "fiber": 1.3,
+    "sodium": 5.7,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "草莓",
+    "aliases": [],
+    "kcal": 30.0,
+    "protein": 1.0,
+    "fat": 0.2,
+    "carbs": 6.0,
+    "fiber": 1.1,
+    "sodium": 4.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "猕猴桃",
+    "aliases": [],
+    "kcal": 56.0,
+    "protein": 0.8,
+    "fat": 0.6,
+    "carbs": 11.9,
+    "fiber": 2.6,
+    "sodium": 10.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "芒果",
+    "aliases": [],
+    "kcal": 32.0,
+    "protein": 0.6,
+    "fat": 0.2,
+    "carbs": 7.0,
+    "fiber": 1.3,
+    "sodium": 2.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "菠萝",
+    "aliases": [],
+    "kcal": 41.0,
+    "protein": 0.5,
+    "fat": 0.1,
+    "carbs": 9.5,
+    "fiber": 1.3,
+    "sodium": 0.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "柠檬",
+    "aliases": [],
+    "kcal": 35.0,
+    "protein": 1.1,
+    "fat": 1.2,
+    "carbs": 4.9,
+    "fiber": 1.3,
+    "sodium": 1.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "樱桃",
+    "aliases": [],
+    "kcal": 46.0,
+    "protein": 1.1,
+    "fat": 0.2,
+    "carbs": 9.9,
+    "fiber": 0.3,
+    "sodium": 8.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "荔枝",
+    "aliases": [
+      "荔枝(鲜)"
+    ],
+    "kcal": 70.0,
+    "protein": 0.9,
+    "fat": 0.2,
+    "carbs": 16.1,
+    "fiber": 0.5,
+    "sodium": 1.7,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "桂圆",
+    "aliases": [
+      "桂圆(鲜)"
+    ],
+    "kcal": 70.0,
+    "protein": 1.2,
+    "fat": 0.1,
+    "carbs": 16.2,
+    "fiber": 0.4,
+    "sodium": 3.9,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "柿",
+    "aliases": [],
+    "kcal": 71.0,
+    "protein": 0.4,
+    "fat": 0.1,
+    "carbs": 17.1,
+    "fiber": 1.4,
+    "sodium": 0.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "黄豆",
+    "aliases": [
+      "大豆(黄豆)"
+    ],
+    "kcal": 359.0,
+    "protein": 35.1,
+    "fat": 16.0,
+    "carbs": 18.6,
+    "fiber": 15.5,
+    "sodium": 2.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "soy"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "绿豆",
+    "aliases": [],
+    "kcal": 316.0,
+    "protein": 21.6,
+    "fat": 0.8,
+    "carbs": 55.6,
+    "fiber": 6.4,
+    "sodium": 3.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "赤小豆",
+    "aliases": [
+      "红小豆"
+    ],
+    "kcal": 309.0,
+    "protein": 20.2,
+    "fat": 0.6,
+    "carbs": 55.7,
+    "fiber": 7.7,
+    "sodium": 2.2,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "黑豆",
+    "aliases": [],
+    "kcal": 381.0,
+    "protein": 36.1,
+    "fat": 15.9,
+    "carbs": 23.3,
+    "fiber": 10.2,
+    "sodium": 3.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "豆浆",
+    "aliases": [],
+    "kcal": 13.0,
+    "protein": 1.8,
+    "fat": 0.7,
+    "carbs": 0.0,
+    "fiber": 1.1,
+    "sodium": 3.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "soy"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "豆腐干",
+    "aliases": [],
+    "kcal": 140.0,
+    "protein": 16.2,
+    "fat": 3.6,
+    "carbs": 10.7,
+    "fiber": 0.8,
+    "sodium": 76.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "soy"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "腐竹",
+    "aliases": [],
+    "kcal": 459.0,
+    "protein": 44.6,
+    "fat": 21.7,
+    "carbs": 21.3,
+    "fiber": 1.0,
+    "sodium": 26.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "soy"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "豆腐皮",
+    "aliases": [],
+    "kcal": 409.0,
+    "protein": 44.6,
+    "fat": 17.4,
+    "carbs": 18.6,
+    "fiber": 0.2,
+    "sodium": 9.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "soy"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "蚕豆",
+    "aliases": [],
+    "kcal": 104.0,
+    "protein": 8.8,
+    "fat": 0.4,
+    "carbs": 16.4,
+    "fiber": 3.1,
+    "sodium": 4.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "soy"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "酸奶",
+    "aliases": [],
+    "kcal": 72.0,
+    "protein": 2.5,
+    "fat": 2.7,
+    "carbs": 9.3,
+    "fiber": 0.0,
+    "sodium": 39.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "milk"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "奶酪",
+    "aliases": [],
+    "kcal": 328.0,
+    "protein": 25.7,
+    "fat": 23.5,
+    "carbs": 3.5,
+    "fiber": 0.0,
+    "sodium": 584.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "milk"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "黄油",
+    "aliases": [],
+    "kcal": 892.0,
+    "protein": 1.4,
+    "fat": 98.8,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 40.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "milk"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "奶油",
+    "aliases": [],
+    "kcal": 720.0,
+    "protein": 2.5,
+    "fat": 78.6,
+    "carbs": 0.7,
+    "fiber": 0.0,
+    "sodium": 29.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "milk"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "平菇",
+    "aliases": [
+      "平菇(鲜)"
+    ],
+    "kcal": 20.0,
+    "protein": 1.9,
+    "fat": 0.3,
+    "carbs": 2.3,
+    "fiber": 2.32,
+    "sodium": 3.8,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "银耳",
+    "aliases": [],
+    "kcal": 200.0,
+    "protein": 10.0,
+    "fat": 1.4,
+    "carbs": 36.9,
+    "fiber": 30.4,
+    "sodium": 82.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "核桃",
+    "aliases": [
+      "核桃(干)"
+    ],
+    "kcal": 627.0,
+    "protein": 14.9,
+    "fat": 58.8,
+    "carbs": 9.6,
+    "fiber": 9.5,
+    "sodium": 6.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "treenut"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "松子",
+    "aliases": [
+      "松子(生)"
+    ],
+    "kcal": 640.0,
+    "protein": 12.6,
+    "fat": 62.6,
+    "carbs": 8.6,
+    "fiber": 12.4,
+    "sodium": 0.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [
+      "treenut"
+    ],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "葵花子",
+    "aliases": [
+      "葵花子(生)"
+    ],
+    "kcal": 597.0,
+    "protein": 23.9,
+    "fat": 49.9,
+    "carbs": 13.0,
+    "fiber": 6.1,
+    "sodium": 5.5,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "番茄酱",
+    "aliases": [
+      "番茄酱(罐头)"
+    ],
+    "kcal": 81.0,
+    "protein": 4.9,
+    "fat": 0.2,
+    "carbs": 14.8,
+    "fiber": 2.1,
+    "sodium": 37.1,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "腐乳",
+    "aliases": [
+      "腐乳(红)"
+    ],
+    "kcal": 151.0,
+    "protein": 12.0,
+    "fat": 8.1,
+    "carbs": 7.6,
+    "fiber": 0.6,
+    "sodium": 3019.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "花椒",
+    "aliases": [],
+    "kcal": 258.0,
+    "protein": 6.7,
+    "fat": 8.9,
+    "carbs": 37.8,
+    "fiber": 28.7,
+    "sodium": 47.4,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "八角",
+    "aliases": [],
+    "kcal": 195.0,
+    "protein": 3.8,
+    "fat": 5.6,
+    "carbs": 32.4,
+    "fiber": 43.0,
+    "sodium": 14.7,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "蜂蜜",
+    "aliases": [],
+    "kcal": 321.0,
+    "protein": 0.4,
+    "fat": 1.9,
+    "carbs": 75.6,
+    "fiber": 0.0,
+    "sodium": 0.3,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "辣椒油",
+    "aliases": [],
+    "kcal": 450.0,
+    "protein": 0.0,
+    "fat": 100.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium": 0.0,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  },
+  {
+    "name": "榨菜",
+    "aliases": [],
+    "kcal": 29.0,
+    "protein": 2.2,
+    "fat": 0.3,
+    "carbs": 4.4,
+    "fiber": 2.1,
+    "sodium": 4252.6,
+    "edible_rate": 1.0,
+    "allergen_codes": [],
+    "source": "中国食物成分表 标准版 第6版"
+  }
+]

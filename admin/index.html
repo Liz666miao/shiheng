@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>食衡 · 管理后台</title>
+<style>
+  :root {
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --green-bg: #e8f7ee;
+    --text: #1f2933;
+    --text-2: #52606d;
+    --text-3: #647180;
+    --border: #e4e7eb;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --danger: #f53f3f;
+    --warn-bg: #fff7e8;
+    --warn: #b25e09;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    font-size: 14px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px;
+    height: 60px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .brand { font-size: 20px; font-weight: 700; color: var(--green); letter-spacing: 1px; }
+  .brand-sub { color: var(--text-3); font-size: 12px; }
+  header .spacer { flex: 1; }
+  .token-wrap { display: flex; align-items: center; gap: 8px; }
+  .token-wrap label { color: var(--text-3); font-size: 12px; }
+  input, textarea, select {
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    background: #fff;
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--green); }
+  .layout { display: flex; min-height: calc(100vh - 60px); }
+  nav {
+    width: 176px;
+    flex-shrink: 0;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    padding: 16px 10px;
+  }
+  nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    cursor: pointer;
+  }
+  nav button:hover { background: #f4f6f8; }
+  nav button.active { background: var(--green-bg); color: var(--green-dark); font-weight: 600; }
+  main { flex: 1; padding: 24px; min-width: 0; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .page-sub { color: var(--text-3); font-size: 12px; margin-bottom: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .stat-value { font-size: 28px; font-weight: 700; color: var(--green-dark); line-height: 1.2; }
+  .stat-label { color: var(--text-3); font-size: 12px; margin-top: 4px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 16px;
+    overflow: auto;
+  }
+  .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .toolbar .spacer { flex: 1; }
+  button.btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+  }
+  button.btn:hover { border-color: var(--green); color: var(--green-dark); }
+  button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+  button.primary:hover { background: var(--green-dark); color: #fff; }
+  button.danger { color: var(--danger); border-color: #ffd4d1; }
+  button.danger:hover { background: #fff1f0; color: var(--danger); border-color: var(--danger); }
+  button.small { padding: 4px 10px; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text-3); font-weight: 600; font-size: 12px; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--text-3); font-size: 12px; }
+  .tag {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+    padding: 1px 8px;
+    font-size: 11px;
+    border-radius: 999px;
+    background: #f0f2f5;
+    color: var(--text-2);
+  }
+  .tag.green { background: var(--green-bg); color: var(--green-dark); }
+  .warnbox {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  pre {
+    margin: 0;
+    background: #f7f8fa;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    max-height: 260px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .empty { padding: 40px; text-align: center; color: var(--text-3); }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--text-3); margin-bottom: 5px; }
+  .field input, .field select, .field textarea { width: 100%; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+  }
+  .modal {
+    width: 100%;
+    max-width: 780px;
+    max-height: 88vh;
+    overflow: auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .modal-title { font-size: 17px; font-weight: 700; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  .ing-row { display: grid; grid-template-columns: 1.4fr 0.8fr 0.8fr auto; gap: 8px; margin-bottom: 8px; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    transform: translateX(-50%);
+    background: rgba(31, 41, 51, 0.92);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    z-index: 99;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  .toast.error { background: rgba(190, 30, 30, 0.95); }
+  .hidden { display: none !important; }
+  /* 表格留在各自面板内滚动，窄屏不再把整个页面撑宽。 */
+  body { line-height: 1.6; }
+  input, textarea, select, .btn { min-height: 38px; }
+  textarea { resize: vertical; line-height: 1.7; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 3px solid #a6dfb8; outline-offset: 2px;
+  }
+  button:disabled { cursor: not-allowed; opacity: .55; }
+  th { background: #f7f9fb; color: var(--text-2); }
+  tbody tr:nth-child(even) { background: #fcfdfd; }
+  tbody tr:hover { background: #f4faf6; }
+  th.num, td.num { text-align: right; white-space: nowrap; }
+  td { min-width: 80px; overflow-wrap: anywhere; }
+  td:first-child { min-width: 140px; }
+  .table-note, .field-help { color: var(--text-2); font-size: 12px; margin: 6px 0 12px; }
+  .field label { color: var(--text-2); font-weight: 600; }
+  .field input[readonly] { background: #f4f6f8; }
+  .form-section { margin: 22px 0 12px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 14px; }
+  .form-section:first-child { margin-top: 0; padding-top: 0; border: 0; }
+  .ing-row input { width: 100%; min-width: 0; }
+  .modal-head { gap: 12px; align-items: flex-start; }
+  .modal-head button { flex-shrink: 0; }
+  .modal-actions { position: sticky; bottom: -22px; background: #fff; padding: 14px 0; border-top: 1px solid var(--border); }
+  .review-card { margin: 0 0 16px; }
+  .review-title { font-size: 16px; }
+  .review-card details { margin-top: 12px; }
+  .review-card summary { cursor: pointer; color: var(--text-2); }
+  .warning-list { margin: 6px 0 0; padding-left: 20px; }
+  .blocking { color: #a51d1d; background: #fff1f0; border: 1px solid #ffc9c5; }
+  .diff-table { table-layout: fixed; }
+  .diff-table th:first-child { width: 18%; }
+  .diff-table td { white-space: pre-wrap; min-width: 0; }
+  .diff-table .changed td:last-child { background: #edf8f0; border-left: 3px solid #75bc8b; }
+  .ack-row { display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: var(--warn-bg); border-radius: 8px; margin-top: 14px; }
+  .ack-row input { min-height: 0; width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; accent-color: var(--green-dark); }
+  .review-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .review-actions input { flex: 1; min-width: 160px; }
+  .toast { max-width: calc(100vw - 32px); width: max-content; border-radius: 12px; overflow-wrap: anywhere; }
+  @media (max-width: 800px) {
+    header { height: auto; min-height: 60px; flex-wrap: wrap; padding: 12px 16px; gap: 8px; }
+    .brand-sub { display: none; }
+    .layout { display: block; }
+    nav { width: 100%; display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--border); }
+    nav button { width: auto; flex-shrink: 0; margin: 0; text-align: center; }
+    main { padding: 18px 14px; }
+    .panel { padding: 14px; }
+    .modal-mask { padding: 12px; }
+    .modal { max-height: 94vh; max-height: 94dvh; padding: 16px; }
+    .modal-actions { bottom: -16px; }
+  }
+  @media (max-width: 540px) {
+    .token-wrap { width: 100%; }
+    .token-wrap input { flex: 1; min-width: 0; }
+    .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .toolbar input { min-width: 0; flex: 1; }
+    .toolbar .spacer { display: none; }
+    .ing-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, .7fr) auto; gap: 4px; }
+    .ing-row input { padding: 7px 5px; }
+    .diff-table thead { display: none; }
+    .diff-table tr, .diff-table td { display: block; width: 100%; }
+    .diff-table td:first-child { background: #f0f3f6; font-weight: 600; }
+    .diff-table td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; color: var(--text-2); margin-bottom: 4px; }
+    .review-actions input { flex-basis: 100%; }
+    .review-actions .btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">食衡</div>
+  <div class="brand-sub">管理后台 · U-A1 ~ U-A8</div>
+  <div class="spacer"></div>
+  <div class="token-wrap">
+    <label for="token">管理令牌</label>
+    <input id="token" type="password" placeholder="X-Admin-Token" style="width:150px" />
+    <button class="btn primary" id="saveToken">连接</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav id="nav"></nav>
+  <main id="view"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const API = 'http://127.0.0.1:8000';
+const TOKEN_KEY = 'shiheng:admin_token';
+const TABS = [
+  { key: 'stats', label: '概览' },
+  { key: 'recipes', label: '菜谱' },
+  { key: 'ingredients', label: '食材' },
+  { key: 'review', label: '审核队列' },
+  { key: 'knowledge', label: '向量知识库' },
+  { key: 'calls', label: '调用日志' },
+  { key: 'eval', label: '评测回归' },
+  { key: 'config', label: '系统配置' },
+  { key: 'audit', label: '审计日志' },
+  { key: 'users', label: '用户' },
+  { key: 'allergens', label: '过敏原视图' }
+];
+
+const state = {
+  token: localStorage.getItem(TOKEN_KEY) || '',
+  tab: 'stats',
+  recipeKw: '',
+  ingredientKw: '',
+  ingredients: [],
+  knowledgeIndexing: false
+};
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+let toastTimer = null;
+function toast(message, isError) {
+  const el = $('#toast');
+  el.textContent = message;
+  el.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast'; }, 2600);
+}
+
+async function api(path, options) {
+  const opts = options || {};
+  const headers = Object.assign(
+    { 'Content-Type': 'application/json', 'X-Admin-Token': state.token },
+    opts.headers || {}
+  );
+  const res = await fetch(API + path, Object.assign({}, opts, { headers }));
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!res.ok) {
+    const detail = data && data.detail ? (typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail)) : '请求失败';
+    const error = new Error(detail + ' (' + res.status + ')');
+    error.status = res.status;
+    throw error;
+  }
+  return data;
+}
+
+function fmt(value, unit) {
+  if (value == null) return '—';
+  return (Math.round(value * 10) / 10) + (unit || '');
+}
+
+function page(title, sub, body, toolbarHtml) {
+  $('#view').innerHTML =
+    '<h1>' + esc(title) + '</h1><div class="page-sub">' + esc(sub) + '</div>' +
+    (toolbarHtml || '') + body;
+}
+
+function renderNav() {
+  $('#nav').innerHTML = TABS.map(function (t) {
+    return '<button data-tab="' + t.key + '" class="' + (state.tab === t.key ? 'active' : '') + '">' + t.label + '</button>';
+  }).join('');
+  $('#nav').querySelectorAll('button').forEach(function (btn) {
+    btn.onclick = function () {
+      state.tab = btn.dataset.tab;
+      renderNav();
+      renderTab();
+    };
+  });
+}
+
+function renderTab() {
+  const fn = {
+    stats: renderStats,
+    recipes: renderRecipes,
+    ingredients: renderIngredients,
+    review: renderReview,
+    knowledge: renderKnowledge,
+    calls: renderCalls,
+    eval: renderEval,
+    config: renderConfig,
+    audit: renderAudit,
+    users: renderUsers,
+    allergens: renderAllergens
+  }[state.tab];
+  if (!fn) return;
+  page('加载中…', '', '<div class="empty">正在请求后端…</div>');
+  Promise.resolve().then(fn).catch(function (e) {
+    $('#view').innerHTML = '<h1>请求失败</h1><div class="page-sub">' + esc(e.message) + '</div>' +
+      '<div class="panel"><div class="muted">检查后端是否已启动、管理令牌是否正确（默认 shiheng-admin）。</div></div>';
+  });
+}
+
+/* ---------------- 概览 ---------------- */
+async function renderStats() {
+  const data = await api('/api/v1/admin/stats');
+  const cards = [
+    ['菜谱', data.recipes], ['食材', data.ingredients], ['饮食记录', data.meal_logs],
+    ['待审核', data.pending_review], ['今日调用', data.calls_today], ['反馈数', data.feedback]
+  ].map(function (item) {
+    return '<div class="stat"><div class="stat-value">' + item[1] + '</div><div class="stat-label">' + item[0] + '</div></div>';
+  }).join('');
+  page('概览', '系统当前的数据量与运行情况',
+    '<div class="cards">' + cards + '</div>' +
+    '<div class="panel"><div class="muted">写操作（新增/修改菜谱与食材）会先进入审核队列，审核通过才写入数据库；删除与配置修改直接生效并记录审计日志。</div></div>');
+}
+
+/* ---------------- 菜谱 ---------------- */
+async function renderRecipes() {
+  const rows = await api('/api/v1/admin/recipes?keyword=' + encodeURIComponent(state.recipeKw || ''));
+  const body = rows.length === 0
+    ? '<div class="empty">没有匹配的菜谱</div>'
+    : '<table><thead><tr><th>菜名</th><th>分类</th><th class="num">时长</th><th class="num">份数</th><th class="num">kcal/份</th><th>标签</th><th>操作</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        const kcal = r.nutrition ? r.nutrition.kcal : null;
+        return '<tr>' +
+          '<td><strong>' + esc(r.name) + '</strong><div class="muted">' + esc(r.cuisine || '未标注菜系') + ' · ' + esc((r.cookware || []).join('、') || '自动推断厨具') + '</div>' +
+            '<div class="muted">' + (r.steps || []).length + ' 个步骤 · ' + (r.image_url ? '有图片' : '无图片') + '</div></td>' +
+          '<td>' + esc(r.category || '—') + '</td>' +
+          '<td class="num">' + r.minutes + ' 分钟</td>' +
+          '<td class="num">' + r.servings + '</td>' +
+          '<td class="num">' + fmt(kcal) + '</td>' +
+          '<td>' + (r.tags || []).slice(0, 5).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</td>' +
+          '<td style="white-space:nowrap">' +
+            '<button class="btn small" data-edit="' + r.id + '">编辑</button> ' +
+            '<button class="btn small danger" data-del="' + r.id + '" data-name="' + esc(r.name) + '">删除</button>' +
+          '</td></tr>';
+      }).join('') + '</tbody></table>';
+
+  page('菜谱管理', '共 ' + rows.length + ' 道菜谱 · 新增与修改需审核',
+    '<div class="panel">' + body + '</div>',
+    '<div class="toolbar"><input id="recipeKw" placeholder="按菜名搜索" value="' + esc(state.recipeKw) + '" />' +
+    '<button class="btn" id="recipeSearch">搜索</button><div class="spacer"></div>' +
+    '<button class="btn primary" id="recipeNew">新增菜谱</button></div>');
+
+  $('#recipeSearch').onclick = function () { state.recipeKw = $('#recipeKw').value.trim(); renderRecipes(); };
+  $('#recipeKw').onkeydown = function (e) { if (e.key === 'Enter') { state.recipeKw = e.target.value.trim(); renderRecipes(); } };
+  $('#recipeNew').onclick = function () { openRecipeForm(null); };
+  $('#view').querySelectorAll('[data-edit]').forEach(function (btn) {
+    btn.onclick = function () {
+      const id = Number(btn.dataset.edit);
+      const recipe = rows.find(function (r) { return r.id === id; });
+      openRecipeForm(recipe);
+    };
+  });
+  $('#view').querySelectorAll('[data-del]').forEach(function (btn) {
+    btn.onclick = async function () {
+      if (!confirm('确定删除菜谱「' + btn.dataset.name + '」？此操作不可恢复。')) return;
+      try {
+        await api('/api/v1/admin/recipes/' + btn.dataset.del, { method: 'DELETE' });
+        toast('已删除');
+        renderRecipes();
+      } catch (e) { toast(e.message, true); }
+    };
+  });
+}
+
+function openRecipeForm(recipe) {
+  const r = recipe || { name: '', category: '家常菜', cuisine: '家常', tags: [], steps: [], minutes: 30, difficulty: '简单', servings: 2, cookware: [], image_url: '', description: '', ingredients: [] };
+  const ingRows = (r.ingredients || []).map(function (i) {
+    return ingRowHtml(i.name, i.amount, i.unit);
+  }).join('') || ingRowHtml('', '', 'g');
+
+  showModal(
+    (recipe ? '编辑菜谱' : '新增菜谱') + '（提交后进入审核队列）',
+    '<h3 class="form-section">基本信息</h3><div class="field-help">提交只保存草稿，审核通过前不影响正式菜谱。</div>' +
+    '<div class="field"><label>菜名</label><input id="f-name" value="' + esc(r.name) + '" /></div>' +
+    '<div class="grid2">' +
+      '<div class="field"><label>分类</label><input id="f-category" value="' + esc(r.category) + '" /></div>' +
+      '<div class="field"><label>菜系</label><input id="f-cuisine" value="' + esc(r.cuisine) + '" /></div>' +
+    '</div>' +
+    '<div class="grid3">' +
+      '<div class="field"><label>时长（分钟）</label><input id="f-minutes" type="number" value="' + r.minutes + '" /></div>' +
+      '<div class="field"><label>难度</label><select id="f-difficulty">' +
+        ['简单', '中等', '困难'].map(function (d) { return '<option ' + (r.difficulty === d ? 'selected' : '') + '>' + d + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field"><label>份数</label><input id="f-servings" type="number" value="' + r.servings + '" /></div>' +
+    '</div>' +
+    '<div class="field"><label>标签（逗号分隔）</label><input id="f-tags" value="' + esc((r.tags || []).join('、')) + '" /></div>' +
+    '<div class="field"><label>所需厨具（逗号分隔）</label><input id="f-cookware" placeholder="如：炒锅、蒸锅" value="' + esc((r.cookware || []).join('、')) + '" />' +
+      '<div class="field-help">编辑时保留原厨具；清空后按菜名和分类推断，用于推荐筛选。</div></div>' +
+    '<h3 class="form-section">内容与图片</h3>' +
+    '<div class="field"><label>图片地址</label><input id="f-image" type="text" placeholder="图片 URL 或站内路径" value="' + esc(r.image_url || '') + '" />' +
+      '<div class="field-help">仅使用有授权或自制图片。不改地址会保留原图，清空地址表示移除图片。</div></div>' +
+    '<div class="field"><label>简介</label><textarea id="f-description" rows="3">' + esc(r.description || '') + '</textarea></div>' +
+    '<div class="field"><label>步骤（每行一步）</label><textarea id="f-steps" rows="6">' + esc((r.steps || []).join('\n')) + '</textarea></div>' +
+    '<h3 class="form-section">食材与用量</h3><div class="field-help">名称须与食材库一致，缺失引用会阻止审核通过。常用单位：g、个、片、勺。</div>' +
+    '<div class="field"><label>名称 / 用量 / 单位</label><div id="ing-list">' + ingRows + '</div>' +
+    '<button class="btn small" id="ingAdd" type="button">+ 添加食材</button></div>',
+    async function () {
+      const payload = {
+        name: $('#f-name').value.trim(),
+        category: $('#f-category').value.trim(),
+        cuisine: $('#f-cuisine').value.trim(),
+        minutes: Number($('#f-minutes').value) || 0,
+        difficulty: $('#f-difficulty').value,
+        servings: Number($('#f-servings').value),
+        cookware: $('#f-cookware').value.split(/[,，、\s]+/).filter(Boolean),
+        image_url: $('#f-image').value.trim(),
+        tags: $('#f-tags').value.split(/[,，、\s]+/).filter(Boolean),
+        steps: $('#f-steps').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+        description: $('#f-description').value.trim(),
+        ingredients: collectIngredients()
+      };
+      if (!payload.name) { toast('菜名不能为空', true); return false; }
+      if (!Number.isInteger(payload.minutes) || payload.minutes <= 0 || !Number.isInteger(payload.servings) || payload.servings <= 0) {
+        toast('时长和份数必须是大于 0 的整数', true); return false;
+      }
+      try {
+        const result = recipe
+          ? await api('/api/v1/admin/recipes/' + recipe.id, { method: 'PUT', body: JSON.stringify(payload) })
+          : await api('/api/v1/admin/recipes', { method: 'POST', body: JSON.stringify(payload) });
+        toast('已提交审核 #' + result.review_id + (result.warnings && result.warnings.length ? '，有 ' + result.warnings.length + ' 条告警' : ''));
+        renderRecipes();
+        return true;
+      } catch (e) { toast(e.message, true); return false; }
+    }
+  );
+
+  $('#ingAdd').onclick = function () {
+    $('#ing-list').insertAdjacentHTML('beforeend', ingRowHtml('', '', 'g'));
+  };
+}
+
+function ingRowHtml(name, amount, unit) {
+  return '<div class="ing-row">' +
+    '<input class="ing-name" aria-label="食材名称" placeholder="食材名" value="' + esc(name) + '" />' +
+    '<input class="ing-amount" aria-label="食材用量" type="number" step="any" placeholder="用量" value="' + esc(amount == null ? '' : amount) + '" />' +
+    '<input class="ing-unit" aria-label="食材单位" placeholder="单位" value="' + esc(unit || 'g') + '" />' +
+    '<button class="btn small danger" type="button" aria-label="移除此行食材" onclick="this.parentNode.remove()">移除</button>' +
+  '</div>';
+}
+
+function collectIngredients() {
+  return Array.prototype.map.call($('#ing-list').querySelectorAll('.ing-row'), function (row) {
+    return {
+      name: row.querySelector('.ing-name').value.trim(),
+      amount: Number(row.querySelector('.ing-amount').value) || 0,
+      unit: row.querySelector('.ing-unit').value.trim() || 'g'
+    };
+  }).filter(function (i) { return i.name; });
+}
+
+/* ---------------- 食材 ---------------- */
+async function renderIngredients() {
+  const rows = await api('/api/v1/admin/ingredients?keyword=' + encodeURIComponent(state.ingredientKw || ''));
+  const body = rows.length === 0
+    ? '<div class="empty">没有匹配的食材</div>'
+    : '<table><thead><tr><th>名称</th><th>别名</th><th class="num">kcal</th><th class="num">蛋白</th><th class="num">脂肪</th><th class="num">碳水</th><th class="num">钠</th><th>过敏原</th><th>操作</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr>' +
+          '<td><strong>' + esc(r.name) + '</strong><div class="muted">来源：' + esc(r.source || '未标注') + '</div></td>' +
+          '<td class="muted">' + esc((r.aliases || []).join('、') || '—') + '</td>' +
+          '<td class="num">' + fmt(r.kcal) + '</td>' +
+          '<td class="num">' + fmt(r.protein) + '</td>' +
+          '<td class="num">' + fmt(r.fat) + '</td>' +
+          '<td class="num">' + fmt(r.carbs) + '</td>' +
+          '<td class="num">' + fmt(r.sodium) + '</td>' +
+          '<td>' + (r.allergen_codes || []).map(function (c) { return '<span class="tag green">' + esc(c) + '</span>'; }).join('') + '</td>' +
+          '<td style="white-space:nowrap"><button class="btn small" data-edit="' + r.id + '">编辑</button> ' +
+          '<button class="btn small danger" data-del="' + r.id + '" data-name="' + esc(r.name) + '">删除</button></td>' +
+        '</tr>';
+      }).join('') + '</tbody></table>';
+
+  page('食材与成分库', '共 ' + rows.length + ' 条 · 每 100 克可食部：热量 kcal，蛋白/脂肪/碳水 g，钠 mg · — 表示未知，不是 0',
+    '<div class="panel">' + body + '</div>',
+    '<div class="toolbar"><input id="ingKw" placeholder="按名称搜索" value="' + esc(state.ingredientKw) + '" />' +
+    '<button class="btn" id="ingSearch">搜索</button><div class="spacer"></div>' +
+    '<button class="btn primary" id="ingNew">新增食材</button></div>');
+
+  $('#ingSearch').onclick = function () { state.ingredientKw = $('#ingKw').value.trim(); renderIngredients(); };
+  $('#ingKw').onkeydown = function (e) { if (e.key === 'Enter') { state.ingredientKw = e.target.value.trim(); renderIngredients(); } };
+  $('#ingNew').onclick = function () { openIngredientForm(null); };
+  $('#view').querySelectorAll('[data-edit]').forEach(function (btn) {
+    btn.onclick = function () {
+      const id = Number(btn.dataset.edit);
+      openIngredientForm(rows.find(function (r) { return r.id === id; }));
+    };
+  });
+  $('#view').querySelectorAll('[data-del]').forEach(function (btn) {
+    btn.onclick = async function () {
+      if (!confirm('确定删除食材「' + btn.dataset.name + '」？被菜谱引用时会被拒绝。')) return;
+      try {
+        await api('/api/v1/admin/ingredients/' + btn.dataset.del, { method: 'DELETE' });
+        toast('已删除');
+        renderIngredients();
+      } catch (e) { toast(e.message, true); }
+    };
+  });
+}
+
+function openIngredientForm(item) {
+  const r = item || { name: '', aliases: [], kcal: '', protein: '', fat: '', carbs: '', fiber: '', sodium: '', edible_rate: 1, allergen_codes: [], source: '' };
+  const numField = function (id, label, value) {
+    return '<div class="field"><label>' + label + '</label><input id="' + id + '" type="number" step="0.1" value="' + (value == null ? '' : value) + '" /></div>';
+  };
+  showModal(
+    (item ? '编辑食材' : '新增食材') + '（提交后进入审核队列）',
+    '<h3 class="form-section">食材信息</h3>' +
+    '<div class="field"><label>名称</label><input id="i-name" value="' + esc(r.name) + '" ' + (item ? 'readonly' : '') + ' />' +
+      '<div class="field-help">同名提交会覆盖原食材，需审核确认；如需新名称，请新增食材。</div></div>' +
+    '<div class="field"><label>别名（逗号分隔）</label><input id="i-aliases" value="' + esc((r.aliases || []).join('、')) + '" /></div>' +
+    '<h3 class="form-section">每 100 克可食部营养</h3><div class="field-help">未知成分请留空，保存为 null；填写 0 表示已知含量为零。热量与 4P+4C+9F 估算相差超过 15% 会提示人工复核。</div>' +
+    '<div class="grid3">' +
+      numField('i-kcal', '热量 kcal/100g', r.kcal) +
+      numField('i-protein', '蛋白质 g', r.protein) +
+      numField('i-fat', '脂肪 g', r.fat) +
+    '</div><div class="grid3">' +
+      numField('i-carbs', '碳水 g', r.carbs) +
+      numField('i-fiber', '膳食纤维 g', r.fiber) +
+      numField('i-sodium', '钠 mg', r.sodium) +
+    '</div><div class="grid2">' +
+      numField('i-edible', '可食部比例 (0-1]', r.edible_rate) +
+      '<div class="field"><label>数据来源</label><input id="i-source" placeholder="如 USDA fdcId / 自测依据" value="' + esc(r.source || '') + '" /><div class="field-help">未标注来源可提交，但批准前需确认告警。</div></div>' +
+    '</div>' +
+    '<div class="field"><label>过敏原代码（逗号分隔，如 egg、milk、peanut）</label><input id="i-allergens" value="' + esc((r.allergen_codes || []).join('、')) + '" /></div>',
+    async function () {
+      const payload = {
+        name: $('#i-name').value.trim(),
+        aliases: $('#i-aliases').value.split(/[,，、\s]+/).filter(Boolean),
+        kcal: $('#i-kcal').value === '' ? null : Number($('#i-kcal').value),
+        protein: $('#i-protein').value === '' ? null : Number($('#i-protein').value),
+        fat: $('#i-fat').value === '' ? null : Number($('#i-fat').value),
+        carbs: $('#i-carbs').value === '' ? null : Number($('#i-carbs').value),
+        fiber: $('#i-fiber').value === '' ? null : Number($('#i-fiber').value),
+        sodium: $('#i-sodium').value === '' ? null : Number($('#i-sodium').value),
+        edible_rate: $('#i-edible').value === '' ? 1 : Number($('#i-edible').value),
+        allergen_codes: $('#i-allergens').value.split(/[,，、\s]+/).filter(Boolean),
+        source: $('#i-source').value.trim()
+      };
+      if (!payload.name) { toast('名称不能为空', true); return false; }
+      try {
+        const result = await api('/api/v1/admin/ingredients', { method: 'POST', body: JSON.stringify(payload) });
+        toast('已提交审核 #' + result.review_id + (result.warnings && result.warnings.length ? '，有 ' + result.warnings.length + ' 条告警' : ''));
+        renderIngredients();
+        return true;
+      } catch (e) { toast(e.message, true); return false; }
+    }
+  );
+}
+
+/* ---------------- 审核：对比当前正式数据，明确区分阻断与可确认告警 ---------------- */
+const REVIEW_FIELDS = {
+  name: '名称', category: '分类', cuisine: '菜系', minutes: '时长（分钟）', servings: '份数',
+  difficulty: '难度', cookware: '厨具', tags: '标签', image_url: '图片地址', description: '简介',
+  steps: '步骤', ingredients: '食材用量', aliases: '别名', kcal: '热量 kcal/100g', protein: '蛋白质 g/100g',
+  fat: '脂肪 g/100g', carbs: '碳水 g/100g', fiber: '膳食纤维 g/100g', sodium: '钠 mg/100g',
+  edible_rate: '可食部比例', allergen_codes: '过敏原', source: '数据来源'
+};
+function reviewValue(key, value) {
+  if (value === undefined) return '未提供（保留原值）';
+  if (value === null) return '未知（null）';
+  if (key === 'ingredients' && Array.isArray(value)) {
+    return value.map(function (i) { return i.name + ' · ' + (i.amount == null ? '未知用量' : i.amount) + ' ' + (i.unit || 'g'); }).join('\n') || '（空）';
+  }
+  if (key === 'steps' && Array.isArray(value)) return value.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n') || '（空）';
+  if (key === 'cookware' && Array.isArray(value) && !value.length) return '自动推断';
+  if (Array.isArray(value)) return value.join('、') || '（空）';
+  return String(value) || '（空）';
+}
+function reviewComparison(item) {
+  const draft = item.payload || {};
+  const current = item.current || {};
+  const keys = Object.keys(REVIEW_FIELDS).filter(function (key) {
+    return Object.prototype.hasOwnProperty.call(draft, key) &&
+      (item.action !== 'update' || reviewValue(key, draft[key]) !== reviewValue(key, current[key]));
+  });
+  if (!keys.length) return '<div class="table-note">草稿字段与当前正式数据一致。</div>';
+  return '<div class="table-note">' + (item.action === 'update' ? '仅展示有变化的 ' + keys.length + ' 个字段；绿色列为待生效值。' : '新增记录，以下为待生效内容。') + '</div>' +
+    '<table class="diff-table"><thead><tr><th>字段</th><th>当前正式数据</th><th>待生效草稿</th></tr></thead><tbody>' +
+    keys.map(function (key) {
+      return '<tr class="changed"><td>' + esc(REVIEW_FIELDS[key]) + '</td>' +
+        '<td data-label="当前正式数据">' + esc(item.current ? reviewValue(key, current[key]) : '无记录') + '</td>' +
+        '<td data-label="待生效草稿">' + esc(reviewValue(key, draft[key])) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+}
+async function renderReview() {
+  const rows = await api('/api/v1/admin/review?status=pending');
+  const body = rows.length === 0
+    ? '<div class="empty">没有待审核项</div>'
+    : rows.map(function (r) {
+        const blocking = r.blocking || [];
+        const blocked = r.target_missing || blocking.length > 0;
+        const warnings = r.warnings || [];
+        const warningHtml = warnings.length ? '<div class="warnbox ' + (blocked ? 'blocking' : '') + '"><strong>' +
+          (blocked ? '存在阻断问题，不能批准' : warnings.length + ' 条告警，批准前须人工确认') + '</strong><ul class="warning-list">' +
+          warnings.map(function (w) { return '<li>' + (blocking.includes(w) ? '【阻断】' : '【需确认】') + esc(w) + '</li>'; }).join('') + '</ul></div>' : '';
+        return '<section class="panel review-card" data-review="' + r.id + '">' +
+          '<div class="toolbar"><strong class="review-title">#' + r.id + ' ' + esc((r.payload || {}).name || '未命名') + '</strong>' +
+          '<span class="tag">' + (r.kind === 'recipe' ? '菜谱' : '食材') + ' · ' + (r.action === 'update' ? '修改' : '新增') + '</span>' +
+          '<span class="muted">' + esc(r.created_at.replace('T', ' ').slice(0, 19)) + '</span></div>' +
+          (r.target_missing ? '<div class="warnbox blocking">更新目标已被删除。请驳回草稿，不会自动重建记录。</div>' : '') + warningHtml +
+          reviewComparison(r) +
+          '<details><summary>查看完整草稿 JSON</summary><pre>' + esc(JSON.stringify(r.payload, null, 2)) + '</pre></details>' +
+          (warnings.length && !blocked ? '<label class="ack-row"><input type="checkbox" data-ack="' + r.id + '" />' +
+            '<span>我已逐条核对上述告警，确认数据来源与营养差异可接受，并知悉未知值将保留为空。</span></label>' : '') +
+          '<div class="review-actions"><input data-note="' + r.id + '" aria-label="审核备注" placeholder="审核备注（可选）" />' +
+          '<button class="btn danger" data-no="' + r.id + '">驳回草稿</button>' +
+          '<button class="btn primary" data-ok="' + r.id + '" ' + (blocked || warnings.length ? 'disabled' : '') + '>' +
+            (blocked ? '请先解决阻断问题' : warnings.length ? '勾选确认后可批准' : '批准并生效') + '</button></div></section>';
+      }).join('');
+  page('审核队列', '先核对变更，再确认告警，最后批准生效。对比与引用校验均基于当前正式数据；阻断问题须驳回后修正重提。', body,
+    '<div class="toolbar"><span class="muted">共 ' + rows.length + ' 条待审核</span><div class="spacer"></div><button class="btn" id="reviewRefresh">刷新校验与对比</button></div>');
+  $('#reviewRefresh').onclick = function () { renderReview().catch(function (e) { toast(e.message, true); }); };
+  $('#view').querySelectorAll('[data-ack]').forEach(function (checkbox) {
+    checkbox.onchange = function () {
+      const btn = $('#view').querySelector('[data-ok="' + checkbox.dataset.ack + '"]');
+      btn.disabled = !checkbox.checked;
+      btn.textContent = checkbox.checked ? '确认告警并批准' : '勾选确认后可批准';
+    };
+  });
+  $('#view').querySelectorAll('[data-ok], [data-no]').forEach(function (btn) {
+    btn.onclick = async function () {
+      const approved = !!btn.dataset.ok;
+      const id = btn.dataset.ok || btn.dataset.no;
+      const card = btn.closest('[data-review]');
+      const ack = card.querySelector('[data-ack]');
+      const controls = card.querySelectorAll('button, input');
+      const disabledStates = Array.from(controls, function (el) { return el.disabled; });
+      controls.forEach(function (el) { el.disabled = true; });
+      try {
+        const result = await api('/api/v1/admin/review/' + id + '/decide', {
+          method: 'POST', body: JSON.stringify({
+            status: approved ? 'approved' : 'rejected',
+            note: card.querySelector('[data-note]').value.trim(),
+            ack_warnings: approved && !!(ack && ack.checked)
+          })
+        });
+        const pending = result.knowledge_index && result.knowledge_index.remaining;
+        toast(approved ? (pending ? '已批准；仍有 ' + pending + ' 道菜待向量化，请查看向量知识库' : '已批准并写入正式数据') : '已驳回，正式数据未变更');
+        await renderReview();
+      } catch (e) {
+        toast(e.message, true);
+        // 重查最新引用与告警，避免沿用过期确认；请求失败时也不保留已勾选状态。
+        controls.forEach(function (el, index) { el.disabled = disabledStates[index]; });
+        if (ack) { ack.checked = false; ack.onchange(); }
+        try { await renderReview(); } catch (refreshError) { toast('刷新失败，请重试：' + refreshError.message, true); }
+      }
+    };
+  });
+}
+
+async function renderKnowledge() {
+  let data;
+  try {
+    data = await api('/api/v1/admin/knowledge');
+  } catch (e) {
+    if (e.status !== 404) throw e;
+    if (state.tab === 'knowledge') page('向量知识库尚未连接', '当前后端未提供知识库接口',
+      '<div class="panel">请先完成依赖安装和数据库迁移，再启动与此后台匹配的新版后端。现有菜谱预览可继续使用；不要为此清空或直接替换原数据库。</div>');
+    return;
+  }
+  if (state.tab !== 'knowledge') return;
+  const supported = data.backend === 'postgresql';
+  const enabled = supported && data.configured && data.pending > 0 && !state.knowledgeIndexing;
+  const message = !supported ? '当前连接 SQLite 规则预览，尚未运行 PostgreSQL 向量知识库。' :
+    !data.configured ? '尚未配置 bge-m3 嵌入密钥；不会生成伪向量，也不会冒充语义检索。' :
+    data.pending ? '仅当前内容版本和模型版本一致的向量参与检索；待索引条目仍可走规则推荐。' : '当前已审核菜谱的向量索引均已就绪。';
+  const cards = [['已审核菜谱', data.total], ['有效向量', data.ready], ['待索引', data.pending]].map(function (item) {
+    return '<div class="stat"><div class="stat-value">' + esc(item[1]) + '</div><div class="stat-label">' + esc(item[0]) + '</div></div>';
+  }).join('');
+  page('向量知识库', '菜谱库 → bge-m3 → PostgreSQL / pgvector → 硬约束过滤后的语义召回',
+    '<div class="cards">' + cards + '</div><div class="panel"><div class="warnbox">' + esc(message) + '</div>' +
+    '<p>数据库：' + esc(data.backend) + ' · 模型：' + esc(data.model) + ' · 维度：' + esc(data.dimensions) + '</p>' +
+    '<div class="muted">草稿和驳回内容不会向量化。审核修改后，旧向量立即失效；嵌入失败可重试，删除菜谱同时删除向量。营养仍由程序计算，不由模型估算。</div>' +
+    '<p class="muted">每次最多补建 16 道菜，只处理缺失或过期向量；会把菜谱内容发送给已配置的嵌入服务，可能产生调用费用。</p>' +
+    '<div id="knowledgeResult" role="status" aria-live="polite"></div></div>',
+    '<div class="toolbar"><button class="btn" id="knowledgeRefresh">刷新状态</button><div class="spacer"></div>' +
+    '<button class="btn primary" id="knowledgeReindex" ' + (enabled ? '' : 'disabled') + '>' +
+    (state.knowledgeIndexing ? '正在向量化…' : '补建下一批向量') + '</button></div>');
+  $('#knowledgeRefresh').onclick = function () { renderKnowledge().catch(function (e) { toast(e.message, true); }); };
+  $('#knowledgeReindex').onclick = async function () {
+    if (state.knowledgeIndexing || !confirm('将向嵌入服务发送最多 16 道已审核菜谱，可能产生调用费用。是否继续？')) return;
+    state.knowledgeIndexing = true;
+    const button = $('#knowledgeReindex');
+    button.disabled = true;
+    button.textContent = '正在向量化…';
+    let message;
+    try {
+      const result = await api('/api/v1/admin/knowledge/reindex', {method: 'POST', body: JSON.stringify({limit: 16})});
+      message = '本批完成 ' + result.indexed + ' 道；失败 ' + result.failed + ' 道；版本已变化 ' + result.stale + ' 道；仍待处理 ' + result.remaining + ' 道。';
+    } catch (e) {
+      message = '未完成向量化：' + e.message + '。请刷新状态核对后重试。';
+    } finally {
+      state.knowledgeIndexing = false;
+    }
+    if (state.tab !== 'knowledge') return;
+    try {
+      await renderKnowledge();
+      if (state.tab === 'knowledge') $('#knowledgeResult').textContent = message;
+    } catch (e) { toast(message + ' 状态刷新失败：' + e.message, true); }
+  };
+}
+
+/* ---------------- 调用日志 ---------------- */
+async function renderCalls() {
+  const rows = await api('/api/v1/admin/calls?limit=80');
+  let stats = null;
+  try { stats = await api('/api/v1/admin/calls/stats?days=7'); } catch (e) { stats = null; }
+  const summary = stats && stats.total
+    ? '<div class="muted" style="margin-bottom:14px">最近 7 天：' + stats.total.calls + ' 次调用 · 输入 ' +
+      stats.total.tokens_in + ' / 输出 ' + stats.total.tokens_out + ' token · 估算成本 ¥' +
+      Number(stats.total.cost || 0).toFixed(4) + '</div>'
+    : '';
+  const body = rows.length === 0
+    ? '<div class="empty">还没有调用记录</div>'
+    : '<table><thead><tr><th>时间</th><th>输入 / 意图</th><th>工具</th><th class="num">耗时</th><th class="num">token</th><th class="num">成本</th><th>状态</th><th>trace</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        const detail = r.detail || {};
+        const verify = detail.verify || {};
+        const issues = (verify.issues || []).join('；');
+        return '<tr><td class="muted">' + esc(r.created_at.replace('T', ' ').slice(0, 19)) + '</td>' +
+          '<td>' + esc(r.input_text || '—') + '<div class="muted">' + esc(r.intent || '—') + '</div></td>' +
+          '<td>' + (r.tools || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</td>' +
+          '<td class="num">' + r.latency_ms + ' ms</td>' +
+          '<td class="num">' + (r.tokens_in || 0) + ' / ' + (r.tokens_out || 0) + '</td>' +
+          '<td class="num">¥' + Number(r.cost || 0).toFixed(4) + '</td>' +
+          '<td>' + (r.ok ? '<span class="tag green">成功</span>' : '<span class="tag" style="color:var(--danger)">失败</span>') +
+            (r.error ? '<div class="muted">' + esc(r.error) + '</div>' : '') +
+            (issues ? '<div class="muted">校验未过：' + esc(issues) + '</div>' : '') +
+            '<details><summary class="muted">输出</summary><div class="muted" style="white-space:pre-wrap">' + esc(r.output_text || '—') + '</div></details></td>' +
+          '<td class="muted">' + esc((r.trace_id || '').slice(0, 12)) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  page('调用日志', '记录每次对话的输入、输出、意图、工具、耗时与 token', summary + '<div class="panel">' + body + '</div>');
+}
+
+/* ---------------- 评测回归 ---------------- */
+function expectText(expect) {
+  const parts = [];
+  if (expect.intent) parts.push('意图 ' + expect.intent);
+  if (expect.intent_in) parts.push('意图 ∈ ' + expect.intent_in.join('/'));
+  if (expect.interrupt_kind) parts.push('中断 ' + expect.interrupt_kind);
+  if (expect.min_cards) parts.push('卡片 ≥ ' + expect.min_cards);
+  if (expect.allow_interrupt) parts.push('可接受中断 ' + expect.allow_interrupt.join('/'));
+  if (expect.reply_contains) parts.push('含「' + expect.reply_contains.join('、') + '」');
+  if (expect.reply_not_contains) parts.push('不含「' + expect.reply_not_contains.join('、') + '」');
+  if (expect.tools_contains) parts.push('工具 ' + expect.tools_contains.join('/'));
+  if (expect.max_ms) parts.push('≤ ' + expect.max_ms + ' ms');
+  return parts.join('；') || '仅记录结果';
+}
+
+async function renderEval() {
+  const data = await api('/api/v1/admin/eval');
+  const last = data.last;
+  const custom = data.custom || [];
+  const all = (data.builtin || []).concat(custom);
+  const history = data.history || [];
+
+  const summary = last
+    ? '<div class="cards">' +
+      '<div class="stat"><div class="stat-value">' + (last.pass_rate * 100).toFixed(0) + '%</div><div class="stat-label">通过率</div></div>' +
+      '<div class="stat"><div class="stat-value">' + last.passed + ' / ' + last.total + '</div><div class="stat-label">通过 / 总数</div></div>' +
+      '<div class="stat"><div class="stat-value">' + last.failed + '</div><div class="stat-label">失败</div></div>' +
+      '<div class="stat"><div class="stat-value">' + (last.duration_ms / 1000).toFixed(1) + ' s</div><div class="stat-label">耗时</div></div>' +
+      '</div><div class="muted" style="margin-bottom:14px">最近一次：' + esc(last.started_at.replace('T', ' ')) + ' · run ' + esc(last.run_id) + '</div>'
+    : '<div class="panel"><div class="muted">还没有运行记录，点右上角「一键回归」跑一遍。</div></div>';
+
+  const caseTable = '<table><thead><tr><th>用例</th><th>输入</th><th>判定条件</th><th>来源</th></tr></thead><tbody>' +
+    all.map(function (c) {
+      const builtin = (data.builtin || []).some(function (b) { return b.id === c.id; });
+      return '<tr><td><strong>' + esc(c.name) + '</strong><div class="muted">' + esc(c.id) + '</div></td>' +
+        '<td>' + esc(c.message) + '</td><td class="muted">' + esc(expectText(c.expect || {})) + '</td>' +
+        '<td>' + (builtin ? '<span class="tag">内置</span>' : '<span class="tag green">自定义</span>') + '</td></tr>';
+    }).join('') + '</tbody></table>';
+
+  const lastTable = last && last.items && last.items.length
+    ? '<div class="panel"><h3 style="margin-top:0">最近一次明细</h3><table><thead><tr><th>状态</th><th>用例</th><th>意图</th><th>中断</th><th class="num">卡片</th><th class="num">耗时</th><th>回复 / 原因</th></tr></thead><tbody>' +
+      last.items.map(function (item) {
+        const status = item.passed
+          ? '<span class="tag green">通过</span>'
+          : '<span class="tag" style="color:var(--danger)">失败</span>';
+        const reason = (item.reasons || []).length
+          ? '<div class="warnbox">' + esc(item.reasons.join('；')) + '</div>'
+          : '';
+        return '<tr><td>' + status + '</td><td><strong>' + esc(item.name) + '</strong></td>' +
+          '<td>' + esc(item.intent || '—') + '</td><td>' + esc(item.interrupt || '—') + '</td>' +
+          '<td class="num">' + item.cards + '</td><td class="num">' + item.latency_ms + ' ms</td>' +
+          '<td><div class="muted" style="white-space:pre-wrap">' + esc(item.reply || '—') + '</div>' + reason + '</td></tr>';
+      }).join('') + '</tbody></table></div>'
+    : '';
+
+  const historyTable = history.length
+    ? '<div class="panel"><h3 style="margin-top:0">历史通过率</h3><table><thead><tr><th>时间</th><th class="num">通过</th><th class="num">总数</th><th class="num">通过率</th><th class="num">耗时</th></tr></thead><tbody>' +
+      history.map(function (h) {
+        return '<tr><td>' + esc((h.started_at || '').replace('T', ' ')) + '</td>' +
+          '<td class="num">' + h.passed + '</td><td class="num">' + h.total + '</td>' +
+          '<td class="num">' + (h.pass_rate * 100).toFixed(0) + '%</td>' +
+          '<td class="num">' + (h.duration_ms / 1000).toFixed(1) + ' s</td></tr>';
+      }).join('') + '</tbody></table></div>'
+    : '';
+
+  page('评测回归', '内置规则用例 + 自定义用例，一键跑通并留存通过率',
+    summary +
+    '<div class="panel"><div class="toolbar"><strong>用例集</strong>' +
+      '<span class="muted">共 ' + all.length + ' 条</span><div class="spacer"></div>' +
+      '<button class="btn primary" id="runEval">一键回归</button></div>' + caseTable + '</div>' +
+    '<div class="panel"><div class="toolbar"><strong>自定义用例（JSON）</strong><div class="spacer"></div>' +
+      '<button class="btn" id="saveEval">保存用例</button></div>' +
+      '<textarea id="evalCases" rows="10" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace">' +
+      esc(JSON.stringify(custom, null, 2)) + '</textarea>' +
+      '<div class="muted" style="margin-top:8px">字段：id、name、message、expect{intent、intent_in、interrupt_kind、min_cards、reply_contains、reply_not_contains、tools_contains、max_ms}</div></div>' +
+    lastTable + historyTable
+  );
+
+  $('#runEval').onclick = async function () {
+    const btn = $('#runEval');
+    btn.disabled = true;
+    btn.textContent = '运行中…';
+    try {
+      const result = await api('/api/v1/admin/eval/run', { method: 'POST', body: JSON.stringify({ ids: [] }) });
+      toast('回归完成：' + result.passed + '/' + result.total + ' 通过');
+      renderEval();
+    } catch (e) {
+      toast(e.message, true);
+      btn.disabled = false;
+      btn.textContent = '一键回归';
+    }
+  };
+
+  $('#saveEval').onclick = async function () {
+    let cases;
+    try {
+      cases = JSON.parse($('#evalCases').value || '[]');
+      if (!Array.isArray(cases)) throw new Error('必须是数组');
+    } catch (e) {
+      toast('JSON 格式不对：' + e.message, true);
+      return;
+    }
+    try {
+      const result = await api('/api/v1/admin/eval/cases', { method: 'PUT', body: JSON.stringify({ cases: cases }) });
+      toast('已保存 ' + result.custom.length + ' 条自定义用例');
+      renderEval();
+    } catch (e) { toast(e.message, true); }
+  };
+}
+
+/* ---------------- 配置 ---------------- */
+async function renderConfig() {
+  const values = await api('/api/v1/admin/config');
+  const rows = Object.keys(values).map(function (key) {
+    const item = values[key];
+    return '<tr><td><strong>' + esc(key) + '</strong><div class="muted">' + esc(item.description) + '</div></td>' +
+      '<td class="num"><input data-key="' + esc(key) + '" value="' + esc(item.value) + '" style="width:110px;text-align:right" /></td>' +
+      '<td class="num muted">' + esc(item.default) + '</td>' +
+      '<td><button class="btn small" data-save="' + esc(key) + '">保存</button></td></tr>';
+  }).join('');
+  page('系统配置', '修改后立即生效，并写入审计日志',
+    '<div class="panel"><table><thead><tr><th>配置项</th><th class="num">当前值</th><th class="num">默认值</th><th>操作</th></tr></thead><tbody>' + rows + '</tbody></table></div>');
+
+  $('#view').querySelectorAll('[data-save]').forEach(function (btn) {
+    btn.onclick = async function () {
+      const key = btn.dataset.save;
+      const input = $('#view').querySelector('[data-key="' + key + '"]');
+      try {
+        await api('/api/v1/admin/config', { method: 'PUT', body: JSON.stringify({ key: key, value: input.value }) });
+        toast('已保存 ' + key);
+      } catch (e) { toast(e.message, true); }
+    };
+  });
+}
+
+/* ---------------- 审计 ---------------- */
+async function renderAudit() {
+  const rows = await api('/api/v1/admin/audit?limit=80');
+  const body = rows.length === 0
+    ? '<div class="empty">还没有审计记录</div>'
+    : '<table><thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>目标</th><th>详情</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td class="muted">' + esc(r.created_at.replace('T', ' ').slice(0, 19)) + '</td>' +
+          '<td>' + esc(r.actor) + '</td><td>' + esc(r.action) + '</td>' +
+          '<td>' + esc(r.target) + '</td><td class="muted">' + esc(r.detail || '') + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  page('审计日志', '记录后台的关键写操作', '<div class="panel">' + body + '</div>');
+}
+
+/* ---------------- 用户 ---------------- */
+async function renderUsers() {
+  const rows = await api('/api/v1/admin/users');
+  const body = rows.length === 0
+    ? '<div class="empty">还没有用户档案</div>'
+    : '<table><thead><tr><th>用户</th><th>目标</th><th>饮食类型</th><th>过敏原</th><th class="num">记录数</th><th>更新时间</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td><strong>' + esc(r.user_id) + '</strong></td>' +
+          '<td>' + esc(r.goal) + '</td><td>' + esc(r.diet_type) + '</td>' +
+          '<td>' + (r.allergen_codes || []).map(function (c) { return '<span class="tag green">' + esc(c) + '</span>'; }).join('') + '</td>' +
+          '<td class="num">' + r.logs + '</td>' +
+          '<td class="muted">' + esc((r.updated_at || '').replace('T', ' ').slice(0, 19)) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  page('用户', '本机演示环境下的档案概览', '<div class="panel">' + body + '</div>');
+}
+
+/* ---------------- 过敏原 ---------------- */
+async function renderAllergens() {
+  const data = await api('/api/v1/admin/allergens');
+  const keys = Object.keys(data.mapping || {});
+  const body = keys.length === 0
+    ? '<div class="empty">还没有食材标注过敏原</div>'
+    : keys.map(function (code) {
+        return '<div class="panel" style="margin-top:0;margin-bottom:12px">' +
+          '<strong>' + esc(code) + '</strong> <span class="muted">' + data.mapping[code].length + ' 个食材</span>' +
+          '<div style="margin-top:8px">' + data.mapping[code].map(function (n) { return '<span class="tag">' + esc(n) + '</span>'; }).join('') + '</div>' +
+        '</div>';
+      }).join('');
+  page('过敏原视图', '共 ' + data.total + ' 条食材-过敏原标注', body);
+}
+
+/* ---------------- 弹窗 ---------------- */
+function showModal(title, bodyHtml, onConfirm) {
+  const previousFocus = document.activeElement;
+  const mask = document.createElement('div');
+  let busy = false;
+  mask.className = 'modal-mask';
+  mask.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div class="modal-title" id="modalTitle">' + esc(title) + '</div>' +
+    '<button class="btn small" id="modalClose">关闭</button></div>' +
+    '<div id="modalBody">' + bodyHtml + '</div>' +
+    '<div class="modal-actions"><button class="btn" id="modalCancel">取消</button>' +
+    '<button class="btn primary" id="modalConfirm">提交审核</button></div></div>';
+  document.body.appendChild(mask);
+  mask.querySelectorAll('.field').forEach(function (field) {
+    const label = field.querySelector('label');
+    const input = field.querySelector('input[id], textarea[id], select[id]');
+    if (label && input) label.htmlFor = input.id;
+  });
+  const close = function () {
+    if (busy) return;
+    mask.remove();
+    if (previousFocus && previousFocus.isConnected) previousFocus.focus();
+  };
+  mask.querySelector('#modalClose').onclick = close;
+  mask.querySelector('#modalCancel').onclick = close;
+  mask.querySelector('#modalConfirm').onclick = async function () {
+    const btn = mask.querySelector('#modalConfirm');
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = '提交中…';
+    let ok = false;
+    try { ok = await onConfirm(); } catch (e) { toast(e.message, true); }
+    finally { busy = false; btn.disabled = false; btn.textContent = '提交审核'; }
+    if (ok) close();
+  };
+  mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+  mask.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+    if (e.key !== 'Tab') return;
+    const focusable = mask.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled)');
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  const firstInput = mask.querySelector('#modalBody input:not([readonly])');
+  if (firstInput) firstInput.focus();
+}
+
+/* ---------------- 启动 ---------------- */
+$('#token').value = state.token;
+$('#saveToken').onclick = function () {
+  state.token = $('#token').value.trim();
+  localStorage.setItem(TOKEN_KEY, state.token);
+  renderTab();
+};
+$('#token').onkeydown = function (e) {
+  if (e.key === 'Enter') $('#saveToken').click();
+};
+renderNav();
+renderTab();
+</script>
+</body>
+</html>

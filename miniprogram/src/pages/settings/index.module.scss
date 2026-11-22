@@ -1,0 +1,118 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 64rpx;
+  background-color: $color-bg-page;
+}
+
+.header {
+  padding: 32rpx;
+  background: linear-gradient(170deg, #e6f3ea 0%, $color-bg-page 100%);
+}
+
+.title {
+  display: block;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 6rpx;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.card {
+  margin: 24rpx 32rpx 0;
+  padding: 28rpx;
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+.cardTitle {
+  display: block;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.cardText {
+  display: block;
+  margin-top: 10rpx;
+  font-size: $font-size-xs;
+  line-height: 1.7;
+  color: $color-text-secondary;
+}
+
+.actionBtn {
+  margin-top: 20rpx;
+  padding: 16rpx 0;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-primary;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-button;
+}
+
+.exportBox {
+  margin-top: 20rpx;
+  padding: 18rpx;
+  background-color: $color-bg-hover;
+  border-radius: $radius-md;
+}
+
+.exportHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exportLabel {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.copyLink {
+  font-size: $font-size-xs;
+  color: $color-primary;
+}
+
+.exportContent {
+  margin-top: 12rpx;
+  max-height: 480rpx;
+  overflow-y: auto;
+  font-size: 20rpx;
+  line-height: 1.5;
+  color: $color-text-secondary;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.dangerTitle {
+  display: block;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-error;
+}
+
+.dangerBtn {
+  margin-top: 20rpx;
+  padding: 16rpx 0;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-error;
+  background-color: #fff1f0;
+  border-radius: $radius-button;
+}
+
+.footer {
+  display: block;
+  padding: 40rpx 0 0;
+  font-size: 20rpx;
+  color: $color-text-disabled;
+  text-align: center;
+}

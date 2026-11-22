@@ -1,0 +1,207 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 64rpx 32rpx calc(48rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(170deg, #edf4ea 0%, $color-bg-page 46%);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 16rpx 36rpx;
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 96rpx;
+  color: $color-text-white;
+  font-size: 44rpx;
+  font-weight: $font-weight-bold;
+  background: $color-primary;
+  border-radius: 30rpx;
+  box-shadow: 0 10rpx 28rpx rgba(24, 122, 75, 0.18);
+}
+
+.brand {
+  margin-top: 20rpx;
+  font-size: 40rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: 4rpx;
+}
+
+.title {
+  margin-top: 24rpx;
+  font-size: $font-size-xl;
+  line-height: 1.45;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.subtitle {
+  margin-top: 12rpx;
+  font-size: $font-size-sm;
+  line-height: 1.65;
+  color: $color-text-secondary;
+}
+
+.card {
+  margin-bottom: 18rpx;
+  padding: 26rpx 28rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1rpx solid rgba(24, 122, 75, 0.08);
+  border-radius: 22rpx;
+}
+
+.cardTitle,
+.cardText {
+  display: block;
+}
+
+.cardTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.cardText {
+  margin-top: 10rpx;
+  font-size: $font-size-sm;
+  line-height: 1.7;
+  color: $color-text-secondary;
+}
+
+.primary,
+.secondary,
+.decline {
+  @include button-reset;
+  width: 100%;
+  min-height: 88rpx;
+  margin-top: 24rpx;
+  padding: 0 28rpx;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  line-height: 1.4;
+  border-radius: $radius-button;
+}
+
+.primary {
+  color: $color-text-white;
+  background: $color-primary;
+
+  &[disabled='true'] {
+    opacity: 0.55;
+  }
+}
+
+.secondary,
+.decline {
+  margin-top: 16rpx;
+  color: $color-text-secondary;
+  background: $color-bg-card;
+  border: 1rpx solid $color-border;
+}
+
+.decline {
+  background: transparent;
+}
+
+.guideLink,
+.contractLink {
+  display: block;
+  margin-top: 26rpx;
+  font-size: $font-size-sm;
+  color: $color-primary-dark;
+  text-align: center;
+}
+
+.error,
+.reason {
+  display: block;
+  margin: 4rpx 0 18rpx;
+  padding: 18rpx 22rpx;
+  font-size: $font-size-sm;
+  line-height: 1.5;
+  color: $color-accent;
+  background: #fff4ee;
+  border-radius: $radius-md;
+}
+
+.reason {
+  color: $color-text-secondary;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 40rpx 28rpx;
+  background: rgba(25, 35, 28, 0.52);
+}
+
+.modal {
+  width: 100%;
+  max-width: 640rpx;
+  max-height: 88vh;
+  box-sizing: border-box;
+  padding: 36rpx 32rpx calc(30rpx + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: $color-bg-card;
+  border-radius: 28rpx;
+  box-shadow: $shadow-popup;
+}
+
+.modalEyebrow,
+.modalTitle,
+.modalText,
+.modalItem {
+  display: block;
+}
+
+.modalEyebrow {
+  font-size: $font-size-xs;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.modalTitle {
+  margin-top: 8rpx;
+  font-size: $font-size-xl;
+  color: $color-text-primary;
+  font-weight: $font-weight-bold;
+}
+
+.modalText {
+  margin-top: 20rpx;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.modalList {
+  margin-top: 16rpx;
+  padding: 20rpx 22rpx;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+}
+
+.modalItem {
+  font-size: $font-size-sm;
+  line-height: 1.65;
+  color: $color-text-secondary;
+
+  & + & {
+    margin-top: 12rpx;
+  }
+}

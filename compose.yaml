@@ -1,0 +1,112 @@
+name: shiheng-knowledge-local
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_DB: shiheng
+      POSTGRES_USER: shiheng
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a strong local database password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - shiheng_knowledge_pg17_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shiheng -d shiheng"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    environment:
+      # 留空即不启用密码（仅限本机开发）；生产应通过环境变量注入强密码
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command:
+      - sh
+      - -c
+      - |
+        if [ -n "$$REDIS_PASSWORD" ]; then
+          exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"
+        else
+          exec redis-server --appendonly yes
+        fi
+    volumes:
+      - shiheng_redis_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          if [ -n "$$REDIS_PASSWORD" ]; then
+            redis-cli -a "$$REDIS_PASSWORD" --no-auth-warning ping | grep -q PONG
+          else
+            redis-cli ping | grep -q PONG
+          fi
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: shiheng-api:local
+    environment:
+      # 密码含 @ : % / 等字符时需先做 URL 编码，再放入 DATABASE_URL
+      DATABASE_URL: postgresql+asyncpg://shiheng:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a strong local database password}@postgres:5432/shiheng
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+      # 以下开发默认值仅供本地联调，生产必须用环境变量覆盖 JWT_SECRET_KEY 与 ADMIN_TOKEN
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-secret-change-in-production}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-shiheng-admin}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost:10086,http://127.0.0.1:10086}
+      DOUBAO_API_KEY: ${DOUBAO_API_KEY:-}
+      DOUBAO_BASE_URL: ${DOUBAO_BASE_URL:-https://ark.cn-beijing.volces.com/api/v3}
+      DOUBAO_MODEL: ${DOUBAO_MODEL:-doubao-seed-2-1-lite-260915}
+      SILICONFLOW_API_KEY: ${SILICONFLOW_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://api.siliconflow.cn/v1}
+      WECHAT_APPID: ${WECHAT_APPID:-}
+      WECHAT_SECRET: ${WECHAT_SECRET:-}
+      WECHAT_MSG_TOKEN: ${WECHAT_MSG_TOKEN:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    expose:
+      - "8000"
+    restart: unless-stopped
+    # 首次部署需先执行一次迁移（应用启动只校验 schema，不会自动迁移）：
+    #   docker compose run --rm api alembic upgrade head
+
+  admin-web:
+    build:
+      context: ./admin/web
+      dockerfile: Dockerfile
+    image: shiheng-admin-web:local
+    expose:
+      - "80"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api
+      - admin-web
+    restart: unless-stopped
+
+volumes:
+  shiheng_knowledge_pg17_data:
+    name: shiheng_knowledge_local_pg17_data
+  shiheng_redis_data:
+    name: shiheng_knowledge_local_redis_data

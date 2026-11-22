@@ -1,0 +1,402 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 48rpx;
+  background-color: $color-bg-page;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  background: linear-gradient(170deg, #e6f3ea 0%, $color-bg-page 100%);
+}
+
+.title {
+  display: block;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 6rpx;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.headerRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hideToggle {
+  margin-bottom: 10rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.datePick {
+  padding: 10rpx 24rpx;
+  font-size: $font-size-sm;
+  color: $color-primary;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-round;
+}
+
+.card {
+  margin: 24rpx 32rpx 0;
+  padding: 26rpx;
+  background-color: $color-bg-card;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 18rpx rgba(31, 36, 31, 0.05);
+}
+
+.kcalRow {
+  display: flex;
+  align-items: baseline;
+}
+
+.kcalValue {
+  font-size: 56rpx;
+  font-weight: $font-weight-bold;
+  color: $color-primary-dark;
+  line-height: 1;
+}
+
+.kcalUnit {
+  margin-left: 10rpx;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.remain {
+  margin-left: auto;
+  font-size: $font-size-xs;
+  color: $color-primary;
+}
+
+.progress {
+  height: 12rpx;
+  margin-top: 20rpx;
+  background-color: $color-bg-hover;
+  border-radius: $radius-round;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, $color-primary-light 0%, $color-primary 100%);
+  border-radius: $radius-round;
+}
+
+.macroRow {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.macro {
+  margin-right: 24rpx;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.balance {
+  display: block;
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  font-size: $font-size-xs;
+  line-height: 1.6;
+  color: $color-text-secondary;
+  border-top: 1rpx dashed $color-divider;
+}
+
+.warnText {
+  display: block;
+  margin-top: 16rpx;
+  font-size: $font-size-xs;
+  line-height: 1.6;
+  color: $color-warning;
+}
+
+.mealHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.mealHeadLeft {
+  display: flex;
+  align-items: center;
+}
+
+.mealIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  margin-right: 12rpx;
+  font-size: 26rpx;
+  background-color: $color-bg-hover;
+  border-radius: 14rpx;
+}
+
+.mealHeadRight {
+  display: flex;
+  align-items: center;
+}
+
+.mealAdd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  margin-left: 14rpx;
+  font-size: 32rpx;
+  line-height: 1;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  border-radius: 50%;
+}
+
+.mealTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.mealKcal {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.entryRow {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.entryMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.entryName {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.entryMeta {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.entryDelete {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.addRow {
+  display: flex;
+  margin: 24rpx 32rpx 0;
+}
+
+.addBtn,
+.addBtnGhost {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-white;
+  background-color: $color-primary;
+  border-radius: $radius-button;
+}
+
+.addBtnGhost {
+  margin-left: 20rpx;
+  color: $color-primary;
+  background-color: $color-bg-card;
+  border: 1rpx solid $color-primary;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.chip {
+  margin-right: 14rpx;
+  margin-bottom: 12rpx;
+  padding: 10rpx 24rpx;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  background-color: $color-bg-hover;
+  border-radius: $radius-round;
+}
+
+.chipActive {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+  background-color: $color-primary-bg;
+}
+
+.formRow {
+  display: flex;
+  margin-top: 16rpx;
+}
+
+.input {
+  flex: 1;
+  height: 72rpx;
+  padding: 0 20rpx;
+  font-size: $font-size-sm;
+  background-color: $color-bg-hover;
+  border-radius: $radius-md;
+}
+
+.inputSmall {
+  width: 150rpx;
+  height: 72rpx;
+  margin-left: 16rpx;
+  padding: 0 20rpx;
+  font-size: $font-size-sm;
+  text-align: center;
+  background-color: $color-bg-hover;
+  border-radius: $radius-md;
+}
+
+.placeholder {
+  color: $color-text-disabled;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+}
+
+.ghostBtn {
+  padding: 12rpx 32rpx;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  background-color: $color-bg-hover;
+  border-radius: $radius-round;
+}
+
+.primaryBtn {
+  margin-left: 16rpx;
+  padding: 12rpx 40rpx;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+  background-color: $color-primary;
+  border-radius: $radius-round;
+}
+
+.rangeRow {
+  display: flex;
+  margin-top: 14rpx;
+}
+
+.rangeChip,
+.rangeChipActive {
+  margin-right: 14rpx;
+  padding: 8rpx 22rpx;
+  font-size: 22rpx;
+  color: $color-text-secondary;
+  background-color: $color-bg-hover;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-round;
+}
+
+.rangeChipActive {
+  color: $color-primary-dark;
+  background-color: $color-primary-bg;
+  border-color: $color-primary;
+}
+
+.barScroll {
+  width: 100%;
+  margin-top: 20rpx;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-width: 100%;
+}
+
+.barItem {
+  flex: 1 0 38rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.barTrack {
+  height: 130rpx;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar {
+  width: 28rpx;
+  background-color: #cfe6d8;
+  border-radius: $radius-xs $radius-xs 0 0;
+}
+
+.barActive {
+  background-color: $color-primary;
+}
+
+.barLabel {
+  margin-top: 10rpx;
+  font-size: 18rpx;
+  color: $color-text-tertiary;
+}
+
+.stateBox {
+  margin: 24rpx 32rpx 0;
+  padding: 56rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+}
+
+.stateText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.stateBtn {
+  margin-top: 24rpx;
+  padding: 12rpx 48rpx;
+  font-size: $font-size-sm;
+  color: $color-primary;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-round;
+}
