@@ -10,11 +10,11 @@
 - **管理后台**：原生 HTML + JS 单文件（`admin/index.html`，无需构建）
 - **后端**：FastAPI + Pydantic 2 + SQLAlchemy async/asyncpg + LangGraph 嵌套子图；源码默认 PostgreSQL，检查点仍为 `InMemorySaver`。显式 SQLite 仅用于旧预览/离线测试。
 - **检索**：`services/recipe.py` + `embedding.py`；已实现远程 bge-m3（1024 维）、独立 `recipe_embeddings` 表、pgvector 余弦 SQL 与标签/规则、RRF 融合，不再使用内存向量缓存。
-- **数据库准备**：已有 Alembic 两版迁移与仅数据库服务的 `compose.yaml`；不是完整生产 Docker/Nginx 部署。
+- **部署编排**：根目录 `compose.yaml` 为全栈 Docker Compose（PostgreSQL/pgvector、Redis、API、管理后台、Nginx 反代），配 `deploy/nginx/nginx.conf`；本机未安装 Docker，镜像与整栈尚未构建验收。
 
 > 大模型 Key 只在后端配置，不提供用户自填入口。无模型或调用失败时，规则推荐、确定性营养计算及显式数量文本抽取仍可用；闲聊返回固定提示，不伪装 AI 生成。推荐理由经校验，并返回 `ai_generated` / `reason_source`。
 > **代码存在不等于已部署**：本机未发现 Docker/PostgreSQL 命令或服务环境，真实 PG 迁移、pgvector 查询及真实 bge-m3/LLM 尚未验收。8000/10086/10087 仍是旧版后端的临时 SQLite（185 食材/139 菜谱），未热重启或切库；新版隔离测试为 8020/10088 + 独立临时 SQLite，不是 PG 预览。
-> RAG 是检索增强生成流程，不是文件格式；JSON 只是种子，运行知识存于数据库。PG 知识库代码及审核版本一致性已实现，实际运行与效果验收待补；详见 `docs/DEVELOPMENT.md` §5.3。Redis、持久化检查点、微信/SSE 与全套部署仍待办。
+> RAG 是检索增强生成流程，不是文件格式；JSON 只是种子，运行知识存于数据库。PG 知识库代码及审核版本一致性已实现，实际运行与效果验收待补；详见 `docs/DEVELOPMENT.md` §5.3。Redis、持久化检查点、微信/SSE 与真实环境整栈部署验收仍待办。
 
 ## 快速开始
 
@@ -32,20 +32,43 @@
 - Python 3.11+（推荐 3.12）
 - Node 18+（小程序需要）
 
-### 2. 准备独立 PostgreSQL（尚未在本机执行）
+### 2. 准备数据库与服务
 
-以下为 PowerShell 操作指引，不是已部署记录。先经用户批准安装/启用 Docker，或自行准备带 `vector` 扩展的独立 PostgreSQL。根目录 Compose **只有数据库**：`pgvector/pgvector:0.8.2-pg17`，绑定 `127.0.0.1:55432`，独立卷 `shiheng_knowledge_local_pg17_data`，密码无默认值；不包含后端、Redis 或 Nginx。
+#### 2.1 本地 SQLite 预览（当前演示使用）
+
+`backend/.env` 中 `DATABASE_URL=sqlite+aiosqlite:///./shiheng.db` 即走 SQLite：零配置，建表与导入由 `python -m scripts.seed_data` 完成，但没有 pgvector 知识库能力，`.env` 未配置时默认 URL 为 PostgreSQL。
+
+#### 2.2 Docker Compose 全栈（任务书部署方案）
+
+根目录 `compose.yaml` 编排五个服务：
+
+| 服务 | 镜像 / 构建 | 说明 |
+| --- | --- | --- |
+| postgres | `pgvector/pgvector:0.8.2-pg17` | 绑定 `127.0.0.1:55432`，独立卷 `shiheng_knowledge_pg17_data`，密码无默认值 |
+| redis | `redis:7-alpine` | 缓存与限流，密码可选，失败时降级为进程内实现 |
+| api | `backend/Dockerfile` | Python 3.12 + uvicorn，非 root 运行，健康检查 `/health` |
+| admin-web | `admin/web/Dockerfile` | 构建 Vue 后台，容器内 nginx 托管静态文件 |
+| nginx | `nginx:1.27-alpine` | 对外 `8080`：`/api`、`/health` 反代 API，`/` 指向管理后台，流式响应不缓冲 |
+
+以下为操作指引，本机未安装 Docker，未实际构建。
 
 ```powershell
 Set-Location D:\shiheng
-# 弹窗输入独立开发库密码，不把密码写进命令历史、文档或日志
-$credential = Get-Credential -UserName shiheng -Message '设置独立开发库密码，用户名保持 shiheng'
+# 弹窗输入数据库密码，不把密码写进命令历史、文档或日志
+$credential = Get-Credential -UserName shiheng -Message '设置数据库密码，用户名保持 shiheng'
 $env:POSTGRES_PASSWORD = $credential.GetNetworkCredential().Password
-docker compose up -d postgres
-docker compose ps postgres
+$env:DOUBAO_API_KEY = '<后端模型 Key>'
+
+docker compose up -d --build
+docker compose ps
+# 应用启动只校验 schema，不自动建表；首次部署必须显式迁移
+docker compose run --rm api alembic upgrade head
+docker compose exec api python -m scripts.seed_data
 ```
 
-确认服务 `healthy` 后在**同一终端**继续；启动失败先排查，不继续迁移。已有卷须使用其原密码，改变环境变量不会重置卷内密码；不要删卷来解决连接问题。
+管理后台：http://localhost:8080 （令牌取自 `ADMIN_TOKEN`，默认 `shiheng-admin`）；接口：http://localhost:8080/api/v1。Nginx 只反代 `/api`、`/health` 与后台页面，Swagger `/docs` 未暴露，需要时直连 `api:8000`。
+
+小程序 H5 仍由 `npm run dev:h5` 在 10086 预览；微信端用构建产物上传，合法域名在小程序后台配置。HTTPS 证书与备案域名属于上线步骤，仓库未内置，需在 Nginx 前置证书或改用云负载均衡。
 
 ### 3. 安装依赖与配置后端
 
@@ -54,11 +77,11 @@ Set-Location D:\shiheng\backend
 python -m pip install -r requirements.txt
 # 仅首次配置，已有 .env 不要覆盖
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
-# 对应上面的独立库；密码须 URL 编码，切勿输出此变量
+# 直连 2.2 起的 PostgreSQL（端口已映射到 127.0.0.1:55432）；密码须 URL 编码，切勿输出此变量
 $env:DATABASE_URL = "postgresql+asyncpg://shiheng:$([uri]::EscapeDataString($env:POSTGRES_PASSWORD))@127.0.0.1:55432/shiheng"
 ```
 
-源码默认 URL 为 `postgresql+asyncpg://shiheng@127.0.0.1:55432/shiheng`，不含密码；已有 `.env` 仍可能指定 SQLite。上述进程环境变量只选择独立开发库，不覆盖原文件，更不是迁移原数据。新依赖本轮仅装在临时测试目录，用户实际运行环境仍须安装 requirements。豆包、SiliconFlow、微信密钥仅在后端按需配置，不粘贴到日志。
+源码默认 URL 为 `postgresql+asyncpg://shiheng@127.0.0.1:55432/shiheng`，不含密码；已有 `.env` 仍可能指定 SQLite。上述进程环境变量只选择该 PostgreSQL 库，不覆盖 `.env` 原文件，更不是迁移原数据。新依赖本轮仅装在临时测试目录，用户实际运行环境仍须安装 requirements。豆包、SiliconFlow、微信密钥仅在后端按需配置，不粘贴到日志。
 
 认证使用 HMAC 签名自定义令牌，**不是标准 JWT**（配置名沿用 `JWT_SECRET_KEY`）。仅微信未配置时允许共享 `local` 开发身份；配置微信后换码失败返回 401/502，不回退 `local`；失效或格式错误的 Authorization 返回 401。共享开发身份不提供真实多用户隔离，不能用于生产。
 
@@ -106,7 +129,8 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 │   ├── alembic.ini
 │   ├── migrations/    env.py；0001_initial / 0002_recipe_vectors
 │   └── scripts/        seed_data.py 增量种子；index_recipes.py 状态/回填
-├── compose.yaml      仅独立 pgvector 数据库服务
+├── compose.yaml      全栈编排：PostgreSQL/pgvector、Redis、API、管理后台、Nginx
+├── deploy/nginx/     Nginx 反代配置（/api、/health、后台静态）
 ├── miniprogram/      Taro 小程序（React + TS，H5 预览 + 微信构建）
 ├── admin/            管理后台（单文件 index.html，原生 JS）
 ├── docs/             开发文档
@@ -235,9 +259,15 @@ python -m pytest tests/test_acceptance.py tests/test_hard_filter_regressions.py 
 - SSE/小程序流式输出、微信真机与合法域名；openid → `msgSecCheck` 链路尚未完整，不能把本地内容规则称为微信安全验收。
 - 持久化 checkpointer、多进程会话锁、真正的 Redis 限流与缓存；PG/pgvector 代码待真实数据库集成验收。
 - 提示词版本/diff/回滚、独立真实 bge/LLM 评测与检索消融；照片识别为可选项。
-- 全套生产部署、密钥更换、日志脱敏与保留/清理策略。已有 asyncpg、Alembic 与数据库 Compose，但 SQLite 用户数据迁移、恢复及一致性校验仍待实施，不是只改 URL；尚无 `uv.lock`。
+- 全套生产部署验收、密钥更换、日志脱敏与保留/清理策略。已有 asyncpg、Alembic 与全栈 Compose/Nginx 编排（本机未安装 Docker，未构建验收），但 SQLite 用户数据迁移、恢复及一致性校验仍待实施，不是只改 URL；尚无 `uv.lock`。
 
 ## 开发日志
+
+### 2026-12-01（部署说明校正）
+
+- 核对 `compose.yaml`：已是全栈编排（postgres/pgvector、redis、api、admin-web、nginx），此前 README 中“Compose 只有数据库”“不是完整 Docker/Nginx 部署”的表述已过时，本次改为按实际编排描述。
+- 新增“Docker Compose 全栈”操作指引：构建、`alembic upgrade head`、容器内 `seed_data`、8080 入口与 `/docs` 未反代说明；同时标注 H5 预览、合法域名、HTTPS 与备案仍属上线步骤。
+- 本机未安装 Docker，以上命令未实机执行；不把文档更新记为部署完成。
 
 ### 2026-11-21（PostgreSQL / pgvector 知识库代码）
 
