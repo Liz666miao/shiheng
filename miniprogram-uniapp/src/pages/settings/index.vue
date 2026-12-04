@@ -16,8 +16,10 @@
       <text class="cardText">
         导出为 JSON，包含档案、饮食记录和收藏反馈。
       </text>
-      <view class="actionBtn" @click="onExport">
-        {{ loading ? '导出中…' : '导出数据' }}
+      <view class="actionRow">
+        <wd-button type="primary" plain block size="small" @click="onExport">
+          {{ loading ? '导出中…' : '导出数据' }}
+        </wd-button>
       </view>
 
       <view v-if="exported !== ''" class="exportBox">
@@ -32,7 +34,11 @@
     <view class="card">
       <text class="cardTitle">清除本机聊天与身份</text>
       <text class="cardText">退出本机身份并移除缓存消息、确认草稿；服务端记录不受影响。</text>
-      <view class="actionBtn" @click="onClearLocal">清除本机缓存</view>
+      <view class="actionRow">
+        <wd-button type="primary" plain block size="small" @click="onClearLocal">
+          清除本机缓存
+        </wd-button>
+      </view>
     </view>
 
     <view class="card">
@@ -40,8 +46,10 @@
       <text class="cardText">
         删除后档案、记录、收藏都会清空，无法恢复。
       </text>
-      <view class="dangerBtn" @click="onDelete">
-        {{ deleting ? '正在删除…' : '注销并删除' }}
+      <view class="dangerRow">
+        <wd-button type="error" plain block size="small" @click="onDelete">
+          {{ deleting ? '正在删除…' : '注销并删除' }}
+        </wd-button>
       </view>
     </view>
 
@@ -220,14 +228,19 @@ async function onClearLocal() {
   color: $color-text-secondary;
 }
 
-.actionBtn {
+.actionRow,
+.dangerRow {
   margin-top: 20rpx;
-  padding: 16rpx 0;
-  text-align: center;
-  font-size: $font-size-sm;
-  color: $color-primary;
-  border: 1rpx solid $color-primary;
-  border-radius: $radius-button;
+  --wot-button-small-height: 64rpx;
+  --wot-button-small-fs: #{$font-size-sm};
+
+  :deep(.wd-button) {
+    width: 100%;
+  }
+}
+
+.actionRow {
+  --wot-button-primary-bg-color: #{$color-primary};
 }
 
 .exportBox {
@@ -271,14 +284,8 @@ async function onClearLocal() {
   color: $color-error;
 }
 
-.dangerBtn {
-  margin-top: 20rpx;
-  padding: 16rpx 0;
-  text-align: center;
-  font-size: $font-size-sm;
-  color: $color-error;
-  background-color: #fff1f0;
-  border-radius: $radius-button;
+.dangerRow {
+  --wot-button-error-bg-color: #{$color-error};
 }
 
 .footer {

@@ -229,8 +229,10 @@
       </view>
 
       <view class="card">
-        <view class="submitBtn" @click="onSave">
-          {{ saving ? '保存中…' : '保存档案' }}
+        <view class="submitRow">
+          <wd-button type="primary" block size="large" @click="onSave">
+            {{ saving ? '保存中…' : '保存档案' }}
+          </wd-button>
         </view>
         <text v-if="error" class="errorText">{{ error }}</text>
       </view>
@@ -693,18 +695,14 @@ function goSettings() {
   color: $color-text-disabled;
 }
 
-.submitBtn {
-  height: 88rpx;
-  line-height: 88rpx;
-  text-align: center;
-  font-size: $font-size-lg;
-  font-weight: $font-weight-semibold;
-  color: $color-text-white;
-  background-color: $color-primary;
-  border-radius: $radius-button;
+.submitRow {
+  --wot-button-primary-bg-color: #{$color-primary};
+  --wot-button-large-height: 88rpx;
+  --wot-button-large-fs: #{$font-size-lg};
 
-  &:active {
-    background-color: $color-primary-dark;
+  :deep(.wd-button) {
+    width: 100%;
+    font-weight: $font-weight-semibold;
   }
 }
 
