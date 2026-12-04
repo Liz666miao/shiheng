@@ -1,0 +1,32 @@
+{
+  "name": "食衡",
+  "appid": "",
+  "description": "健康饮食推荐小程序",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app",
+    "compilerVersion": 3
+  },
+  "h5": {
+    "title": "食衡",
+    "router": {
+      "mode": "hash"
+    },
+    "devServer": {
+      "port": 10086
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "vueVersion": "3"
+}

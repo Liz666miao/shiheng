@@ -24,8 +24,10 @@ if errorlevel 1 (
   echo npm was not found in PATH.
   goto :failed
 )
-if not exist "%ROOT%miniprogram\node_modules\@tarojs\cli\package.json" (
-  echo Frontend dependencies are missing. Run npm install --legacy-peer-deps in miniprogram first.
+set "WEB_DIR=%ROOT%miniprogram-uniapp"
+if not exist "%WEB_DIR%\node_modules\@dcloudio\vite-plugin-uni" set "WEB_DIR=%ROOT%miniprogram"
+if not exist "%WEB_DIR%\node_modules" (
+  echo Frontend dependencies are missing. Run npm install in miniprogram-uniapp first.
   goto :failed
 )
 echo Python: "%PYTHON_EXE%"
@@ -40,7 +42,7 @@ if errorlevel 1 (
 )
 call :port_in_use 10086
 if errorlevel 1 (
-  start "shiheng-h5" /D "%ROOT%miniprogram" cmd /k "npm run dev:h5"
+  start "shiheng-h5" /D "%WEB_DIR%" cmd /k "npm run dev:h5"
 ) else (
   echo Port 10086 is already in use; leaving its service unchanged.
 )
