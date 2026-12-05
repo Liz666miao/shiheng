@@ -478,6 +478,23 @@ def test_diary_add_logs_batch_writes_canonical_and_nutrition(monkeypatch):
     run_graph(monkeypatch, scenario)
 
 
+def test_recommend_exclude_ids_swaps_batch(monkeypatch):
+    """「换一批」：exclude_ids 排除已展示菜谱，结果不重复。"""
+    from app.schemas.recipe import RecommendRequest
+    from app.services.recipe import recommend_recipes
+
+    async def scenario(sessions):
+        async with sessions() as db:
+            first = await recommend_recipes(RecommendRequest(top_k=8, use_llm=False), db)
+            ids = [r.id for r in first]
+            assert ids, "fixture 应至少召回一道候选菜谱"
+            swapped = await recommend_recipes(
+                RecommendRequest(top_k=8, use_llm=False, exclude_ids=ids), db
+            )
+            assert all(r.id not in set(ids) for r in swapped)
+    run_graph(monkeypatch, scenario)
+
+
 def test_diary_add_logs_batch_shared_idem_key_keeps_all_items(monkeypatch):
     """批次共用一个 idem_key 时，第二条起不能被幂等逻辑吞掉；同批重提也不重复。"""
     from app.services import diary

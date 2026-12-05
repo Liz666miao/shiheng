@@ -304,7 +304,13 @@ async def recommend_recipes(
     与对话推荐一致：拿到候选后按营养目标贴合度加权重排（U-07）。
     """
     requirement = req.model_dump()
-    ranked = await search_scored(db, requirement, tags, top_k=req.top_k, user_id=user_id)
+    exclude_ids = set(req.exclude_ids or [])
+    # 「换一批」：多召回与排除数量相同的候选，过滤掉已展示的，仍补足 top_k
+    ranked = await search_scored(
+        db, requirement, tags, top_k=req.top_k + len(exclude_ids), user_id=user_id
+    )
+    if exclude_ids:
+        ranked = [r for r in ranked if r["recipe"].id not in exclude_ids]
     if tags:
         ranked = [r for r in ranked if not second_check(r["recipe"], tags)]
 
@@ -320,4 +326,4 @@ async def recommend_recipes(
             item["score"] = round(item["score"] + (fit or 0) * weight * 100, 3)
         ranked.sort(key=lambda x: x["score"], reverse=True)
 
-    return [r["recipe"] for r in ranked]
+    return [r["recipe"] for r in ranked[: req.top_k]]

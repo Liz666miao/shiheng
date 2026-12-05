@@ -84,12 +84,15 @@
             : '无需登录即可浏览，营养数值为估算' }}
         </text>
       </view>
-      <view
-        v-if="authenticated"
-        :class="['filterBtn', { filterBtnActive: showFilter }]"
-        @click="showFilter = !showFilter"
-      >
-        筛选{{ activeCount > 0 ? ` ${activeCount}` : '' }}
+      <view class="sectionActions">
+        <view v-if="!loading && recipes.length > 0" class="refreshBtn" @click="refreshList">换一些</view>
+        <view
+          v-if="authenticated"
+          :class="['filterBtn', { filterBtnActive: showFilter }]"
+          @click="showFilter = !showFilter"
+        >
+          筛选{{ activeCount > 0 ? ` ${activeCount}` : '' }}
+        </view>
       </view>
     </view>
 
@@ -291,6 +294,10 @@ const authenticated = ref(hasLoginSession())
 const [hideKcal] = useHideKcal()
 const overviewLoading = ref(true)
 const overviewError = ref('')
+// 「换一些」：登录用户排除已展示的菜谱 ID 换一批；游客翻页浏览
+const excludedIds = ref<number[]>([])
+const browsePage = ref(1)
+const MAX_EXCLUDE = 32 // 最多累积排除数，避免把候选池排干
 let requestId = 0
 let overviewId = 0
 
@@ -348,6 +355,7 @@ async function fetchList() {
       .map((s) => s.trim())
       .filter(Boolean)
     if (parts.length) req.ingredients_have = parts
+    if (excludedIds.value.length) req.exclude_ids = excludedIds.value
     if (authenticated.value) {
       // 先出菜谱，再逐条补理由；不支持流式时回退到一次性请求。
       let received = false
@@ -381,7 +389,7 @@ async function fetchList() {
         }
       }
     } else {
-      const list = await listRecipes({ page_size: 8 })
+      const list = await listRecipes({ page_size: 8, page: browsePage.value })
       if (id === requestId) recipes.value = list
     }
   } catch (err: unknown) {
@@ -398,11 +406,38 @@ async function fetchList() {
 
 let timer: ReturnType<typeof setTimeout> | undefined
 
+// 「换一些」：排除当前这批换一批新的；候选池排干后自动重置
+async function refreshList() {
+  if (loading.value) return
+  if (!authenticated.value) {
+    browsePage.value += 1
+    await fetchList()
+    if (!recipes.value.length) {
+      browsePage.value = 1
+      uni.showToast({ title: '都看过啦，从前面重新为你挑', icon: 'none' })
+      await fetchList()
+    }
+    return
+  }
+  excludedIds.value = [
+    ...new Set([...excludedIds.value, ...recipes.value.map((r) => r.id)]),
+  ].slice(-MAX_EXCLUDE)
+  await fetchList()
+  if (!recipes.value.length && excludedIds.value.length) {
+    excludedIds.value = []
+    uni.showToast({ title: '都看过啦，重新为你推荐', icon: 'none' })
+    await fetchList()
+  }
+}
+
 watch(
   [authenticated, taste, minutes, category, ingredientsInput, useLlm],
   () => {
     requestId += 1
     if (timer) clearTimeout(timer)
+    // 条件变化时回到第一批，不再保留排除项
+    excludedIds.value = []
+    browsePage.value = 1
     loading.value = true
     timer = setTimeout(fetchList, 350)
   },
@@ -715,12 +750,27 @@ function onIngredientsInput(event: Event) {
   color: $color-text-tertiary;
 }
 
+.sectionActions {
+  display: flex;
+  align-items: center;
+}
+
 .filterBtn {
   padding: 10rpx 26rpx;
   font-size: $font-size-xs;
   color: $color-text-secondary;
   background-color: $color-bg-card;
   border: 1rpx solid $color-border;
+  border-radius: $radius-round;
+}
+
+.refreshBtn {
+  margin-right: 16rpx;
+  padding: 10rpx 26rpx;
+  font-size: $font-size-xs;
+  color: $color-primary;
+  background-color: $color-primary-bg;
+  border: 1rpx solid rgba(24, 122, 75, 0.3);
   border-radius: $radius-round;
 }
 

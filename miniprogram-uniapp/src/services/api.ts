@@ -84,6 +84,7 @@ export interface RecommendRequest {
   max_minutes?: number
   ingredients_have?: string[]
   exclude?: string[]
+  exclude_ids?: number[]
   top_k?: number
   use_llm?: boolean
 }
@@ -429,6 +430,7 @@ export function listRecipes(params?: {
   category?: string
   cuisine?: string
   page_size?: number
+  page?: number
 }): Promise<RecipeBrief[]> {
   const query = Object.entries(params || {})
     .filter(([, v]) => v !== undefined && v !== '')

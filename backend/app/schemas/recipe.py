@@ -63,6 +63,7 @@ class RecommendRequest(BaseModel):
     category: Optional[str] = Field(None, description="分类，如家常菜/汤羹")
     ingredients_have: Optional[list[str]] = Field(None, description="已有食材")
     exclude: Optional[list[str]] = Field(None, description="排除食材/忌口")
+    exclude_ids: Optional[list[int]] = Field(None, max_length=200, description="排除的菜谱 ID（换一批时不重复出现）")
     top_k: int = Field(10, ge=1, le=50, description="返回数量")
     use_llm: bool = Field(True, description="是否用 LLM 生成推荐理由")
 
