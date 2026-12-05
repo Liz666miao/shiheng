@@ -356,6 +356,49 @@ def test_ingredients_have_restricts_candidates_and_falls_back():
     run_in_memory(scenario)
 
 
+def test_breakfast_recommendation_skips_lunch_dishes():
+    async def scenario(db):
+        egg = Ingredient(name="鸡蛋", **complete_nutrition())
+        greens = Ingredient(name="空心菜", **complete_nutrition())
+        rice = Ingredient(name="大米", **complete_nutrition())
+
+        def dish(name, food, category, tags="[]"):
+            return Recipe(
+                name=name, category=category, minutes=10, servings=1, tags=tags, cookware="[]",
+                ingredients=[RecipeIngredient(ingredient=food, amount=100, unit="g")],
+            )
+
+        db.add_all([
+            dish("蒜蓉空心菜", greens, "家常菜"),
+            dish("皮蛋豆腐", greens, "凉菜"),
+            dish("白粥", rice, "主食"),
+            dish("鸡蛋饼", egg, "家常菜", tags='["早餐"]'),
+        ])
+        await db.flush()
+
+        ranked = await recipe.search_scored(db, {"meal_type": "breakfast"}, top_k=10)
+        assert {x["recipe"].name for x in ranked} == {"白粥", "鸡蛋饼"}
+        # 不带餐次时不受影响
+        any_meal = await recipe.search_scored(db, {}, top_k=10)
+        assert len(any_meal) == 4
+
+    run_in_memory(scenario)
+
+
+def test_breakfast_falls_back_when_no_suitable_dish():
+    async def scenario(db):
+        greens = Ingredient(name="空心菜", **complete_nutrition())
+        db.add(Recipe(
+            name="蒜蓉空心菜", category="家常菜", minutes=10, servings=1, tags="[]", cookware="[]",
+            ingredients=[RecipeIngredient(ingredient=greens, amount=100, unit="g")],
+        ))
+        await db.flush()
+        ranked = await recipe.search_scored(db, {"meal_type": "breakfast"}, top_k=10)
+        assert [x["recipe"].name for x in ranked] == ["蒜蓉空心菜"]
+
+    run_in_memory(scenario)
+
+
 def test_cosine_rank_orders_by_similarity():
     rows = [(1, [1.0, 0.0]), (2, json.dumps([0.0, 1.0])), (3, [0.6, 0.8])]
     assert embedding._cosine_rank([0.6, 0.8], rows) == [3, 2, 1]

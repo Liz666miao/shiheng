@@ -60,6 +60,9 @@ class AgentState(TypedDict, total=False):
 
 def summarize_requirement(requirement: dict) -> str:
     parts = []
+    meal_labels = {"breakfast": "早餐", "lunch": "午餐", "dinner": "晚餐", "snack": "加餐"}
+    if requirement.get("meal_type") in meal_labels:
+        parts.append(meal_labels[requirement["meal_type"]])
     if requirement.get("taste"):
         parts.append(str(requirement["taste"]))
     if requirement.get("category"):

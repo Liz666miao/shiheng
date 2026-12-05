@@ -224,6 +224,17 @@ async def search_scored(
     if not candidates:
         return []
 
+    # 早餐场景：只推适合早餐的菜（早餐标签 / 主食 / 粥），
+    # 否则会把皮蛋豆腐、蒜蓉空心菜这类午晚餐菜端上早餐桌。为空再退回常规推荐。
+    if requirement.get("meal_type") == "breakfast":
+        def breakfast_suitable(recipe: Recipe) -> bool:
+            recipe_tags = json.loads(recipe.tags or "[]")
+            return "早餐" in recipe_tags or "粥" in recipe_tags or recipe.category == "主食"
+
+        breakfast = [recipe for recipe in candidates if breakfast_suitable(recipe)]
+        if breakfast:
+            candidates = breakfast
+
     tag_rank = _tag_route(candidates, requirement, tags, nutrition_map)
 
     docs = {recipe.id: embedding.document_for(recipe) for recipe in candidates}
