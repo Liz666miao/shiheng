@@ -171,6 +171,32 @@ def test_two_meals_same_session_are_distinct_and_cancel_is_no_write(monkeypatch)
     run_graph(monkeypatch, scenario)
 
 
+def test_log_meal_relative_date_yesterday_and_explicit_date(monkeypatch):
+    """「我昨天吃了…」必须记到昨天，而不是今天；确认卡与回复口径一致。"""
+    async def scenario(sessions):
+        from datetime import date, timedelta
+        yesterday = (date.today() - timedelta(days=1)).isoformat()
+        result = await orchestrator.run_agent("帮我记一下，我昨天吃了番茄炒蛋", "meals", [], user_id="alice")
+        payload = result["interrupt"]
+        assert payload["date"] == yesterday
+        assert "昨天" in payload["question"] and "今天" not in payload["question"]
+        saved = await orchestrator.resume_agent("meals", {"idem_key": "forged"}, "alice")
+        assert "昨天" in saved["reply"]
+        async with sessions() as db:
+            row = (await db.scalars(select(MealLog))).first()
+            assert row.log_date == yesterday
+
+        explicit = await orchestrator.run_agent("帮我记一下，12月5日吃了番茄炒蛋", "meals", [], user_id="alice")
+        assert explicit["interrupt"]["date"] == f"{date.today().year}-12-05"
+        await orchestrator.resume_agent("meals", {"cancel": True}, "alice")  # 取消待确认，避免阻塞下一轮
+
+        # 不提日期时仍然记今天
+        today = await orchestrator.run_agent("帮我记一下番茄炒蛋", "meals", [], user_id="alice")
+        assert today["interrupt"]["date"] == date.today().isoformat()
+        assert "今天" in today["interrupt"]["question"]
+    run_graph(monkeypatch, scenario)
+
+
 def test_session_owner_applies_to_start_and_resume_and_delete(monkeypatch):
     async def scenario(sessions):
         await orchestrator.run_agent("帮我记一下番茄炒蛋", "owned", [], user_id="alice")

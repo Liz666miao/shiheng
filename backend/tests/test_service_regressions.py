@@ -426,6 +426,7 @@ def test_small_nutrient_numbers_are_not_whitelisted(value, unit):
 
 def test_only_explicit_counts_are_ignored_and_tolerance_is_kept():
     assert verify_numbers("推荐3道菜、12种食材、20次记录、2条建议、1餐、4个", [])["pass"]
+    assert verify_numbers("已经记到昨天的午餐了，共 1 项。", [])["pass"]  # 记餐成功回复不再被误拦
     assert not verify_numbers("蛋白质为2", [])["pass"]
     assert not verify_numbers("蛋白质-2g", [2])["pass"]
     assert not verify_numbers("蛋白质1.5g", [])["pass"]

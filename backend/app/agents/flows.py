@@ -38,6 +38,40 @@ def _date_today() -> str:
     return date.today().isoformat()
 
 
+def _log_date_from_text(text: str, today: str) -> str | None:
+    """记餐消息里的日期：昨天/前天/大前天、12月5日；未提及返回 None。"""
+    from datetime import date, timedelta
+
+    base = date.fromisoformat(today)
+    if "大前天" in text:
+        return (base - timedelta(days=3)).isoformat()
+    if "前天" in text:
+        return (base - timedelta(days=2)).isoformat()
+    if "昨天" in text:
+        return (base - timedelta(days=1)).isoformat()
+    matched = re.search(r"(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]", text)
+    if matched:
+        try:
+            return base.replace(month=int(matched.group(1)), day=int(matched.group(2))).isoformat()
+        except ValueError:
+            return None
+    return None
+
+
+def _log_date_label(log_date: str, today: str) -> str:
+    """确认卡与回复里的日期口径：今天/昨天/前天，其余显示具体日期。"""
+    from datetime import date, timedelta
+
+    base = date.fromisoformat(today)
+    if log_date == base.isoformat():
+        return "今天"
+    if log_date == (base - timedelta(days=1)).isoformat():
+        return "昨天"
+    if log_date == (base - timedelta(days=2)).isoformat():
+        return "前天"
+    return log_date
+
+
 def _join_blocks(blocks: list[dict]) -> str:
     return "\n".join(b["text"] for b in blocks if b.get("text"))
 
@@ -849,11 +883,13 @@ async def log_meal_flow(state: AgentState) -> dict:
     meal_type = _meal_type_from_text(message) or (state.get("requirement") or {}).get("meal_type") or "lunch"
     # trace_id 在中断恢复时保持不变，每个新回合重新生成，不能由客户端指定。
     idem_key = f"{state['session_id']}:{state['trace_id']}"
-    log_date = state.get("turn_date") or _date_today()
+    today = state.get("turn_date") or _date_today()
+    log_date = _log_date_from_text(message, today) or today
+    date_label = _log_date_label(log_date, today)
     payload = {
         "kind": "confirm_write",
         "question": (
-            "确认把下面的内容记到今天吗？"
+            f"确认把下面的内容记到{date_label}吗？"
             + ("（没说克数的按常见单个重量估算，记完可在餐盘改）" if any(e.get("estimated") for e in entries) else "")
             + ("\n本次未记录：" + "".join(unrecorded) if unrecorded else "")
         ),
@@ -877,7 +913,7 @@ async def log_meal_flow(state: AgentState) -> dict:
     )
     if result.get("count"):
         return {
-            "reply": f"已经记到今天的{_meal_label(edited_meal)}了，共 {result['count']} 项。",
+            "reply": f"已经记到{date_label}的{_meal_label(edited_meal)}了，共 {result['count']} 项。",
             "cards": [
                 {"type": "diary_saved", "entries": edited_entries, "meal_type": edited_meal}
             ],

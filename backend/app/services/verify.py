@@ -9,7 +9,7 @@ import re
 NUMBER_RE = re.compile(r"[+-]?\d+(?:\.\d+)?")
 
 # 仅明确带非营养量词的整数是叙述计数；小数值的 g/mg/kcal/% 均须核验。
-NARRATIVE_COUNT_RE = re.compile(r"\s*(?:道|种|条|餐|次|款|个|份)")
+NARRATIVE_COUNT_RE = re.compile(r"\s*(?:道|种|条|餐|次|款|个|份|项)")
 
 
 def extract_numbers(text: str) -> list[float]:
