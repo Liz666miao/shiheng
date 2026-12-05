@@ -352,7 +352,7 @@ def test_log_meal_unknown_items_and_estimates_are_item_specific(monkeypatch):
             {"food_name": "鸡蛋", "grams": 100, "name": "鸡蛋", "estimated": True},
             {"food_name": "番茄", "grams": 200, "name": "番茄"},
         ]
-        assert "100 g 估算" in payload["question"] and "本次未记录" in payload["question"]
+        assert "按常见单个重量估算" in payload["question"] and "本次未记录" in payload["question"]
         for food in ("火星果", "鸡胸肉丸", "番茄炒蛋", "神秘汤"):
             assert food in payload["question"]
         assert "不能自动按克数记录" in payload["question"]
@@ -379,4 +379,63 @@ def test_log_meal_card_fallback_requires_no_explicit_food(monkeypatch):
         await orchestrator.resume_agent("card-fallback", {"cancel": True}, "alice")
         async with sessions() as db:
             assert not list((await db.scalars(select(MealLog))).all())
+    run_graph(monkeypatch, scenario)
+
+
+@pytest.mark.parametrize("message,expected", [
+    ("中午我吃了一个苹果两根香蕉", ["一个苹果", "两根香蕉"]),
+    ("我中午吃了苹果和香蕉", ["苹果", "香蕉"]),
+    ("帮我记录", []),
+    ("帮我记录啊，我中午吃了一个苹果两根香蕉", ["一个苹果", "两根香蕉"]),
+    ("帮我记一下中午吃了一个苹果两根香蕉", ["一个苹果", "两根香蕉"]),
+    ("晚上吃了 200 克鸡胸肉", ["200 克鸡胸肉"]),
+    ("2份番茄炒蛋", []),
+])
+def test_eaten_foods_tokenization(message, expected):
+    assert flows._eaten_foods(message) == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("200克鸡胸肉", ("鸡胸肉", 200.0)),
+    ("200 克鸡胸肉", ("鸡胸肉", 200.0)),
+    ("三两牛肉", ("牛肉", 150.0)),
+    ("半斤虾", ("虾", 250.0)),
+    ("2斤苹果", ("苹果", 1000.0)),
+    ("苹果", ("苹果", None)),
+])
+def test_split_food_amount_units(text, expected):
+    assert flows._split_food_amount(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("一个苹果", ("苹果", 1.0)),
+    ("两根香蕉", ("香蕉", 2.0)),
+    ("苹果", ("苹果", None)),
+    ("2份番茄炒蛋", ("2份番茄炒蛋", None)),
+])
+def test_split_count_prefix_units(text, expected):
+    assert flows._split_count_prefix(text) == expected
+
+
+def test_log_meal_adjacent_foods_estimated_by_unit_weight(monkeypatch):
+    async def scenario(sessions):
+        pending = await orchestrator.run_agent(
+            "我早上吃了一个鸡蛋一杯牛奶", "adjacent-foods", [], user_id="alice",
+        )
+        payload = pending["interrupt"]
+        assert payload["kind"] == "confirm_write" and payload["meal_type"] == "breakfast"
+        # 没说克数：按常见单个重量估算（鸡蛋 50g、牛奶 250g），不再是默认 100g。
+        assert payload["entries"] == [
+            {"food_name": "鸡蛋", "grams": 50.0, "name": "鸡蛋", "estimated": True},
+            {"food_name": "牛奶", "grams": 250.0, "name": "牛奶", "estimated": True},
+        ]
+        assert "按常见单个重量估算" in payload["question"]
+        async with sessions() as db:
+            assert not list((await db.scalars(select(MealLog))).all())
+        await orchestrator.resume_agent("adjacent-foods", {}, "alice")
+        async with sessions() as db:
+            rows = list((await db.scalars(select(MealLog))).all())
+            assert len(rows) == 2 and all(not row.recipe_id for row in rows)
+            assert {row.food_name: row.grams for row in rows} == {"鸡蛋": 50.0, "牛奶": 250.0}
+            assert all(row.meal_type == "breakfast" for row in rows)
     run_graph(monkeypatch, scenario)

@@ -748,13 +748,66 @@ MEAL_HINTS = (
 )
 
 # 空格可能属于「200 克鸡胸肉」，不能作为食物分隔符。
-FOOD_SPLIT = re.compile(r"[、，,和+及与]+")
-EATEN_RE = re.compile(
-    r"(?:吃了|喝了|吃的是|喝的是|帮我记一下|帮我记下|帮我记|记一下|记下|记录一下|记录)"
-    r"\s*(?:今天|中午|晚上|早上|早餐|午餐|晚餐|加餐)?\s*(?:的)?(.*)$"
+FOOD_SPLIT = re.compile(r"[、，,和+及与以及还有]+")
+# 动词短语：长短语放前面，避免「帮我记」吃掉「帮我记录」的「记」把「录」当食材。
+# 用 finditer 取最后一个匹配，处理「帮我记录啊，我中午吃了X」以「吃了」为准。
+EATEN_VERB_RE = re.compile(
+    r"吃的是|喝的是|帮我记一下|帮我记录一下|帮我记下|帮我记录|帮我记|"
+    r"记录一下|记录|记一下|记下|吃了|喝了"
 )
 AMOUNT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(克|g|G|毫升|ml|ML)")
 DEFAULT_GRAMS = 100.0
+
+# 数词 + 量词边界：「一个苹果两根香蕉」→ 在「一根」「两根」前切开。
+_NUM = r"\d+(?:\.\d+)?|[一二两三四五六七八九十半]+"
+_PREFIX_CLF = (
+    r"个|根|只|碗|盘|杯|块|片|条|颗|粒|包|袋|瓶|盅|碟|把|小把|勺|斤|两"
+)
+QTY_BOUNDARY_RE = re.compile(rf"(?=(?:{_NUM})\s*(?:{_PREFIX_CLF}))")
+QTY_PREFIX_RE = re.compile(rf"^({_NUM})\s*(?:{_PREFIX_CLF})\s*")
+# 剥掉动词后残留的餐次词 / 语气词 / 标点，例如「啊，我中午」「的」。
+_LEADING_STRIP_RE = re.compile(
+    r"^(?:今天|中午|晚上|早上|早晨|早餐|午餐|晚餐|晚饭|早饭|加餐|夜宵|宵夜|"
+    r"的|啊|呀|哦|吧|呢|啦|嘛|喽|了|，|,|、|\s)+"
+)
+# 斤 / 两重量：1 斤 = 500g，1 两 = 50g。
+WEIGHT_RE = re.compile(rf"({_NUM})\s*(斤|两)")
+# 没说克数时按常见单个重量估算（克）。
+UNIT_WEIGHTS = {
+    "苹果": 150.0,
+    "香蕉": 120.0,
+    "鸡蛋": 50.0,
+    "鸡蛋（白皮）": 50.0,
+    "鸡蛋（红皮）": 50.0,
+    "鸭蛋": 70.0,
+    "鹅蛋": 150.0,
+    "鹌鹑蛋": 10.0,
+    "牛奶": 250.0,
+    "酸奶": 200.0,
+    "馒头": 100.0,
+    "花卷": 100.0,
+    "包子": 100.0,
+    "饺子": 20.0,
+    "馄饨": 10.0,
+    "面条": 100.0,
+    "面包": 80.0,
+    "包子（叉烧包）": 80.0,
+    "橘子": 100.0,
+    "橙子": 150.0,
+    "梨": 150.0,
+    "桃子": 150.0,
+    "葡萄": 100.0,
+    "西瓜": 200.0,
+    "猕猴桃": 80.0,
+    "西红柿": 100.0,
+    "黄瓜": 100.0,
+    "茄子": 100.0,
+    "辣椒": 50.0,
+}
+_CN_NUM = {
+    "零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5,
+    "六": 6, "七": 7, "八": 8, "九": 9, "十": 10, "半": 0.5,
+}
 
 
 def _meal_type_from_text(message: str) -> str | None:
@@ -765,12 +818,27 @@ def _meal_type_from_text(message: str) -> str | None:
 
 
 def _eaten_foods(message: str) -> list[str]:
-    """从「我吃了A和B」里取出食物名，取不到就返回空"""
-    matched = EATEN_RE.search(message)
-    if not matched:
+    """从「我吃了A和B」「我中午吃了一个苹果两根香蕉」里取出食物名，取不到返回空。"""
+    # 取最后一个动词短语之后的内容：「帮我记录啊，我中午吃了X」以「吃了」为准，
+    # 避免「帮我记」吃掉「记录」的「记」、把「录」当成食材。
+    last = None
+    for matched in EATEN_VERB_RE.finditer(message):
+        last = matched
+    if last is None:
         return []
-    part = matched.group(1).strip(" 。.!！,，")
-    return [n.strip() for n in FOOD_SPLIT.split(part) if n.strip()]
+    part = _LEADING_STRIP_RE.sub("", message[last.end():], count=1).strip(" 。.!！,，")
+    return _split_food_tokens(part)
+
+
+def _split_food_tokens(part: str) -> list[str]:
+    """把食物短语切成单个食材/菜：先按 、，,和 等切，再按「数词+量词」边界切。"""
+    tokens: list[str] = []
+    for seg in FOOD_SPLIT.split(part):
+        for piece in QTY_BOUNDARY_RE.split(seg):
+            piece = piece.strip(" 。.!！,，")
+            if piece:
+                tokens.append(piece)
+    return tokens
 
 
 async def _find_recipe_by_name(db, name: str):
@@ -781,14 +849,45 @@ async def _find_recipe_by_name(db, name: str):
     return await db.scalar(select(Recipe).where(Recipe.name == name))
 
 
+def _cn_to_num(text: str) -> float | None:
+    """中文/阿拉伯数字 → 数值，只处理食材用量范围内的简单表达。"""
+    if text in _CN_NUM:
+        return float(_CN_NUM[text])
+    try:
+        return float(text)
+    except ValueError:
+        pass
+    if "十" in text:
+        tens_str, ones_str = text.split("十", 1)
+        tens = _CN_NUM.get(tens_str, 1) if tens_str else 1
+        ones = _CN_NUM.get(ones_str, 0) if ones_str else 0
+        return float(tens * 10 + ones)
+    return None
+
+
 def _split_food_amount(text: str) -> tuple[str, float | None]:
-    """「200克鸡胸肉」→ ("鸡胸肉", 200.0)"""
+    """「200克鸡胸肉」→ ("鸡胸肉", 200.0)；「2斤苹果」→ ("苹果", 1000.0)；「三两牛肉」→ ("牛肉", 150.0)。"""
     matched = AMOUNT_RE.search(text)
+    if matched:
+        grams = float(matched.group(1))
+        food = (text[: matched.start()] + text[matched.end():]).strip(" 的")
+        return food, grams
+    matched = WEIGHT_RE.search(text)
+    if matched:
+        count = _cn_to_num(matched.group(1))
+        if count is not None:
+            grams = count * (500.0 if matched.group(2) == "斤" else 50.0)
+            food = (text[: matched.start()] + text[matched.end():]).strip(" 的")
+            return food, grams
+    return text.strip(), None
+
+
+def _split_count_prefix(text: str) -> tuple[str, float | None]:
+    """「一个苹果」→ ("苹果", 1.0)；「两根香蕉」→ ("香蕉", 2.0)。没有数量前缀原样返回。"""
+    matched = QTY_PREFIX_RE.match(text)
     if not matched:
         return text.strip(), None
-    grams = float(matched.group(1))
-    food = (text[: matched.start()] + text[matched.end() :]).strip(" 的")
-    return food, grams
+    return text[matched.end():].strip(), _cn_to_num(matched.group(1))
 
 
 async def _find_ingredient_by_name(db, name: str):
@@ -824,6 +923,10 @@ async def log_meal_flow(state: AgentState) -> dict:
             async with AsyncSessionLocal() as db:
                 for name in names:
                     food, grams = _split_food_amount(name)
+                    count = None
+                    if grams is None:
+                        # 「一个苹果」「两根香蕉」剥掉数量前缀，后面按单个常见重量估算克数。
+                        food, count = _split_count_prefix(food)
                     servings = None
                     portion = re.search(r"(\d+(?:\.\d+)?|一|二|两)\s*份", food)
                     if portion:
@@ -838,14 +941,18 @@ async def log_meal_flow(state: AgentState) -> dict:
                         continue
                     ingredient = await _find_ingredient_by_name(db, food)
                     if ingredient is not None and servings is None:
-                        entry = {
-                            "food_name": ingredient.name,
-                            "grams": grams if grams is not None else DEFAULT_GRAMS,
-                            "name": ingredient.name,
-                        }
                         if grams is None:
-                            entry["estimated"] = True
-                        entries.append(entry)
+                            unit = UNIT_WEIGHTS.get(ingredient.name)
+                            grams = round(unit * count, 1) if (unit and count) else DEFAULT_GRAMS
+                            estimated = True
+                        else:
+                            estimated = False
+                        entries.append({
+                            "food_name": ingredient.name,
+                            "grams": grams,
+                            "name": ingredient.name,
+                            **({"estimated": True} if estimated else {}),
+                        })
                         continue
                     recipe = await _find_recipe_by_name(db, food)
                     if recipe is not None:
@@ -882,7 +989,7 @@ async def log_meal_flow(state: AgentState) -> dict:
         "kind": "confirm_write",
         "question": (
             "确认把下面的内容记到今天吗？"
-            + ("（没说克数的按 100 g 估算，记完可在餐盘改）" if any(e.get("estimated") for e in entries) else "")
+            + ("（没说克数的按常见单个重量估算，记完可在餐盘改）" if any(e.get("estimated") for e in entries) else "")
             + ("\n本次未记录：" + "".join(unrecorded) if unrecorded else "")
         ),
         "date": log_date,
