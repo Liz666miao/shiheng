@@ -148,57 +148,81 @@ async def search_scored(
     tags = tags or {}
     top_k = top_k or config_store.get_int("retrieve_top_k")
 
-    candidates = await fetch_candidates(
-        db,
-        allergen_codes=tags.get("allergen_codes"),
-        dislikes=tags.get("dislikes"),
-        diet_type=tags.get("diet_type") or "normal",
-        max_minutes=requirement.get("max_minutes"),
-        category=requirement.get("category"),
-        cuisine=requirement.get("cuisine"),
-        taste=requirement.get("taste"),
-        exclude=requirement.get("exclude"),
-        cookware=tags.get("cookware"),
-    )
-    if not candidates:
-        return []
-
     # 营养诉求：先按食材克数算出每份营养，再做确定性硬过滤，避免只按口味召回素菜。
     nutrient_limits = {
         key: requirement[key] for key in NUTRIENT_CONDITIONS if requirement.get(key)
     }
-    nutrition_map: dict[int, dict] = {}
-    if requirement.get("protein_min") or nutrient_limits:
-        nutrition_map = {recipe.id: recipe_nutrition(recipe) for recipe in candidates}
 
-    protein_min = requirement.get("protein_min")
-    if protein_min:
-        candidates = [
-            recipe
-            for recipe in candidates
-            if (nutrition_map.get(recipe.id, {}).get("protein") or 0) >= float(protein_min)
-        ]
-        if not candidates:
-            return []
-    if requirement.get("meat_only"):
-        candidates = [
-            recipe
-            for recipe in candidates
-            if any(_is_meat_ingredient(ri.ingredient.name) for ri in recipe.ingredients)
-        ]
-        if not candidates:
-            return []
-    for cond_key, nutrient in NUTRIENT_CONDITIONS.items():
-        limit = nutrient_limits.get(cond_key)
-        if not limit:
-            continue
-        candidates = [
-            recipe
-            for recipe in candidates
-            if (nutrition_map.get(recipe.id, {}).get(nutrient) or 0) >= float(limit)
-        ]
-        if not candidates:
-            return []
+    async def _filtered_candidates(taste, category, cuisine):
+        """安全过滤（过敏原/忌口/素食/炊具）始终生效，口味类条件由调用方决定是否放宽。"""
+        items = await fetch_candidates(
+            db,
+            allergen_codes=tags.get("allergen_codes"),
+            dislikes=tags.get("dislikes"),
+            diet_type=tags.get("diet_type") or "normal",
+            max_minutes=requirement.get("max_minutes"),
+            category=category,
+            cuisine=cuisine,
+            taste=taste,
+            exclude=requirement.get("exclude"),
+            cookware=tags.get("cookware"),
+        )
+        if not items:
+            return [], {}
+        nutrition_map: dict[int, dict] = {}
+        if requirement.get("protein_min") or nutrient_limits:
+            nutrition_map = {recipe.id: recipe_nutrition(recipe) for recipe in items}
+        protein_min = requirement.get("protein_min")
+        if protein_min:
+            items = [
+                recipe for recipe in items
+                if (nutrition_map.get(recipe.id, {}).get("protein") or 0) >= float(protein_min)
+            ]
+        if requirement.get("meat_only"):
+            items = [
+                recipe for recipe in items
+                if any(_is_meat_ingredient(ri.ingredient.name) for ri in recipe.ingredients)
+            ]
+        for cond_key, nutrient in NUTRIENT_CONDITIONS.items():
+            limit = nutrient_limits.get(cond_key)
+            if not limit:
+                continue
+            items = [
+                recipe for recipe in items
+                if (nutrition_map.get(recipe.id, {}).get(nutrient) or 0) >= float(limit)
+            ]
+        return items, nutrition_map
+
+    candidates, nutrition_map = await _filtered_candidates(
+        requirement.get("taste"), requirement.get("category"), requirement.get("cuisine")
+    )
+
+    # 用户明确说“手上有这些食材”时，候选必须至少用到其中一种（名称或别名），
+    # 否则等于没听进去。旧的口味/分类/菜系条件与食材冲突时优先食材——
+    # 那是用户最新说的；过敏原/忌口/素食等安全过滤在任何分支都不放宽。
+    have = set(requirement.get("ingredients_have") or [])
+    if have:
+        def uses_have(recipe: Recipe) -> bool:
+            tokens = set()
+            for ri in recipe.ingredients:
+                tokens.add(ri.ingredient.name)
+                tokens.update(json.loads(ri.ingredient.aliases or "[]"))
+            return bool(tokens & have)
+
+        matched = [recipe for recipe in candidates if uses_have(recipe)]
+        if not matched:
+            relaxed, relaxed_map = await _filtered_candidates(None, None, None)
+            matched = [recipe for recipe in relaxed if uses_have(recipe)]
+            if matched:
+                nutrition_map = {**nutrition_map, **relaxed_map}
+                # 条件确实被放宽了，同步从需求里去掉（调用方持有同一 dict），
+                # 避免回复摘要还声称「清淡/家常菜」，后续打分也不再按这些条件加权。
+                for key in ("taste", "category", "cuisine"):
+                    requirement.pop(key, None)
+        if matched:
+            candidates = matched
+    if not candidates:
+        return []
 
     tag_rank = _tag_route(candidates, requirement, tags, nutrition_map)
 

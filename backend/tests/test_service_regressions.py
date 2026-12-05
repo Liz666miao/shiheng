@@ -300,6 +300,51 @@ def test_feedback_is_per_user_in_search_and_recommendations():
     run_in_memory(scenario)
 
 
+def test_ingredients_have_restricts_candidates_and_falls_back():
+    async def scenario(db):
+        pork = Ingredient(name="五花肉", **complete_nutrition())
+        potato = Ingredient(name="土豆", aliases='["马铃薯"]', **complete_nutrition())
+        shrimp = Ingredient(name="虾仁", **complete_nutrition())
+
+        def dish(name, ingredients, tags="[]"):
+            return Recipe(
+                name=name, category="家常菜", minutes=20, servings=2, tags=tags, cookware="[]",
+                ingredients=[RecipeIngredient(ingredient=i, amount=100, unit="g") for i in ingredients],
+            )
+
+        db.add_all([
+            dish("土豆烧肉", [pork, potato]),
+            dish("酸辣土豆丝", [potato]),
+            dish("白灼虾", [shrimp], tags='["清淡"]'),
+        ])
+        await db.flush()
+
+        # 只推至少用到一种已有食材的菜，两种都用到的排最前
+        ranked = await recipe.search_scored(db, {"ingredients_have": ["土豆", "五花肉"]}, top_k=10)
+        names = [x["recipe"].name for x in ranked]
+        assert names[0] == "土豆烧肉"
+        assert set(names) == {"土豆烧肉", "酸辣土豆丝"}
+
+        # 别名也算命中
+        by_alias = await recipe.search_scored(db, {"ingredients_have": ["马铃薯"]}, top_k=10)
+        assert {x["recipe"].name for x in by_alias} == {"土豆烧肉", "酸辣土豆丝"}
+
+        # 一个都命中不了时退回常规推荐，不给空列表
+        fallback = await recipe.search_scored(db, {"ingredients_have": ["不存在食材"]}, top_k=10)
+        assert len(fallback) == 3
+
+        # 口味条件与食材冲突时优先食材：清淡池里只有虾，但用户说了有土豆
+        req = {"taste": "清淡", "ingredients_have": ["土豆", "五花肉"]}
+        relaxed = await recipe.search_scored(db, req, top_k=10)
+        assert {x["recipe"].name for x in relaxed} == {"土豆烧肉", "酸辣土豆丝"}
+        assert "taste" not in req  # 被放宽的条件同步移除，回复摘要不再声称
+        # 不带食材条件时，口味硬过滤保持原样
+        strict = await recipe.search_scored(db, {"taste": "清淡"}, top_k=10)
+        assert [x["recipe"].name for x in strict] == ["白灼虾"]
+
+    run_in_memory(scenario)
+
+
 def test_zero_log_is_counted_in_daily_and_range_stats():
     async def scenario(db):
         today = date.today().isoformat()
