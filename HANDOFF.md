@@ -72,7 +72,6 @@ npm run type-check     # vue-tsc，当前无报错
 ### 3.4 文档与启动
 
 - `README.md`：小程序技术栈、结构、启动命令已改为 uni-app
-- `笔记本部署.md`：前端依赖安装改为 `miniprogram-uniapp`
 - `启动.bat`：优先 `miniprogram-uniapp`
 
 ### 3.5 备份

@@ -42,3 +42,6 @@ dist-h5-dev/
 
 # Docker
 docker-compose.override.yml
+
+# 个人论文材料（仅本地保留）
+开题报告_*.docx
