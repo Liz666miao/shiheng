@@ -297,6 +297,15 @@ export interface DaySummary {
   restricted: boolean
 }
 
+export interface ParsedFood {
+  raw: string
+  food_name: string
+  grams: number
+  estimated: boolean
+  matched: boolean
+  nutrition: NutritionInfo | null
+}
+
 export interface MatchItem {
   recipe_id: number
   name: string
@@ -738,6 +747,25 @@ export function addDiary(data: {
   idem_key?: string
 }): Promise<DiaryEntry> {
   return request<DiaryEntry>('/api/v1/diary', { method: 'POST', data })
+}
+
+// 智能解析：把一句话拆成食材并算出热量预览（不写库）
+export function parseDiary(text: string): Promise<{ items: ParsedFood[]; count: number }> {
+  return request('/api/v1/diary/parse', { method: 'POST', data: { text } })
+}
+
+// 批量写入解析后的食材（服务端重算营养）
+export function addDiaryBatch(data: {
+  date: string
+  meal_type: string
+  items: { food_name: string; grams?: number | null }[]
+  idem_key?: string
+}): Promise<{
+  ok: boolean
+  created: { food_name: string; grams: number | null; matched: boolean }[]
+  count: number
+}> {
+  return request('/api/v1/diary/batch', { method: 'POST', data })
 }
 
 export function getDiaryDay(date: string): Promise<DaySummary> {

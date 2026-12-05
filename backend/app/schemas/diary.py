@@ -25,3 +25,19 @@ class DiaryEntryOut(BaseModel):
     grams: Optional[float] = None
     servings: float = 1
     nutrition: dict = Field(default_factory=dict)
+
+
+class DiaryParseIn(BaseModel):
+    text: str = Field(..., description="自然语言，如「一个苹果两根香蕉」「鸡胸肉200克」")
+
+
+class DiaryBatchItem(BaseModel):
+    food_name: str = ""
+    grams: Optional[float] = Field(None, ge=0, le=5000)
+
+
+class DiaryBatchIn(BaseModel):
+    date: str = Field(..., description="YYYY-MM-DD")
+    meal_type: MealType = "lunch"
+    items: list[DiaryBatchItem] = Field(default_factory=list)
+    idem_key: Optional[str] = None

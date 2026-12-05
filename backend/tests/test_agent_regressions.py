@@ -439,3 +439,69 @@ def test_log_meal_adjacent_foods_estimated_by_unit_weight(monkeypatch):
             assert {row.food_name: row.grams for row in rows} == {"鸡蛋": 50.0, "牛奶": 250.0}
             assert all(row.meal_type == "breakfast" for row in rows)
     run_graph(monkeypatch, scenario)
+
+
+def test_diary_parse_meal_text_matches_alias_and_estimates(monkeypatch):
+    """餐盘智能解析：别名命中 canonical 名、估算克数、算出热量；未匹配标 matched=False。"""
+    from app.services import diary
+
+    async def scenario(sessions):
+        async with sessions() as db:
+            items = await diary.parse_meal_text(db, "早上吃了一个鸡蛋、鸡胸200克和一个西红柿")
+        assert [(i["food_name"], i["grams"], i["matched"]) for i in items] == [
+            ("鸡蛋", 50.0, True), ("鸡胸肉", 200.0, True), ("番茄", 100.0, True),
+        ]
+        assert items[0]["nutrition"]["kcal"] == 50.0   # 100kcal/100g × 50g
+        assert items[1]["nutrition"]["kcal"] == 240.0  # 120 × 2
+        assert items[2]["nutrition"]["kcal"] == 20.0   # 西红柿 → 番茄
+        async with sessions() as db:
+            miss = await diary.parse_meal_text(db, "一个火星果")
+        assert miss[0]["matched"] is False and miss[0]["nutrition"] is None
+    run_graph(monkeypatch, scenario)
+
+
+def test_diary_add_logs_batch_writes_canonical_and_nutrition(monkeypatch):
+    from app.services import diary
+
+    async def scenario(sessions):
+        async with sessions() as db:
+            created = await diary.add_logs_batch(
+                db, log_date="2026-01-01", meal_type="lunch",
+                items=[{"food_name": "鸡胸", "grams": 200}, {"food_name": "鸡蛋", "grams": 50}],
+                user_id="alice",
+            )
+            await db.commit()
+        assert [c["food_name"] for c in created] == ["鸡胸肉", "鸡蛋"]
+        async with sessions() as db:
+            summary = await diary.daily_summary(db, "2026-01-01", "alice")
+        assert summary["totals"]["kcal"] == 290.0  # 鸡胸肉 240 + 鸡蛋 50
+    run_graph(monkeypatch, scenario)
+
+
+def test_diary_add_logs_batch_shared_idem_key_keeps_all_items(monkeypatch):
+    """批次共用一个 idem_key 时，第二条起不能被幂等逻辑吞掉；同批重提也不重复。"""
+    from app.services import diary
+
+    payload = {"items": [{"food_name": "鸡蛋", "grams": 50}, {"food_name": "鸡胸", "grams": 100}]}
+
+    async def scenario(sessions):
+        async with sessions() as db:
+            await diary.add_logs_batch(
+                db, log_date="2026-02-02", meal_type="lunch",
+                items=payload["items"], user_id="alice", idem_key="batch-x",
+            )
+            await db.commit()
+        async with sessions() as db:
+            rows = list((await db.scalars(select(MealLog))).all())
+        assert {r.food_name for r in rows} == {"鸡蛋", "鸡胸肉"}, {r.food_name for r in rows}
+        # 同批再提交：派生键相同 → 幂等，仍是 2 条
+        async with sessions() as db:
+            await diary.add_logs_batch(
+                db, log_date="2026-02-02", meal_type="lunch",
+                items=payload["items"], user_id="alice", idem_key="batch-x",
+            )
+            await db.commit()
+        async with sessions() as db:
+            rows = list((await db.scalars(select(MealLog))).all())
+        assert len(rows) == 2, len(rows)
+    run_graph(monkeypatch, scenario)

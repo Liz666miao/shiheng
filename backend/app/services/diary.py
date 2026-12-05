@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.db.models import Ingredient, MealLog, Recipe, RecipeIngredient
+from app.services import meal_parse
 from app.services.nutrition import calc_nutrition
 from app.services.profile import DEFAULT_USER, compute_targets, get_profile
 from app.services.recipe import recipe_nutrition
@@ -329,10 +330,8 @@ async def stats(
 
 
 async def quick_nutrition_for_food(db: AsyncSession, name: str, grams: float) -> dict:
-    """自定义食物按食材库每 100g 估算"""
-    food = (
-        await db.execute(select(Ingredient).where(Ingredient.name == name))
-    ).scalar_one_or_none()
+    """自定义食物按食材库每 100g 估算；按食材名或别名匹配，匹配不到返回空。"""
+    food = await meal_parse.find_ingredient_by_name(db, name)
     if food is None:
         return {}
     db_map = {
@@ -346,7 +345,95 @@ async def quick_nutrition_for_food(db: AsyncSession, name: str, grams: float) ->
             "edible_rate": food.edible_rate,
         }
     }
-    return calc_nutrition([{"name": name, "amount": grams, "unit": "g"}], 1, db_map)
+    return calc_nutrition([{"name": food.name, "amount": grams, "unit": "g"}], 1, db_map)
+
+
+async def resolve_food(db: AsyncSession, token: str) -> dict:
+    """把单个食物短语解析成可记录条目：匹配食材（名/别名）、估算克数、算营养。
+
+    返回：{raw, food_name, grams, estimated, matched, nutrition}
+    matched=False 时 nutrition 为 None，前端提示「未匹配」并允许自定义记录。
+    """
+    raw = token.strip()
+    food, grams = meal_parse.split_food_amount(raw)
+    estimated = grams is None
+    count = None
+    if grams is None:
+        food, count = meal_parse.split_count_prefix(food)
+    ingredient = await meal_parse.find_ingredient_by_name(db, food)
+    if ingredient is not None:
+        if grams is None:
+            unit = meal_parse.UNIT_WEIGHTS.get(ingredient.name)
+            grams = round(unit * count, 1) if (unit and count) else meal_parse.DEFAULT_GRAMS
+        nutrition = await quick_nutrition_for_food(db, ingredient.name, grams)
+        return {
+            "raw": raw,
+            "food_name": ingredient.name,
+            "grams": grams,
+            "estimated": estimated,
+            "matched": True,
+            "nutrition": nutrition or None,
+        }
+    if grams is None:
+        grams = meal_parse.DEFAULT_GRAMS
+    return {
+        "raw": raw,
+        "food_name": food.strip() or raw,
+        "grams": grams,
+        "estimated": estimated,
+        "matched": False,
+        "nutrition": None,
+    }
+
+
+async def parse_meal_text(db: AsyncSession, text: str) -> list[dict]:
+    """把一句话拆成食材条目预览（不写库）。有动词按对话规则取最后一个动词后内容，
+    没有动词（餐盘直接输「一个苹果两根香蕉」）则直接按切分器拆。"""
+    text = (text or "").strip()
+    if not text:
+        return []
+    tokens = meal_parse.parse_eaten_foods(text)
+    if not tokens:
+        tokens = meal_parse.split_food_tokens(text)
+    return [await resolve_food(db, token) for token in tokens if token.strip()]
+
+
+async def add_logs_batch(
+    db: AsyncSession,
+    *,
+    log_date: str,
+    meal_type: str,
+    items: list[dict],
+    user_id: str = DEFAULT_USER,
+    idem_key: str | None = None,
+) -> list[dict]:
+    """批量写入食材条目：服务端重新匹配食材并算营养，不信任前端传来的营养快照。"""
+    created: list[dict] = []
+    for i, item in enumerate(items or []):
+        name = (item.get("food_name") or "").strip()
+        grams = item.get("grams")
+        try:
+            grams = float(grams) if grams is not None else None
+        except (TypeError, ValueError):
+            grams = None
+        if not name and grams is None:
+            continue
+        ingredient = await meal_parse.find_ingredient_by_name(db, name)
+        stored_name = name
+        nutrition = None
+        if ingredient is not None:
+            stored_name = ingredient.name
+            if grams is not None and grams > 0:
+                nutrition = await quick_nutrition_for_food(db, ingredient.name, grams)
+        # 批次共用一个外部 idem_key 会因唯一约束/幂等跳过丢掉第二条起的食材，
+        # 这里按序号派生每条的唯一键：同一批重复提交仍幂等，不同条目互不覆盖。
+        item_key = f"{idem_key}:{i}" if idem_key else None
+        await add_log(
+            db, log_date, meal_type, food_name=stored_name, grams=grams,
+            nutrition=nutrition, idem_key=item_key, user_id=user_id,
+        )
+        created.append({"food_name": stored_name, "grams": grams, "matched": ingredient is not None})
+    return created
 
 
 async def clear_all(db: AsyncSession, user_id: str = DEFAULT_USER) -> int:

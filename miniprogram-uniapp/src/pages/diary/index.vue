@@ -92,7 +92,7 @@
       </view>
 
       <view v-if="adding" class="card">
-        <text class="mealTitle">手动添加到{{ MEALS.find((m) => m.key === mealType)?.label || '餐盘' }}</text>
+        <text class="mealTitle">添加到{{ MEALS.find((m) => m.key === mealType)?.label || '餐盘' }}</text>
         <view class="chipRow">
           <text
             v-for="meal in MEALS"
@@ -103,31 +103,92 @@
             {{ meal.label }}
           </text>
         </view>
-        <view class="formRow">
-          <input
-            class="input"
-            :value="foodName"
-            placeholder="食物名称，如：苹果"
-            placeholder-class="placeholder"
-            @input="onNameInput"
-          />
-          <input
-            class="inputSmall"
-            type="number"
-            :value="grams"
-            placeholder="克数"
-            placeholder-class="placeholder"
-            @input="onGramsInput"
-          />
+
+        <view class="modeRow">
+          <text :class="['modeTab', { modeTabActive: !manualMode }]" @click="manualMode = false">智能解析</text>
+          <text :class="['modeTab', { modeTabActive: manualMode }]" @click="manualMode = true">手动输入</text>
         </view>
-        <view class="formActions">
-          <view class="ghostBtn" @click="adding = false">取消</view>
-          <view class="primaryBtn" @click="onAdd">{{ savingEntry ? '保存中…' : '保存' }}</view>
-        </view>
+
+        <!-- 智能解析：说一句话，自动拆出食材并算出热量 -->
+        <block v-if="!manualMode">
+          <textarea
+            class="parseArea"
+            :value="parseText"
+            placeholder="说一句话，例如：一个苹果，两根香蕉，鸡胸肉200克"
+            placeholder-class="placeholder"
+            :auto-height="true"
+            @input="onParseTextInput"
+          />
+          <view class="formActions">
+            <view class="ghostBtn" @click="adding = false">取消</view>
+            <view :class="['primaryBtn', { disabled: parsing }]" @click="onParse">
+              {{ parsing ? '解析中…' : '智能解析' }}
+            </view>
+          </view>
+
+          <view v-if="parseItems.length" class="parseList">
+            <view v-for="(row, idx) in parseItems" :key="idx" class="parseItem">
+              <view class="parseItemMain">
+                <text class="parseName">{{ row.food_name }}</text>
+                <text v-if="row.raw && row.raw !== row.food_name" class="parseRaw">识别自「{{ row.raw }}」</text>
+                <view class="parseMeta">
+                  <input
+                    class="gramsInput"
+                    type="digit"
+                    :value="String(row.grams)"
+                    @input="(e) => onItemGrams(idx, e)"
+                  />
+                  <text class="gUnit">g</text>
+                  <text v-if="row.matched && !hideKcal" class="parseKcal">{{ itemKcal(row) }} kcal</text>
+                  <text v-else-if="!row.matched" class="parseUnmatched">未匹配食材，仅记录克数</text>
+                  <text v-if="row.matched && row.estimated" class="parseEst">克数为估算</text>
+                </view>
+              </view>
+              <text class="parseRemove" @click="removeItem(idx)">移除</text>
+            </view>
+            <text v-if="!hideKcal && parseTotalKcal > 0" class="parseTotal">
+              预览合计 {{ fmt(parseTotalKcal) }} kcal
+            </text>
+            <view class="formActions">
+              <view class="ghostBtn" @click="parseItems = []">清空</view>
+              <view :class="['primaryBtn', { disabled: savingBatch }]" @click="onSaveBatch">
+                {{ savingBatch ? '保存中…' : '保存全部' }}
+              </view>
+            </view>
+          </view>
+          <text v-else class="parseHint">
+            输入后点「智能解析」，会自动匹配食材库并估算克数和热量，保存前可修改克数。
+          </text>
+        </block>
+
+        <!-- 手动输入单个食材（兜底） -->
+        <block v-else>
+          <view class="formRow">
+            <input
+              class="input"
+              :value="foodName"
+              placeholder="食物名称，如：苹果"
+              placeholder-class="placeholder"
+              @input="onNameInput"
+            />
+            <input
+              class="inputSmall"
+              type="number"
+              :value="grams"
+              placeholder="克数"
+              placeholder-class="placeholder"
+              @input="onGramsInput"
+            />
+          </view>
+          <view class="formActions">
+            <view class="ghostBtn" @click="adding = false">取消</view>
+            <view class="primaryBtn" @click="onAdd">{{ savingEntry ? '保存中…' : '保存' }}</view>
+          </view>
+        </block>
       </view>
 
       <view v-else class="addRow">
-        <view class="addBtn" @click="startAdd()">+ 手动添加</view>
+        <view class="addBtn" @click="startAdd()">+ 添加记录</view>
         <view class="addBtnGhost" @click="goPickDish">去挑菜</view>
       </view>
 
@@ -179,14 +240,22 @@ import {
   type DaySummary,
   type DiaryEntry,
   type DiaryStats,
+  type ParsedFood,
   addDiary,
+  addDiaryBatch,
   deleteDiary,
   errorMessage,
   getDiaryDay,
   getDiaryTrend,
+  parseDiary,
 } from '@/services/api'
 import { useHideKcal } from '@/utils/preferences'
 import { eventValue } from '@/utils/events'
+
+// 解析预览行：在服务端返回项上补一个解析时的克数，用于改克数后按比例重算热量预览
+interface ParseRow extends ParsedFood {
+  parsedGrams: number
+}
 
 const MEALS = [
   { key: 'breakfast', label: '早餐', icon: '🌅' },
@@ -233,6 +302,11 @@ const adding = ref(false)
 const mealType = ref('lunch')
 const foodName = ref('')
 const grams = ref('100')
+const manualMode = ref(false)
+const parseText = ref('')
+const parseItems = ref<ParseRow[]>([])
+const parsing = ref(false)
+const savingBatch = ref(false)
 
 let loadId = 0
 let saving = false
@@ -329,6 +403,10 @@ async function onAdd() {
 
 function startAdd(mealKey?: string) {
   if (mealKey) mealType.value = mealKey
+  // 默认走智能解析，清空上次的预览
+  manualMode.value = false
+  parseText.value = ''
+  parseItems.value = []
   adding.value = true
   setTimeout(() => {
     uni.pageScrollTo({ scrollTop: 999999, duration: 200 })
@@ -345,6 +423,82 @@ function onNameInput(event: Event) {
 
 function onGramsInput(event: Event) {
   grams.value = eventValue(event)
+}
+
+function onParseTextInput(event: Event) {
+  parseText.value = eventValue(event)
+}
+
+// 智能解析：一句话 → 食材列表 + 热量预览
+async function onParse() {
+  const text = parseText.value.trim()
+  if (!text) {
+    uni.showToast({ title: '请输入吃了什么', icon: 'none' })
+    return
+  }
+  if (parsing.value) return
+  parsing.value = true
+  try {
+    const res = await parseDiary(text)
+    parseItems.value = res.items.map((item) => ({ ...item, parsedGrams: item.grams }))
+    if (res.items.length === 0) {
+      uni.showToast({ title: '没识别出食材，试试更具体的描述', icon: 'none' })
+    }
+  } catch (err: unknown) {
+    uni.showToast({ title: errorMessage(err, '解析失败'), icon: 'none' })
+  } finally {
+    parsing.value = false
+  }
+}
+
+function onItemGrams(idx: number, event: Event) {
+  const n = Number(eventValue(event))
+  if (Number.isNaN(n) || n < 0) return
+  parseItems.value[idx].grams = Math.min(n, 3000)
+}
+
+function removeItem(idx: number) {
+  parseItems.value.splice(idx, 1)
+}
+
+// 改克数后按比例重算热量预览（最终以服务端按克重计算为准）
+function itemKcal(row: ParseRow): string {
+  if (!row.matched || !row.nutrition || !row.parsedGrams || row.nutrition.kcal == null) return '—'
+  return fmt(row.nutrition.kcal * (row.grams / row.parsedGrams))
+}
+
+const parseTotalKcal = computed(() =>
+  parseItems.value.reduce((acc, row) => {
+    if (!row.matched || !row.nutrition || !row.parsedGrams || row.nutrition.kcal == null) return acc
+    return acc + row.nutrition.kcal * (row.grams / row.parsedGrams)
+  }, 0),
+)
+
+// 批量保存：服务端会重新匹配食材并按克重计算营养，不信任前端热量
+async function onSaveBatch() {
+  if (savingBatch.value || parseItems.value.length === 0) return
+  savingBatch.value = true
+  try {
+    const items = parseItems.value.map((row) => ({
+      food_name: row.food_name,
+      grams: row.grams,
+    }))
+    await addDiaryBatch({
+      date: date.value,
+      meal_type: mealType.value,
+      items,
+      idem_key: `smart:${date.value}:${mealType.value}:${Date.now()}`,
+    })
+    uni.showToast({ title: '已保存', icon: 'success' })
+    adding.value = false
+    parseText.value = ''
+    parseItems.value = []
+    void load(date.value)
+  } catch (err: unknown) {
+    uni.showToast({ title: errorMessage(err, '保存失败'), icon: 'none' })
+  } finally {
+    savingBatch.value = false
+  }
 }
 
 const totals = computed(() => summary.value?.totals)
@@ -737,5 +891,144 @@ function mealKcalText(key: string) {
   color: $color-primary;
   border: 1rpx solid $color-primary;
   border-radius: $radius-round;
+}
+
+.disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.modeRow {
+  display: flex;
+  margin-top: 16rpx;
+  margin-bottom: 4rpx;
+}
+
+.modeTab {
+  margin-right: 14rpx;
+  padding: 8rpx 24rpx;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  background-color: $color-bg-hover;
+  border-radius: $radius-round;
+}
+
+.modeTabActive {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+  background-color: $color-primary-bg;
+}
+
+.parseArea {
+  width: 100%;
+  min-height: 120rpx;
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  font-size: $font-size-sm;
+  line-height: 1.6;
+  background-color: $color-bg-hover;
+  border-radius: $radius-md;
+  box-sizing: border-box;
+}
+
+.parseHint {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  line-height: 1.6;
+  color: $color-text-tertiary;
+}
+
+.parseList {
+  margin-top: 16rpx;
+}
+
+.parseItem {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.parseItemMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.parseName {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.parseRaw {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.parseMeta {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.gramsInput {
+  width: 130rpx;
+  height: 52rpx;
+  padding: 0 12rpx;
+  font-size: $font-size-xs;
+  text-align: center;
+  background-color: $color-bg-hover;
+  border-radius: $radius-sm;
+}
+
+.gUnit {
+  margin-left: 8rpx;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.parseKcal {
+  margin-left: 16rpx;
+  font-size: $font-size-xs;
+  color: $color-primary-dark;
+}
+
+.parseUnmatched {
+  margin-left: 16rpx;
+  font-size: 20rpx;
+  color: $color-warning;
+}
+
+.parseEst {
+  margin-left: 12rpx;
+  padding: 2rpx 12rpx;
+  font-size: 18rpx;
+  color: $color-text-tertiary;
+  background-color: $color-bg-hover;
+  border-radius: $radius-round;
+}
+
+.parseRemove {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.parseTotal {
+  display: block;
+  margin-top: 14rpx;
+  padding-top: 12rpx;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-primary-dark;
+  border-top: 1rpx dashed $color-divider;
 }
 </style>
