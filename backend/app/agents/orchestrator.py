@@ -683,7 +683,11 @@ async def _prepare_turn(
     config = {"configurable": {"thread_id": session_id}}
     previous = await _owned_snapshot(config, user_id)
     if previous.next:
-        raise PendingConfirmationError("请先完成或取消上一次确认")
+        # clarify 追问可以被新话题覆盖（用户明显换了意图时不必等回答）；
+        # confirm_ingredients / confirm_write 是写操作确认，必须处理。
+        interrupt_value = previous.interrupts[0].value if previous.interrupts else None
+        if not (interrupt_value and interrupt_value.get("kind") == "clarify"):
+            raise PendingConfirmationError("请先完成或取消上一次确认")
     saved = previous.values or {}
     base = conditions if conditions is not None else saved.get("requirement") or {}
     # 检查点按字段合并；必须显式清空回合产物，只保留对话和可复用条件。
@@ -712,7 +716,9 @@ async def precheck_session(session_id: str, user_id: str = "local") -> None:
     config = {"configurable": {"thread_id": session_id}}
     previous = await _owned_snapshot(config, user_id)
     if previous.next:
-        raise PendingConfirmationError("请先完成或取消上一次确认")
+        interrupt_value = previous.interrupts[0].value if previous.interrupts else None
+        if not (interrupt_value and interrupt_value.get("kind") == "clarify"):
+            raise PendingConfirmationError("请先完成或取消上一次确认")
 
 
 async def run_agent(
