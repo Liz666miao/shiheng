@@ -51,6 +51,22 @@ ANIMAL_NAMES = MEAT_NAMES | SEAFOOD_NAMES
 
 VEGETARIAN_FORBIDDEN = ANIMAL_NAMES
 
+# 用户自然语言排除词 → 菜谱 tags 映射，覆盖类别词（"面"≠食材名，需要映射到标签）。
+# 键是用户可能说的词，值是菜谱 tags 里会出现的标签。
+_EXCLUDE_TAG_MAP: dict[str, list[str]] = {
+    "面": ["面食", "汤面", "面片"],
+    "面条": ["面食", "汤面", "面片"],
+    "面食": ["面食", "汤面", "面片"],
+    "汤": ["汤羹", "汤菜", "汤面"],
+    "汤类": ["汤羹", "汤菜", "汤面"],
+    "粥": ["粥"],
+    "肉": ["肉类"],
+    "鱼": ["鱼类", "海鲜", "水产"],
+    "蛋": ["蛋类"],
+    "虾": ["海鲜", "水产"],
+    "辣": ["辛辣"],
+}
+
 VEGAN_FORBIDDEN = ANIMAL_NAMES | {"鸡蛋", "鸭蛋", "鹌鹑蛋", "牛奶", "酸奶", "奶油", "奶酪", "黄油", "蜂蜜"}
 
 ALLERGEN_INGREDIENT_HINTS = {
@@ -162,6 +178,19 @@ async def fetch_candidates(
     # 读取 JSON 后检查完整子集，不依赖 SQLite JSON 扩展或任一命中的 LIKE。
     if cookware:
         recipes = [recipe for recipe in recipes if not _missing_cookware(recipe, cookware)]
+    # Python 层补：排除词命中菜谱标签（SQLite JSON 扩展不可靠，别赌 LIKE）。
+    if exclude:
+        import json as _json
+
+        target_tags: set[str] = set()
+        for term in exclude:
+            target_tags.add(term)
+            target_tags.update(_EXCLUDE_TAG_MAP.get(term, []))
+        if target_tags:
+            recipes = [
+                recipe for recipe in recipes
+                if not (target_tags & set(_json.loads(recipe.tags or "[]")))
+            ]
     return recipes
 
 

@@ -129,7 +129,9 @@ def keyword_requirement(message: str) -> dict:
     if have:
         phrase = re.split(r"能做|可以做|做什么|怎么做", have.group(1))[0]
         cond["ingredients_have"] = [s.strip() for s in re.split(r"[、和及与,]", phrase) if s.strip()]
-    excluded = re.search(r"(?:不吃|不要|不能吃)([^，。；]{1,80})", message)
+    excluded = re.search(
+        r"(?:不吃|不要|不能吃|不想吃|吃腻了|厌烦了|不想要)([^，。；！!?！?]{1,80})", message
+    )
     if excluded:
         cond["exclude"] = [s.strip() for s in re.split(r"[、和及与,]", excluded.group(1)) if s.strip()]
     return cond
@@ -198,7 +200,7 @@ async def parse_requirement(
 
     # “鸡肉类”这类回答可能被模型误读成忌口，只有明确否定词才允许写 exclude。
     if parsed.get("exclude") and not any(
-        w in message for w in ("不吃", "不要", "不能吃", "忌口", "过敏", "避免")
+        w in message for w in ("不吃", "不要", "不能吃", "不想吃", "吃腻了", "厌烦了", "不想要", "忌口", "过敏", "避免")
     ):
         parsed.pop("exclude", None)
 
