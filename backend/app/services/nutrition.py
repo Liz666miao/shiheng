@@ -51,6 +51,9 @@ UNIT_TO_GRAMS: dict[str, float] = {
     "汤匙": 15.0,
     "茶匙": 5.0,
     "把": 50.0,
+    "颗": 100.0,  # 通用一颗约 100g，具体食材由 SPECIFIC_UNIT_GRAMS 覆盖
+    "捆": 50.0,
+    "小捆": 50.0,
     "根": 20.0,
     "瓣": 5.0,
     "滴": 0.05,
@@ -58,6 +61,11 @@ UNIT_TO_GRAMS: dict[str, float] = {
     "毫升": 1.0,
     "适量": 0.0,  # 特殊处理
     "少许": 0.0,
+}
+
+# 特定食材的计数单位换算：通用值偏差太大时按食材覆盖
+SPECIFIC_UNIT_GRAMS: dict[tuple[str, str], float] = {
+    ("娃娃菜", "颗"): 300.0,  # 一颗娃娃菜可食部约 300g
 }
 
 # "适量/少许"的默认克数
@@ -92,7 +100,7 @@ def to_grams(amount: float, unit: str, ingredient_name: str = "") -> tuple[float
     if unit in ("适量", "少许", ""):
         assumed = ASSUMED_GRAMS.get(ingredient_name, DEFAULT_ASSUMED_GRAMS)
         return assumed, True
-    factor = UNIT_TO_GRAMS.get(unit, 1.0)
+    factor = SPECIFIC_UNIT_GRAMS.get((ingredient_name, unit), UNIT_TO_GRAMS.get(unit, 1.0))
     return validate_grams(amount * factor), False
 
 

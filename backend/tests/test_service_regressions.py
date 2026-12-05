@@ -117,6 +117,17 @@ def test_embedded_amount_and_existing_unit_table():
         normalize.normalize_one({"name": "鸡蛋-3g"}, {})
 
 
+def test_counting_units_and_alias_normalize():
+    # 「1 颗娃娃菜」不能按 1 克算，「1 小捆粉丝」同理
+    assert to_grams(1, "颗", "娃娃菜") == (300, False)
+    assert to_grams(1, "颗") == (100, False)
+    assert to_grams(1, "小捆") == (50, False)
+    fans = Ingredient(id=1, name="粉丝", aliases='["龙口粉丝","粉条"]')
+    index = {"粉丝": fans, "龙口粉丝": fans, "粉条": fans}
+    item = normalize.normalize_one({"name": "龙口粉丝", "amount": 1, "unit": "小捆"}, index)
+    assert item["name"] == "粉丝" and item["grams"] == 50 and item["status"] == "resolved"
+
+
 def test_assumed_survives_roundtrip_and_unresolved_items():
     index = {"盐": Ingredient(id=1, name="盐")}
     known, unknown = normalize.normalize_items([{"name": "盐"}, {"name": "未知"}], index)

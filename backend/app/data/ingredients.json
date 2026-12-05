@@ -1208,7 +1208,8 @@
   "name": "粉丝",
   "aliases": [
    "粉条",
-   "细粉"
+   "细粉",
+   "龙口粉丝"
   ],
   "kcal": 335.0,
   "protein": 0.8,
@@ -5147,15 +5148,15 @@
    "微型白菜",
    "抱子白菜"
   ],
-  "kcal": null,
-  "protein": null,
-  "fat": null,
-  "carbs": null,
-  "fiber": null,
-  "sodium": null,
+  "kcal": 13.0,
+  "protein": 1.2,
+  "fat": 0.2,
+  "carbs": 2.2,
+  "fiber": 1.0,
+  "sodium": 45.0,
   "edible_rate": 1.0,
   "allergen_codes": [],
-  "source": "营养待核验（成分表无精确匹配）",
+  "source": "中国食物成分表（娃娃菜均值，待人工核对）",
   "vitamin_a": null,
   "vitamin_b1": null,
   "vitamin_b2": null,
@@ -12186,5 +12187,31 @@
   "zinc": 1.0,
   "selenium": 15.0,
   "potassium": 280.0
+ },
+ {
+  "name": "代糖",
+  "aliases": [
+   "赤藓糖醇",
+   "甜菊糖"
+  ],
+  "kcal": 0.0,
+  "protein": 0.0,
+  "fat": 0.0,
+  "carbs": 0.0,
+  "fiber": 0.0,
+  "sodium": 0.0,
+  "edible_rate": 1.0,
+  "allergen_codes": [],
+  "source": "代糖（赤藓糖醇/甜菊糖类）按 0 能量计",
+  "vitamin_a": 0.0,
+  "vitamin_b1": 0.0,
+  "vitamin_b2": 0.0,
+  "vitamin_c": 0.0,
+  "vitamin_e": 0.0,
+  "calcium": 0.0,
+  "iron": 0.0,
+  "zinc": 0.0,
+  "selenium": 0.0,
+  "potassium": 0.0
  }
 ]
