@@ -478,10 +478,13 @@ AMOUNT_IN_NAME_RE = re.compile(
 def _extract_recipe_by_rule(text: str) -> dict:
     items = []
     pattern = r"([\u4e00-\u9fff]{1,20})\s*(\d+(?:\.\d+)?)\s*(千克|公斤|毫升|汤匙|茶匙|kg|ml|克|g|个|只|片|勺|斤|两)"
+    # 不是食材、但容易被正则当成名字的量词/副词（否则"约300克"会抽出食材"约"）
+    stopwords = {"约", "大概", "左右", "大约", "差不多", "少许", "适量", "共", "分成", "做成", "蒸", "煮", "烤", "焖"}
     for match in re.finditer(pattern, text, re.IGNORECASE):
         name = re.sub(r"^(?:我用|用了|我有|食材|加入|有|和|及|与)+", "", match.group(1))
-        if name:
-            items.append({"name": name, "amount": float(match.group(2)), "unit": match.group(3)})
+        if not name or name in stopwords:
+            continue
+        items.append({"name": name, "amount": float(match.group(2)), "unit": match.group(3)})
     servings = re.search(r"(?:分成|共|做成)?\s*(\d{1,2})\s*份", text)
     count = int(servings.group(1)) if servings else 2
     return {"name": "文本食谱", "servings": count if 1 <= count <= 20 else 2,

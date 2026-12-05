@@ -38,10 +38,12 @@ class DoubaoClient:
         tools: Optional[list[dict]] = None,
         tool_choice: str = "auto",
         response_format: Optional[dict] = None,
+        thinking: str = "disabled",
     ) -> dict:
         """
         调用豆包对话接口。
         返回 {"content": str, "tool_calls": list|None, "usage": dict}
+        thinking 默认关闭：本项目全是抽取/短回复场景，深度思考只会拖慢并降低抽取质量。
         """
         if not self.available:
             return {"content": "（LLM 未配置，使用规则推荐）", "tool_calls": None, "usage": {}}
@@ -57,9 +59,10 @@ class DoubaoClient:
             "temperature": temperature,
             "max_tokens": max_tokens,
         }
-        # 豆包 Seed 系列默认开启深度思考，这里关闭以降低响应延迟
-        if self.model.startswith("doubao-seed"):
-            payload["thinking"] = {"type": "disabled"}
+        # 深度思考对抽取类任务有害（慢 10 倍以上且更易空输出）。
+        # 注意：model 可能是 endpoint id（ep-xxxx），不能靠 startswith 判断系列，统一按参数控制。
+        if thinking:
+            payload["thinking"] = {"type": thinking}
         if tools:
             payload["tools"] = tools
             payload["tool_choice"] = tool_choice
