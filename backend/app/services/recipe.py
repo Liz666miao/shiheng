@@ -221,19 +221,27 @@ async def search_scored(
                     requirement.pop(key, None)
         if matched:
             candidates = matched
-    if not candidates:
-        return []
 
-    # 早餐场景：只推适合早餐的菜（早餐标签 / 主食 / 粥），
-    # 否则会把皮蛋豆腐、蒜蓉空心菜这类午晚餐菜端上早餐桌。为空再退回常规推荐。
+    # 早餐场景：只推适合早餐的菜（早餐标签 / 主食 / 粥）。
+    # 旧的「汤羹」等分类条件与早餐互斥时优先餐次，放宽分类/菜系再试；
+    # 都没有合适的才退回常规推荐，不能照旧端出午晚餐菜。
     if requirement.get("meal_type") == "breakfast":
         def breakfast_suitable(recipe: Recipe) -> bool:
             recipe_tags = json.loads(recipe.tags or "[]")
             return "早餐" in recipe_tags or "粥" in recipe_tags or recipe.category == "主食"
 
         breakfast = [recipe for recipe in candidates if breakfast_suitable(recipe)]
+        if not breakfast:
+            relaxed, relaxed_map = await _filtered_candidates(requirement.get("taste"), None, None)
+            breakfast = [recipe for recipe in relaxed if breakfast_suitable(recipe)]
+            if breakfast:
+                nutrition_map = {**nutrition_map, **relaxed_map}
+                for key in ("category", "cuisine"):
+                    requirement.pop(key, None)
         if breakfast:
             candidates = breakfast
+    if not candidates:
+        return []
 
     tag_rank = _tag_route(candidates, requirement, tags, nutrition_map)
 

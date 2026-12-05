@@ -382,6 +382,12 @@ def test_breakfast_recommendation_skips_lunch_dishes():
         any_meal = await recipe.search_scored(db, {}, top_k=10)
         assert len(any_meal) == 4
 
+        # 旧的「汤羹」分类与早餐互斥：优先餐次并摘掉分类条件，不回退到汤
+        conflict_req = {"meal_type": "breakfast", "category": "汤羹"}
+        conflict = await recipe.search_scored(db, conflict_req, top_k=10)
+        assert {x["recipe"].name for x in conflict} == {"白粥", "鸡蛋饼"}
+        assert "category" not in conflict_req
+
     run_in_memory(scenario)
 
 
