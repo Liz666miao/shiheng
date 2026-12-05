@@ -1,4 +1,10 @@
-"""bge-m3 文档向量持久化与 pgvector 召回；读取失败仅降级到规则路线。"""
+"""菜谱文档向量持久化与召回；读取失败仅降级到规则路线。
+
+provider=api   ：SiliconFlow 远程嵌入 API（bge-m3 1024 维）
+provider=local ：fastembed 本地模型，无需 API Key，可离线演示
+召回：PostgreSQL 走 pgvector；SQLite 用 Python 余弦（向量已归一化，点积即余弦）。
+"""
+import asyncio
 import hashlib
 import json
 import math
@@ -13,17 +19,27 @@ from app.common.logger import logger
 from app.core.config import settings
 from app.db.models import Recipe, RecipeEmbedding, RecipeIngredient
 
-DIMENSIONS = 1024
 DOCUMENT_VERSION = "recipe-v1"
 BATCH_SIZE = 16
+_LOCAL_MODEL = None
+
+
+def _dimensions() -> int:
+    return int(settings.embedding_dimensions)
 
 
 def available() -> bool:
+    if settings.embedding_provider == "local":
+        try:
+            import fastembed  # noqa: F401
+        except ImportError:
+            return False
+        return True
     return bool(settings.siliconflow_api_key)
 
 
 def model_key() -> str:
-    value = f"{settings.embedding_base_url.rstrip('/')}|{settings.embedding_model}|{DOCUMENT_VERSION}|{DIMENSIONS}"
+    value = f"{settings.embedding_base_url.rstrip('/')}|{settings.embedding_model}|{DOCUMENT_VERSION}|{_dimensions()}"
     return hashlib.sha256(value.encode()).hexdigest()
 
 
@@ -57,7 +73,7 @@ def _validate_vectors(data: dict, count: int) -> list[list[float]]:
         if type(index) is not int or not 0 <= index < count or ordered[index] is not None:
             raise ValueError("invalid embedding index")
         values = row["embedding"]
-        if not isinstance(values, list) or len(values) != DIMENSIONS:
+        if not isinstance(values, list) or len(values) != _dimensions():
             raise ValueError("embedding dimension mismatch")
         if any(type(value) not in (int, float) or not math.isfinite(value) for value in values):
             raise ValueError("non-finite embedding")
@@ -68,9 +84,28 @@ def _validate_vectors(data: dict, count: int) -> list[list[float]]:
     return ordered
 
 
+def _local_model():
+    """fastembed 模型懒加载，首次加载需读模型文件，之后常驻内存。"""
+    global _LOCAL_MODEL
+    if _LOCAL_MODEL is None:
+        from fastembed import TextEmbedding
+        _LOCAL_MODEL = TextEmbedding(model_name=settings.embedding_model)
+    return _LOCAL_MODEL
+
+
 async def _embed(texts: list[str]) -> list[list[float]] | None:
     if not available() or not texts:
         return None
+    if settings.embedding_provider == "local":
+        try:
+            raw = await asyncio.to_thread(
+                lambda: [v.tolist() for v in _local_model().embed(texts)]
+            )
+            data = {"data": [{"index": i, "embedding": v} for i, v in enumerate(raw)]}
+            return _validate_vectors(data, len(texts))
+        except Exception as exc:  # 本地模型加载/推理失败同样只降级，不中断推荐
+            logger.warning("本地嵌入失败，保留规则召回：{}", type(exc).__name__)
+            return None
     try:
         async with httpx.AsyncClient(timeout=20.0) as client:
             response = await client.post(
@@ -115,7 +150,7 @@ async def index_status(db: AsyncSession) -> dict:
     )
     return {
         "backend": db.get_bind().dialect.name, "model": settings.embedding_model,
-        "dimensions": DIMENSIONS, "configured": available(),
+        "dimensions": _dimensions(), "configured": available(),
         "total": len(recipes), "ready": ready, "pending": len(recipes) - ready,
     }
 
@@ -184,9 +219,41 @@ def _valid_index_query(docs: dict[int, str]):
     )
 
 
+def _cosine_rank(query_vector: list[float], rows) -> list[int]:
+    """本地余弦排序：向量写入前已 L2 归一化，点积即余弦相似度。"""
+    scored = []
+    for recipe_id, vector in rows:
+        if isinstance(vector, str):
+            vector = json.loads(vector)
+        score = sum(a * float(b) for a, b in zip(query_vector, vector))
+        scored.append((recipe_id, score))
+    scored.sort(key=lambda x: (-x[1], x[0]))
+    return [rid for rid, _ in scored]
+
+
 async def rank_by_similarity(db: AsyncSession, query: str, docs: dict[int, str]) -> list[int] | None:
-    if not available() or not docs or db.get_bind().dialect.name != "postgresql":
+    if not available() or not docs:
         return None
+    if db.get_bind().dialect.name != "postgresql":
+        # SQLite 本地向量召回：索引校验逻辑与 PG 一致，距离计算放到 Python。
+        try:
+            statement = _valid_index_query(docs)
+            ids = list((await db.scalars(statement)).all())
+            if not ids:
+                return None
+            vectors = await _embed([query])
+            if vectors is None:
+                return None
+            rows = (await db.execute(
+                select(RecipeEmbedding.recipe_id, RecipeEmbedding.embedding).where(
+                    RecipeEmbedding.model_key == model_key(),
+                    RecipeEmbedding.recipe_id.in_(ids),
+                )
+            )).all()
+            return _cosine_rank(vectors[0], rows)
+        except SQLAlchemyError as exc:
+            logger.warning("本地向量召回失败，使用规则召回：{}", type(exc).__name__)
+            return None
     try:
         # PG 语句失败会中止事务；保存点避免语义降级连带破坏后续规则查询。
         async with db.begin_nested():

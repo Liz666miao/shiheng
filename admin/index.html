@@ -749,15 +749,15 @@ async function renderKnowledge() {
     return;
   }
   if (state.tab !== 'knowledge') return;
-  const supported = data.backend === 'postgresql';
+  const supported = data.backend === 'postgresql' || data.backend === 'sqlite';
   const enabled = supported && data.configured && data.pending > 0 && !state.knowledgeIndexing;
-  const message = !supported ? '当前连接 SQLite 规则预览，尚未运行 PostgreSQL 向量知识库。' :
-    !data.configured ? '尚未配置 bge-m3 嵌入密钥；不会生成伪向量，也不会冒充语义检索。' :
+  const message = !supported ? '当前数据库暂不支持向量知识库。' :
+    !data.configured ? '尚未配置嵌入服务（SiliconFlow 密钥或本地 fastembed 模型）；不会生成伪向量，也不会冒充语义检索。' :
     data.pending ? '仅当前内容版本和模型版本一致的向量参与检索；待索引条目仍可走规则推荐。' : '当前已审核菜谱的向量索引均已就绪。';
   const cards = [['已审核菜谱', data.total], ['有效向量', data.ready], ['待索引', data.pending]].map(function (item) {
     return '<div class="stat"><div class="stat-value">' + esc(item[1]) + '</div><div class="stat-label">' + esc(item[0]) + '</div></div>';
   }).join('');
-  page('向量知识库', '菜谱库 → bge-m3 → PostgreSQL / pgvector → 硬约束过滤后的语义召回',
+  page('向量知识库', '菜谱库 → 向量嵌入 → PostgreSQL / SQLite 本地召回 → 硬约束过滤后的语义召回',
     '<div class="cards">' + cards + '</div><div class="panel"><div class="warnbox">' + esc(message) + '</div>' +
     '<p>数据库：' + esc(data.backend) + ' · 模型：' + esc(data.model) + ' · 维度：' + esc(data.dimensions) + '</p>' +
     '<div class="muted">草稿和驳回内容不会向量化。审核修改后，旧向量立即失效；嵌入失败可重试，删除菜谱同时删除向量。营养仍由程序计算，不由模型估算。</div>' +

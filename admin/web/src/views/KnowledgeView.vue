@@ -10,7 +10,7 @@ const loading = ref(false)
 const running = ref(false)
 const lastResult = ref<ReindexResult | null>(null)
 
-const supported = computed(() => status.value?.backend === 'postgresql')
+const supported = computed(() => ['postgresql', 'sqlite'].includes(status.value?.backend ?? ''))
 const canReindex = computed(() => {
   const value = status.value
   return !!value && supported.value && value.configured && value.pending > 0 && !running.value
@@ -19,8 +19,8 @@ const canReindex = computed(() => {
 const message = computed(() => {
   const value = status.value
   if (!value) return ''
-  if (!supported.value) return '当前连接 SQLite 规则预览，尚未运行 PostgreSQL 向量知识库。'
-  if (!value.configured) return '尚未配置 bge-m3 嵌入服务；不会生成伪向量，也不会冒充语义检索。'
+  if (!supported.value) return '当前数据库暂不支持向量知识库。'
+  if (!value.configured) return '尚未配置嵌入服务（SiliconFlow 密钥或本地 fastembed 模型）；不会生成伪向量，也不会冒充语义检索。'
   if (value.pending > 0) return '仅当前内容版本和模型版本一致的向量参与检索；待索引条目仍可走规则推荐。'
   return '当前已审核菜谱的向量索引均已就绪。'
 })

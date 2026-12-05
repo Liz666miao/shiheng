@@ -14,3 +14,5 @@ redis>=5.2.0
 loguru>=0.7.3
 httpx>=0.28.0
 langgraph>=0.2.60
+# 可选：EMBEDDING_PROVIDER=local 时安装（本地向量模型，无需 API Key）
+# fastembed>=0.9.0

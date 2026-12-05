@@ -356,6 +356,12 @@ def test_ingredients_have_restricts_candidates_and_falls_back():
     run_in_memory(scenario)
 
 
+def test_cosine_rank_orders_by_similarity():
+    rows = [(1, [1.0, 0.0]), (2, json.dumps([0.0, 1.0])), (3, [0.6, 0.8])]
+    assert embedding._cosine_rank([0.6, 0.8], rows) == [3, 2, 1]
+    assert embedding._cosine_rank([1.0, 0.0], rows) == [1, 3, 2]
+
+
 def test_zero_log_is_counted_in_daily_and_range_stats():
     async def scenario(db):
         today = date.today().isoformat()

@@ -32,7 +32,9 @@ class Settings(BaseSettings):
     doubao_base_url: str = "https://ark.cn-beijing.volces.com/api/v3"
     doubao_model: str = "doubao-seed-2-1-lite-260915"
 
-    # SiliconFlow 远程 bge-m3 嵌入 API（1024 维，非本地模型）
+    # 嵌入服务：api = SiliconFlow 远程 API；local = fastembed 本地模型（无需 Key，可离线演示）
+    embedding_provider: str = "api"
+    embedding_dimensions: int = 1024
     siliconflow_api_key: str = ""
     embedding_model: str = "BAAI/bge-m3"
     embedding_base_url: str = "https://api.siliconflow.cn/v1"
