@@ -6,7 +6,7 @@
 
 用户输入口味偏好、饮食目标、过敏忌口、现有食材等条件，系统结合大语言模型与菜谱知识库生成个性化菜谱推荐，并对菜谱或一餐做营养分析。
 
-- **小程序端**：uni-app + Vue 3 + TypeScript（`miniprogram-uniapp/`，支持 H5 与微信构建）；旧版 Taro + React 工程保留在 `miniprogram/` 作为回滚基线
+- **小程序端**：uni-app + Vue 3 + TypeScript（`miniprogram-uniapp/`，支持 H5 与微信构建）；旧版 Taro + React 工程归档在 `legacy/miniprogram-taro/`，仅作回滚基线
 - **管理后台**：原生 HTML + JS 单文件（`admin/index.html`，无需构建）
 - **后端**：FastAPI + Pydantic 2 + SQLAlchemy async/asyncpg + LangGraph 嵌套子图；源码默认 PostgreSQL，检查点仍为 `InMemorySaver`。显式 SQLite 仅用于旧预览/离线测试。
 - **检索**：`services/recipe.py` + `embedding.py`；已实现远程 bge-m3（1024 维）、独立 `recipe_embeddings` 表、pgvector 余弦 SQL 与标签/规则、RRF 融合，不再使用内存向量缓存。
@@ -132,10 +132,13 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ├── compose.yaml      全栈编排：PostgreSQL/pgvector、Redis、API、管理后台、Nginx
 ├── deploy/nginx/     Nginx 反代配置（/api、/health、后台静态）
 ├── miniprogram-uniapp/  uni-app 小程序（Vue 3 + TS，当前版本）
-├── miniprogram/      Taro 小程序（React + TS，迁移前基线，仅回滚用）
+├── legacy/
+│   └── miniprogram-taro/  Taro 小程序（React + TS，迁移前基线，仅回滚用）
 ├── admin/            管理后台（单文件 index.html，原生 JS）
-├── docs/             开发文档
-└── PROJECT_BRIEF.md  项目精简说明
+├── docs/             开发文档（PRD / UI / 模块地图 / 里程碑 / 错误台账）
+├── AGENTS.md         开工说明与约定
+├── 项目索引.md        目录导航
+└── 项目记忆.md        进度、待办与环境坑
 ```
 
 ## API 接口
@@ -202,7 +205,7 @@ npm run dev:h5        # H5 预览：http://127.0.0.1:10086
 npm run build:mp-weixin  # 微信开发者工具打开 dist/build/mp-weixin
 ```
 
-旧版 Taro 工程仍保留在 `miniprogram/`，命令为 `npm install --legacy-peer-deps` 后 `npm run dev:h5`，仅用于回滚对照。
+旧版 Taro 工程归档在 `legacy/miniprogram-taro/`，命令为 `npm install --legacy-peer-deps` 后 `npm run dev:h5`，仅用于回滚对照。
 
 页面（H5 使用 hash 路由）：
 

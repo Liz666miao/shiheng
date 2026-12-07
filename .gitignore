@@ -40,8 +40,17 @@ dist-h5-dev/
 # 测试缓存
 .pytest_cache/
 
+# 本地工具与临时产物
+.trae/
+.agents/
+.claude/
+.screenshots/
+.tmp_*
+typecheck.log
+skills-lock.json
+
 # Docker
 docker-compose.override.yml
 
 # 个人论文材料（仅本地保留）
-开题报告_*.docx
+docs/开题报告.docx
