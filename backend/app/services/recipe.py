@@ -21,6 +21,16 @@ def recipe_nutrition(recipe: Recipe) -> dict:
             "carbs": ri.ingredient.carbs,
             "fiber": ri.ingredient.fiber,
             "sodium": ri.ingredient.sodium,
+            "vitamin_a": ri.ingredient.vitamin_a,
+            "vitamin_b1": ri.ingredient.vitamin_b1,
+            "vitamin_b2": ri.ingredient.vitamin_b2,
+            "vitamin_c": ri.ingredient.vitamin_c,
+            "vitamin_e": ri.ingredient.vitamin_e,
+            "calcium": ri.ingredient.calcium,
+            "iron": ri.ingredient.iron,
+            "zinc": ri.ingredient.zinc,
+            "selenium": ri.ingredient.selenium,
+            "potassium": ri.ingredient.potassium,
             "edible_rate": ri.ingredient.edible_rate,
         }
         for ri in recipe.ingredients
@@ -56,7 +66,22 @@ def _is_meat_ingredient(name: str) -> bool:
     return any(k in name for k in ("肉", "鱼", "虾", "鸭", "牛", "羊", "猪", "排骨", "鸡胸", "鸡腿", "鸡翅"))
 
 
-def _tag_route(recipes: list[Recipe], requirement: dict, tags: dict | None = None) -> list[int]:
+# 条件字段 → 每份营养字段，用于硬过滤与排序加分。
+NUTRIENT_CONDITIONS = {
+    "fiber_min": "fiber",
+    "vitamin_c_min": "vitamin_c",
+    "vitamin_a_min": "vitamin_a",
+    "calcium_min": "calcium",
+    "iron_min": "iron",
+}
+
+
+def _tag_route(
+    recipes: list[Recipe],
+    requirement: dict,
+    tags: dict | None = None,
+    nutrition_map: dict[int, dict] | None = None,
+) -> list[int]:
     """标签/规则召回：按口味、菜系、分类、已有食材重叠度打分"""
     taste = requirement.get("taste")
     cuisine = requirement.get("cuisine")
@@ -84,6 +109,14 @@ def _tag_route(recipes: list[Recipe], requirement: dict, tags: dict | None = Non
             # 有肉/鱼虾的菜优先；鸡蛋算蛋类蛋白，不能当成“肉”。
             if any(_is_meat_ingredient(ri.ingredient.name) for ri in recipe.ingredients):
                 score += 4.0
+        # 维生素/矿物质：超过下限越多分越高，最多加 4 分。
+        for cond_key, nutrient in NUTRIENT_CONDITIONS.items():
+            limit = requirement.get(cond_key)
+            if not limit:
+                continue
+            value = (nutrition_map or {}).get(recipe.id, {}).get(nutrient)
+            if value is not None:
+                score += min(4.0, float(value) / float(limit) * 2.0)
         score += max(0.0, (60 - recipe.minutes) / 60.0)
         scored.append((recipe.id, score))
 
@@ -130,13 +163,20 @@ async def search_scored(
     if not candidates:
         return []
 
-    # 肉/蛋白诉求：按食材克数算出的每份蛋白质做硬过滤，避免只按口味召回素菜。
+    # 营养诉求：先按食材克数算出每份营养，再做确定性硬过滤，避免只按口味召回素菜。
+    nutrient_limits = {
+        key: requirement[key] for key in NUTRIENT_CONDITIONS if requirement.get(key)
+    }
+    nutrition_map: dict[int, dict] = {}
+    if requirement.get("protein_min") or nutrient_limits:
+        nutrition_map = {recipe.id: recipe_nutrition(recipe) for recipe in candidates}
+
     protein_min = requirement.get("protein_min")
     if protein_min:
         candidates = [
             recipe
             for recipe in candidates
-            if (recipe_nutrition(recipe).get("protein") or 0) >= float(protein_min)
+            if (nutrition_map.get(recipe.id, {}).get("protein") or 0) >= float(protein_min)
         ]
         if not candidates:
             return []
@@ -148,8 +188,19 @@ async def search_scored(
         ]
         if not candidates:
             return []
+    for cond_key, nutrient in NUTRIENT_CONDITIONS.items():
+        limit = nutrient_limits.get(cond_key)
+        if not limit:
+            continue
+        candidates = [
+            recipe
+            for recipe in candidates
+            if (nutrition_map.get(recipe.id, {}).get(nutrient) or 0) >= float(limit)
+        ]
+        if not candidates:
+            return []
 
-    tag_rank = _tag_route(candidates, requirement, tags)
+    tag_rank = _tag_route(candidates, requirement, tags, nutrition_map)
 
     docs = {recipe.id: embedding.document_for(recipe) for recipe in candidates}
     semantic_rank = await embedding.rank_by_similarity(

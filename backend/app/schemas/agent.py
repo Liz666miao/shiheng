@@ -14,6 +14,11 @@ class AgentRequirement(BaseModel):
     exclude: list[str] = Field(default_factory=list, max_length=30)
     protein_min: Optional[float] = Field(None, ge=1, le=100, description="每份蛋白质最低克数")
     meat_only: Optional[bool] = Field(None, description="用户明确要肉菜时为真")
+    fiber_min: Optional[float] = Field(None, ge=1, le=40, description="每份膳食纤维最低克数")
+    vitamin_c_min: Optional[float] = Field(None, ge=1, le=500, description="每份维生素C最低毫克数")
+    vitamin_a_min: Optional[float] = Field(None, ge=10, le=3000, description="每份维生素A最低微克数")
+    calcium_min: Optional[float] = Field(None, ge=10, le=2000, description="每份钙最低毫克数")
+    iron_min: Optional[float] = Field(None, ge=1, le=50, description="每份铁最低毫克数")
     servings: Optional[int] = Field(None, ge=1, le=20)
     query: Optional[str] = Field(None, max_length=1000)
 

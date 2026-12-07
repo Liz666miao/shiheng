@@ -72,6 +72,16 @@ def summarize_requirement(requirement: dict) -> str:
         parts.append("要有肉")
     if requirement.get("protein_min"):
         parts.append(f"蛋白质≥{round(float(requirement['protein_min']))}g/份")
+    if requirement.get("fiber_min"):
+        parts.append(f"膳食纤维≥{round(float(requirement['fiber_min']))}g/份")
+    if requirement.get("vitamin_c_min"):
+        parts.append(f"维C≥{round(float(requirement['vitamin_c_min']))}mg/份")
+    if requirement.get("vitamin_a_min"):
+        parts.append(f"维A≥{round(float(requirement['vitamin_a_min']))}µg/份")
+    if requirement.get("calcium_min"):
+        parts.append(f"钙≥{round(float(requirement['calcium_min']))}mg/份")
+    if requirement.get("iron_min"):
+        parts.append(f"铁≥{round(float(requirement['iron_min']))}mg/份")
     if requirement.get("ingredients_have"):
         parts.append("有" + "、".join(requirement["ingredients_have"]))
     if requirement.get("exclude"):

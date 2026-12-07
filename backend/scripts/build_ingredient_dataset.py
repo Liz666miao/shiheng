@@ -62,7 +62,7 @@ SEED_MAP: dict[str, str] = {
     "醋": "醋",
     "鸡精": "鸡精",
     "淀粉": "淀粉(玉米)",
-    "木耳": "木耳",
+    "木耳": "木耳(水发)",  # 菜谱按泡发后称重，干木耳数值会让热量/铁虚高十倍
     "香菇": "香菇(鲜)",
     "金针菇": "金针菇",
     "豆芽": "绿豆芽",
@@ -210,6 +210,25 @@ SOURCE_OVERRIDE: dict[str, str] = {
     "鸡精": "原种子数据 · 待核对",
 }
 
+# 维生素/矿物质字段 → 成分表字段；植物性食物的维生素A记在“视黄醇当量”。
+MICRO_FIELDS: dict[str, str] = {
+    "vitamin_a": "retinol_equivalent",
+    "vitamin_b1": "vitamin_b1",
+    "vitamin_b2": "vitamin_b2",
+    "vitamin_c": "vitamin_c",
+    "vitamin_e": "vitamin_e",
+    "calcium": "calcium",
+    "iron": "iron",
+    "zinc": "zinc",
+    "selenium": "selenium",
+    "potassium": "potassium",
+}
+
+# 成分表可疑值的校正：菠菜铁 29 与第 6 版公布的 2.9mg/100g 差十倍
+VALUE_OVERRIDES: dict[tuple[str, str], float] = {
+    ("菠菜", "iron"): 2.9,
+}
+
 ALLERGEN_MAP: dict[str, list[str]] = {
     "鸡蛋": ["egg"],
     "鸭蛋": ["egg"],
@@ -341,6 +360,7 @@ def main() -> None:
 
         if manual_note and old:
             values = {k: old.get(k) for k in ("kcal", "protein", "fat", "carbs", "fiber", "sodium")}
+            micro = {key: old.get(key) for key in MICRO_FIELDS}
             match_type = "manual"
         elif food:
             values = {
@@ -351,13 +371,19 @@ def main() -> None:
                 "fiber": num(food.get("fiber")),
                 "sodium": num(food.get("sodium")),
             }
+            micro = {key: num(food.get(src)) for key, src in MICRO_FIELDS.items()}
             match_type = "alias" if dataset_name != canonical else "exact"
         else:
             unresolved.append(canonical)
             if not old:
                 continue
             values = {k: old.get(k) for k in ("kcal", "protein", "fat", "carbs", "fiber", "sodium")}
+            micro = {key: old.get(key) for key in MICRO_FIELDS}
             match_type = "unresolved"
+
+        for (name, key), corrected in VALUE_OVERRIDES.items():
+            if name == canonical:
+                micro[key] = corrected
 
         aliases = list(old.get("aliases", []))
         if dataset_name != canonical and dataset_name not in aliases:
@@ -379,6 +405,7 @@ def main() -> None:
                 "carbs": values["carbs"],
                 "fiber": values["fiber"],
                 "sodium": values["sodium"],
+                **micro,
                 "edible_rate": old.get("edible_rate", 1.0),
                 "allergen_codes": allergens,
                 "source": SOURCE_OVERRIDE.get(canonical, SOURCE_LABEL),

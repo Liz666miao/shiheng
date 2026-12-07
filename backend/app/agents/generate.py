@@ -39,6 +39,11 @@ CONDITION_TOOL = {
                 "exclude": {"type": "array", "items": {"type": "string"}},
                 "protein_min": {"type": "number", "description": "每份蛋白质最低克数：高蛋白=20，带肉/肉菜=15，只说蛋白质=15"},
                 "meat_only": {"type": "boolean", "description": "用户明确说带肉/想吃肉/荤菜时为 true"},
+                "fiber_min": {"type": "number", "description": "每份膳食纤维最低克数：要通便/高纤维=3"},
+                "vitamin_c_min": {"type": "number", "description": "每份维生素C最低毫克数：补维C/免疫力=30"},
+                "vitamin_a_min": {"type": "number", "description": "每份维生素A最低微克数：护眼/补维A=300"},
+                "calcium_min": {"type": "number", "description": "每份钙最低毫克数：补钙=200"},
+                "iron_min": {"type": "number", "description": "每份铁最低毫克数：补铁=4"},
                 "servings": {"type": "integer"},
                 "need_clarify": {"type": "boolean"},
                 "question": {"type": "string"},
@@ -59,7 +64,8 @@ PARSE_SYSTEM = """你是中文菜谱需求解析器。把用户这句话解析�
 3. taste 只能从：清淡、辣、酸甜、下饭、甜鲜、微辣 中选；category 只能从：家常菜、主食、凉菜、汤羹 中选。
 4. 用户明确说“不吃/不要”的食材可以加入 exclude，只增加本次排除条件，不能删除或修改服务端过敏原档案。
 5. 已确认条件会附在末尾，不要重复追问。
-6. 用户要“高蛋白/增肌”时 protein_min=20；要“带肉/肉菜/荤菜”或只说“蛋白质”时 protein_min=15。"""
+6. 用户要“高蛋白/增肌”时 protein_min=20；要“带肉/肉菜/荤菜”或只说“蛋白质”时 protein_min=15。
+7. 膳食纤维/通便填 fiber_min=3；补维C/免疫力填 vitamin_c_min=30；护眼/补维A填 vitamin_a_min=300；补钙填 calcium_min=200；补铁填 iron_min=4。用户只说“维生素”没指定种类时，只填 vitamin_c_min=30。"""
 
 
 def keyword_requirement(message: str) -> dict:
@@ -86,6 +92,21 @@ def keyword_requirement(message: str) -> dict:
         cond["protein_min"] = 20
     elif any(w in message for w in ("蛋白质", "蛋白")):
         cond["protein_min"] = 15
+
+    # 维生素/矿物质：按每份下限做确定性过滤，模型漏抽时由这里补齐。
+    if any(w in message for w in ("膳食纤维", "纤维素", "粗纤维", "通便", "便秘", "肠道")):
+        cond["fiber_min"] = 3
+    if any(w in message for w in ("维生素C", "维C")):
+        cond["vitamin_c_min"] = 30
+    if any(w in message for w in ("维生素A", "维A", "护眼", "明目")):
+        cond["vitamin_a_min"] = 300
+    if any(w in message for w in ("补钙", "钙")):
+        cond["calcium_min"] = 200
+    if any(w in message for w in ("补铁", "缺铁", "铁元素", "贫血")):
+        cond["iron_min"] = 4
+    # 只说“维生素”没说种类：按最常见的维C处理，避免多重严苛条件把结果筛空。
+    if "维生素" in message and "vitamin_c_min" not in cond and "vitamin_a_min" not in cond:
+        cond["vitamin_c_min"] = 30
 
     if "汤" in message:
         cond["category"] = "汤羹"
@@ -166,12 +187,14 @@ async def parse_requirement(
     if not parsed:
         parsed = keyword_requirement(message)
     else:
-        # 模型可能漏掉“带肉/高蛋白”这类明确诉求，用关键词兜底补齐。
+        # 模型可能漏掉“带肉/高蛋白/补维生素”这类明确诉求，用关键词兜底补齐。
         kw = keyword_requirement(message)
-        if "protein_min" not in parsed and kw.get("protein_min"):
-            parsed["protein_min"] = kw["protein_min"]
-        if "meat_only" not in parsed and kw.get("meat_only"):
-            parsed["meat_only"] = True
+        for key in (
+            "protein_min", "meat_only", "fiber_min",
+            "vitamin_c_min", "vitamin_a_min", "calcium_min", "iron_min",
+        ):
+            if key not in parsed and kw.get(key):
+                parsed[key] = kw[key]
 
     # “鸡肉类”这类回答可能被模型误读成忌口，只有明确否定词才允许写 exclude。
     if parsed.get("exclude") and not any(
@@ -182,7 +205,9 @@ async def parse_requirement(
     merged = _merge(base, parsed)
     has_condition = any(
         merged.get(k) for k in ("taste", "category", "cuisine", "max_minutes",
-                                "ingredients_have", "meal_type", "exclude", "protein_min")
+                                "ingredients_have", "meal_type", "exclude", "protein_min",
+                                "fiber_min", "vitamin_c_min", "vitamin_a_min",
+                                "calcium_min", "iron_min")
     )
     need_clarify = (bool(parsed.get("need_clarify")) or not has_condition) and not llm_failed
 
@@ -251,7 +276,11 @@ async def generate_reasons(items: list[dict], requirement: dict) -> dict:
                 "nutrition": {
                     k: v
                     for k, v in (item.get("nutrition") or {}).items()
-                    if k in ("kcal", "protein", "fat", "carbs", "fiber", "sodium", "coverage")
+                    if k in (
+                        "kcal", "protein", "fat", "carbs", "fiber", "sodium",
+                        "vitamin_a", "vitamin_b1", "vitamin_b2", "vitamin_c", "vitamin_e",
+                        "calcium", "iron", "zinc", "selenium", "potassium", "coverage",
+                    )
                 },
                 "missing": item.get("missing") or [],
             }

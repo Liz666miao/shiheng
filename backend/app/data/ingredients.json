@@ -14,7 +14,17 @@
     "sodium": 3.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.11,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.46,
+    "calcium": 13.0,
+    "iron": 2.3,
+    "zinc": 1.7,
+    "selenium": 2.23,
+    "potassium": 103.0
   },
   {
     "name": "面条",
@@ -33,7 +43,17 @@
     "allergen_codes": [
       "gluten"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.28,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 8.0,
+    "iron": 9.6,
+    "zinc": 1.5,
+    "selenium": 7.78,
+    "potassium": 100.0
   },
   {
     "name": "馒头",
@@ -50,7 +70,17 @@
     "allergen_codes": [
       "gluten"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.07,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.86,
+    "calcium": 18.0,
+    "iron": 1.9,
+    "zinc": 1.01,
+    "selenium": 9.7,
+    "potassium": 129.0
   },
   {
     "name": "鸡胸肉",
@@ -67,7 +97,17 @@
     "sodium": 34.4,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 16.0,
+    "vitamin_b1": 0.07,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.22,
+    "calcium": 3.0,
+    "iron": 0.6,
+    "zinc": 0.51,
+    "selenium": 10.5,
+    "potassium": 338.0
   },
   {
     "name": "鸡腿肉",
@@ -82,7 +122,17 @@
     "sodium": 64.4,
     "edible_rate": 0.69,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 44.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.14,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.03,
+    "calcium": 6.0,
+    "iron": 1.5,
+    "zinc": 1.12,
+    "selenium": 12.4,
+    "potassium": 242.0
   },
   {
     "name": "鸡蛋",
@@ -101,7 +151,17 @@
     "allergen_codes": [
       "egg"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 310.0,
+    "vitamin_b1": 0.09,
+    "vitamin_b2": 0.31,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.23,
+    "calcium": 48.0,
+    "iron": 2.0,
+    "zinc": 1.0,
+    "selenium": 16.55,
+    "potassium": 98.0
   },
   {
     "name": "猪瘦肉",
@@ -118,7 +178,17 @@
     "sodium": 57.5,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 44.0,
+    "vitamin_b1": 0.54,
+    "vitamin_b2": 0.1,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.34,
+    "calcium": 6.0,
+    "iron": 3.0,
+    "zinc": 2.99,
+    "selenium": 9.5,
+    "potassium": 305.0
   },
   {
     "name": "五花肉",
@@ -134,7 +204,17 @@
     "sodium": 59.4,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.22,
+    "vitamin_b2": 0.16,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.49,
+    "calcium": 6.0,
+    "iron": 1.6,
+    "zinc": 2.06,
+    "selenium": 11.97,
+    "potassium": 204.0
   },
   {
     "name": "牛肉",
@@ -151,7 +231,17 @@
     "sodium": 53.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 6.0,
+    "vitamin_b1": 0.07,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.35,
+    "calcium": 9.0,
+    "iron": 2.8,
+    "zinc": 3.71,
+    "selenium": 10.55,
+    "potassium": 284.0
   },
   {
     "name": "草鱼",
@@ -169,7 +259,17 @@
     "allergen_codes": [
       "fish"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 11.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 0.0,
+    "vitamin_e": 2.03,
+    "calcium": 38.0,
+    "iron": 0.8,
+    "zinc": 0.87,
+    "selenium": 6.66,
+    "potassium": 312.0
   },
   {
     "name": "虾仁",
@@ -188,7 +288,17 @@
     "allergen_codes": [
       "crustacean"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 0.0,
+    "vitamin_e": 2.79,
+    "calcium": 146.0,
+    "iron": 3.0,
+    "zinc": 1.44,
+    "selenium": 56.41,
+    "potassium": 228.0
   },
   {
     "name": "豆腐",
@@ -206,7 +316,17 @@
     "allergen_codes": [
       "soy"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 0.0,
+    "vitamin_e": 2.17,
+    "calcium": 164.0,
+    "iron": 1.9,
+    "zinc": 1.11,
+    "selenium": 2.3,
+    "potassium": 125.0
   },
   {
     "name": "牛奶",
@@ -224,7 +344,17 @@
     "allergen_codes": [
       "milk"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 24.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.14,
+    "vitamin_c": 1.0,
+    "vitamin_e": 0.21,
+    "calcium": 104.0,
+    "iron": 0.3,
+    "zinc": 0.42,
+    "selenium": 1.94,
+    "potassium": 109.0
   },
   {
     "name": "番茄",
@@ -240,7 +370,17 @@
     "sodium": 5.0,
     "edible_rate": 0.97,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 92.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 19.0,
+    "vitamin_e": 0.57,
+    "calcium": 10.0,
+    "iron": 0.4,
+    "zinc": 0.13,
+    "selenium": 0.15,
+    "potassium": 163.0
   },
   {
     "name": "黄瓜",
@@ -256,7 +396,17 @@
     "sodium": 4.9,
     "edible_rate": 0.92,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 15.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 9.0,
+    "vitamin_e": 0.46,
+    "calcium": 24.0,
+    "iron": 0.5,
+    "zinc": 0.18,
+    "selenium": 0.38,
+    "potassium": 102.0
   },
   {
     "name": "土豆",
@@ -272,7 +422,17 @@
     "sodium": 2.7,
     "edible_rate": 0.94,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.08,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 27.0,
+    "vitamin_e": 0.34,
+    "calcium": 8.0,
+    "iron": 0.8,
+    "zinc": 0.37,
+    "selenium": 0.78,
+    "potassium": 342.0
   },
   {
     "name": "茄子",
@@ -288,7 +448,17 @@
     "sodium": 5.4,
     "edible_rate": 0.93,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 8.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 5.0,
+    "vitamin_e": 1.13,
+    "calcium": 24.0,
+    "iron": 0.5,
+    "zinc": 0.23,
+    "selenium": 0.48,
+    "potassium": 142.0
   },
   {
     "name": "西兰花",
@@ -304,7 +474,17 @@
     "sodium": 18.8,
     "edible_rate": 0.83,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 1202.0,
+    "vitamin_b1": 0.09,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 51.0,
+    "vitamin_e": 0.91,
+    "calcium": 67.0,
+    "iron": 1.0,
+    "zinc": 0.78,
+    "selenium": 0.71,
+    "potassium": 17.0
   },
   {
     "name": "菠菜",
@@ -320,7 +500,17 @@
     "sodium": 85.2,
     "edible_rate": 0.89,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 487.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 32.0,
+    "vitamin_e": 1.74,
+    "calcium": 66.0,
+    "iron": 2.9,
+    "zinc": 0.85,
+    "selenium": 0.97,
+    "potassium": 311.0
   },
   {
     "name": "白菜",
@@ -336,7 +526,17 @@
     "sodium": 73.5,
     "edible_rate": 0.92,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 280.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.09,
+    "vitamin_c": 28.0,
+    "vitamin_e": 0.7,
+    "calcium": 90.0,
+    "iron": 1.9,
+    "zinc": 0.51,
+    "selenium": 1.17,
+    "potassium": 178.0
   },
   {
     "name": "青椒",
@@ -353,7 +553,17 @@
     "sodium": 3.3,
     "edible_rate": 0.82,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 92.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 72.0,
+    "vitamin_e": 0.59,
+    "calcium": 14.0,
+    "iron": 0.8,
+    "zinc": 0.19,
+    "selenium": 0.33,
+    "potassium": 142.0
   },
   {
     "name": "辣椒",
@@ -370,7 +580,17 @@
     "sodium": 2.2,
     "edible_rate": 0.8,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 57.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 62.0,
+    "vitamin_e": 0.88,
+    "calcium": 15.0,
+    "iron": 0.7,
+    "zinc": 0.22,
+    "selenium": 0.62,
+    "potassium": 209.0
   },
   {
     "name": "胡萝卜",
@@ -387,7 +607,17 @@
     "sodium": 71.4,
     "edible_rate": 0.96,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 688.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 13.0,
+    "vitamin_e": 0.41,
+    "calcium": 32.0,
+    "iron": 1.0,
+    "zinc": 0.15,
+    "selenium": 0.63,
+    "potassium": 190.0
   },
   {
     "name": "洋葱",
@@ -403,7 +633,17 @@
     "sodium": 4.4,
     "edible_rate": 0.9,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 8.0,
+    "vitamin_e": 0.14,
+    "calcium": 24.0,
+    "iron": 0.6,
+    "zinc": 0.23,
+    "selenium": 0.92,
+    "potassium": 147.0
   },
   {
     "name": "韭菜",
@@ -419,7 +659,17 @@
     "sodium": 8.1,
     "edible_rate": 0.91,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 235.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.09,
+    "vitamin_c": 24.0,
+    "vitamin_e": 0.96,
+    "calcium": 42.0,
+    "iron": 1.6,
+    "zinc": 0.43,
+    "selenium": 1.38,
+    "potassium": 247.0
   },
   {
     "name": "蒜",
@@ -435,7 +685,17 @@
     "sodium": 19.6,
     "edible_rate": 0.85,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.06,
+    "vitamin_c": 7.0,
+    "vitamin_e": 1.07,
+    "calcium": 39.0,
+    "iron": 1.2,
+    "zinc": 0.88,
+    "selenium": 3.09,
+    "potassium": 302.0
   },
   {
     "name": "姜",
@@ -451,7 +711,17 @@
     "sodium": 14.9,
     "edible_rate": 0.95,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 28.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 4.0,
+    "vitamin_e": 0.0,
+    "calcium": 27.0,
+    "iron": 1.4,
+    "zinc": 0.34,
+    "selenium": 0.56,
+    "potassium": 295.0
   },
   {
     "name": "葱",
@@ -468,7 +738,17 @@
     "sodium": 4.8,
     "edible_rate": 0.82,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 10.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 17.0,
+    "vitamin_e": 0.3,
+    "calcium": 29.0,
+    "iron": 0.7,
+    "zinc": 0.4,
+    "selenium": 0.67,
+    "potassium": 144.0
   },
   {
     "name": "食用油",
@@ -487,7 +767,17 @@
     "allergen_codes": [
       "peanut"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.0,
+    "vitamin_c": 0.0,
+    "vitamin_e": 42.06,
+    "calcium": 12.0,
+    "iron": 2.9,
+    "zinc": 8.48,
+    "selenium": 2.29,
+    "potassium": 1.0
   },
   {
     "name": "盐",
@@ -503,7 +793,17 @@
     "sodium": 39311.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "理论值（NaCl 含钠 39.3%）"
+    "source": "理论值（NaCl 含钠 39.3%）",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.0,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 22.0,
+    "iron": 1.0,
+    "zinc": 0.24,
+    "selenium": 1.0,
+    "potassium": 14.0
   },
   {
     "name": "酱油",
@@ -522,7 +822,17 @@
       "soy",
       "wheat"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 66.0,
+    "iron": 8.6,
+    "zinc": 1.17,
+    "selenium": 1.39,
+    "potassium": 337.0
   },
   {
     "name": "白糖",
@@ -538,7 +848,17 @@
     "sodium": 2.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.0,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 6.0,
+    "iron": 0.2,
+    "zinc": 0.07,
+    "selenium": 0.38,
+    "potassium": 2.0
   },
   {
     "name": "料酒",
@@ -554,7 +874,17 @@
     "sodium": 20.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "原种子数据 · 待核对"
+    "source": "原种子数据 · 待核对",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.2,
+    "vitamin_b2": 0.06,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 104.0,
+    "iron": 0.1,
+    "zinc": 0.27,
+    "selenium": 0.23,
+    "potassium": 23.0
   },
   {
     "name": "醋",
@@ -571,7 +901,17 @@
     "sodium": 262.1,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 17.0,
+    "iron": 6.0,
+    "zinc": 1.25,
+    "selenium": 2.43,
+    "potassium": 351.0
   },
   {
     "name": "鸡精",
@@ -586,7 +926,17 @@
     "sodium": 18000.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "原种子数据 · 待核对"
+    "source": "原种子数据 · 待核对",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "淀粉",
@@ -606,7 +956,17 @@
     "allergen_codes": [
       "gluten"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 18.0,
+    "iron": 4.0,
+    "zinc": 0.09,
+    "selenium": 0.7,
+    "potassium": 8.0
   },
   {
     "name": "木耳",
@@ -614,15 +974,25 @@
       "黑木耳",
       "云耳"
     ],
-    "kcal": 205.0,
-    "protein": 12.1,
-    "fat": 1.5,
-    "carbs": 35.7,
-    "fiber": 29.9,
-    "sodium": 48.5,
+    "kcal": 21.0,
+    "protein": 1.5,
+    "fat": 0.2,
+    "carbs": 3.4,
+    "fiber": 2.6,
+    "sodium": 8.5,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.06,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 1.0,
+    "vitamin_e": 7.51,
+    "calcium": 34.0,
+    "iron": 5.5,
+    "zinc": 0.53,
+    "selenium": 0.46,
+    "potassium": 52.0
   },
   {
     "name": "香菇",
@@ -639,7 +1009,17 @@
     "sodium": 1.4,
     "edible_rate": 0.72,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.08,
+    "vitamin_c": 1.0,
+    "vitamin_e": 0.0,
+    "calcium": 2.0,
+    "iron": 0.3,
+    "zinc": 0.66,
+    "selenium": 2.58,
+    "potassium": 20.0
   },
   {
     "name": "金针菇",
@@ -654,7 +1034,17 @@
     "sodium": 4.3,
     "edible_rate": 0.76,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.15,
+    "vitamin_b2": 0.19,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.14,
+    "calcium": 0.0,
+    "iron": 1.4,
+    "zinc": 0.39,
+    "selenium": 0.28,
+    "potassium": 195.0
   },
   {
     "name": "豆芽",
@@ -672,7 +1062,17 @@
     "allergen_codes": [
       "soy"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.06,
+    "vitamin_c": 6.0,
+    "vitamin_e": 0.19,
+    "calcium": 9.0,
+    "iron": 0.6,
+    "zinc": 0.35,
+    "selenium": 0.5,
+    "potassium": 68.0
   },
   {
     "name": "玉米",
@@ -689,7 +1089,17 @@
     "sodium": 1.1,
     "edible_rate": 0.85,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.16,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.46,
+    "calcium": 0.0,
+    "iron": 1.1,
+    "zinc": 0.9,
+    "selenium": 1.63,
+    "potassium": 238.0
   },
   {
     "name": "紫菜",
@@ -707,7 +1117,17 @@
     "allergen_codes": [
       "fish"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 228.0,
+    "vitamin_b1": 0.27,
+    "vitamin_b2": 1.02,
+    "vitamin_c": 2.0,
+    "vitamin_e": 1.82,
+    "calcium": 264.0,
+    "iron": 54.9,
+    "zinc": 2.47,
+    "selenium": 7.22,
+    "potassium": 1796.0
   },
   {
     "name": "海带",
@@ -724,7 +1144,17 @@
     "sodium": 8.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.15,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.85,
+    "calcium": 46.0,
+    "iron": 0.9,
+    "zinc": 0.16,
+    "selenium": 9.54,
+    "potassium": 246.0
   },
   {
     "name": "花生",
@@ -743,7 +1173,17 @@
     "allergen_codes": [
       "peanut"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.72,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 2.0,
+    "vitamin_e": 18.09,
+    "calcium": 39.0,
+    "iron": 2.1,
+    "zinc": 2.5,
+    "selenium": 3.94,
+    "potassium": 587.0
   },
   {
     "name": "芝麻",
@@ -762,7 +1202,17 @@
     "allergen_codes": [
       "treenut"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.66,
+    "vitamin_b2": 0.25,
+    "vitamin_c": 0.0,
+    "vitamin_e": 50.4,
+    "calcium": 780.0,
+    "iron": 22.7,
+    "zinc": 6.13,
+    "selenium": 4.7,
+    "potassium": 358.0
   },
   {
     "name": "粉丝",
@@ -778,7 +1228,17 @@
     "sodium": 9.3,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 31.0,
+    "iron": 6.4,
+    "zinc": 0.27,
+    "selenium": 3.39,
+    "potassium": 18.0
   },
   {
     "name": "小米",
@@ -791,7 +1251,17 @@
     "sodium": 4.3,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 17.0,
+    "vitamin_b1": 0.33,
+    "vitamin_b2": 0.1,
+    "vitamin_c": 0.0,
+    "vitamin_e": 3.63,
+    "calcium": 41.0,
+    "iron": 5.1,
+    "zinc": 1.87,
+    "selenium": 4.74,
+    "potassium": 284.0
   },
   {
     "name": "糯米",
@@ -806,7 +1276,17 @@
     "sodium": 1.5,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.11,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.29,
+    "calcium": 26.0,
+    "iron": 1.4,
+    "zinc": 1.54,
+    "selenium": 2.71,
+    "potassium": 137.0
   },
   {
     "name": "黑米",
@@ -821,7 +1301,17 @@
     "sodium": 7.1,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.33,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.22,
+    "calcium": 12.0,
+    "iron": 1.6,
+    "zinc": 3.8,
+    "selenium": 3.2,
+    "potassium": 256.0
   },
   {
     "name": "面粉",
@@ -838,7 +1328,17 @@
     "allergen_codes": [
       "gluten"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.15,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.25,
+    "calcium": 30.0,
+    "iron": 3.0,
+    "zinc": 0.96,
+    "selenium": 6.01,
+    "potassium": 124.0
   },
   {
     "name": "燕麦片",
@@ -851,7 +1351,17 @@
     "sodium": 3.7,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.3,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 0.0,
+    "vitamin_e": 3.07,
+    "calcium": 186.0,
+    "iron": 7.0,
+    "zinc": 2.59,
+    "selenium": 4.31,
+    "potassium": 214.0
   },
   {
     "name": "玉米面",
@@ -866,7 +1376,17 @@
     "sodium": 2.3,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 7.0,
+    "vitamin_b1": 0.26,
+    "vitamin_b2": 0.09,
+    "vitamin_c": 0.0,
+    "vitamin_e": 3.8,
+    "calcium": 22.0,
+    "iron": 3.2,
+    "zinc": 1.42,
+    "selenium": 2.49,
+    "potassium": 249.0
   },
   {
     "name": "红薯",
@@ -881,7 +1401,17 @@
     "sodium": 58.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 37.0,
+    "vitamin_b1": 0.07,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 24.0,
+    "vitamin_e": 0.43,
+    "calcium": 24.0,
+    "iron": 0.8,
+    "zinc": 0.22,
+    "selenium": 0.63,
+    "potassium": 174.0
   },
   {
     "name": "山药",
@@ -894,7 +1424,17 @@
     "sodium": 18.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 7.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 5.0,
+    "vitamin_e": 0.24,
+    "calcium": 16.0,
+    "iron": 0.3,
+    "zinc": 0.27,
+    "selenium": 0.55,
+    "potassium": 213.0
   },
   {
     "name": "芋头",
@@ -907,7 +1447,17 @@
     "sodium": 33.1,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 27.0,
+    "vitamin_b1": 0.06,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 6.0,
+    "vitamin_e": 0.45,
+    "calcium": 36.0,
+    "iron": 1.0,
+    "zinc": 0.49,
+    "selenium": 1.45,
+    "potassium": 378.0
   },
   {
     "name": "荞麦",
@@ -920,7 +1470,17 @@
     "sodium": 4.7,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.28,
+    "vitamin_b2": 0.16,
+    "vitamin_c": 0.0,
+    "vitamin_e": 4.4,
+    "calcium": 47.0,
+    "iron": 6.2,
+    "zinc": 3.62,
+    "selenium": 2.45,
+    "potassium": 401.0
   },
   {
     "name": "年糕",
@@ -935,7 +1495,17 @@
     "allergen_codes": [
       "gluten"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.0,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.15,
+    "calcium": 31.0,
+    "iron": 1.6,
+    "zinc": 1.36,
+    "selenium": 2.3,
+    "potassium": 81.0
   },
   {
     "name": "米粉",
@@ -948,7 +1518,17 @@
     "sodium": 16.3,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 6.0,
+    "iron": 3.2,
+    "zinc": 0.8,
+    "selenium": 7.48,
+    "potassium": 14.0
   },
   {
     "name": "油条",
@@ -963,7 +1543,17 @@
     "allergen_codes": [
       "gluten"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.07,
+    "vitamin_c": 0.0,
+    "vitamin_e": 3.19,
+    "calcium": 6.0,
+    "iron": 1.0,
+    "zinc": 0.75,
+    "selenium": 8.6,
+    "potassium": 227.0
   },
   {
     "name": "面包",
@@ -978,7 +1568,17 @@
     "allergen_codes": [
       "gluten"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.06,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.66,
+    "calcium": 49.0,
+    "iron": 2.0,
+    "zinc": 0.75,
+    "selenium": 3.15,
+    "potassium": 88.0
   },
   {
     "name": "饼干",
@@ -993,7 +1593,17 @@
     "allergen_codes": [
       "gluten"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.08,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 0.0,
+    "vitamin_e": 4.27,
+    "calcium": 0.0,
+    "iron": 1.9,
+    "zinc": 0.73,
+    "selenium": 22.7,
+    "potassium": 99.0
   },
   {
     "name": "鸡翅",
@@ -1006,7 +1616,17 @@
     "sodium": 50.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 68.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.25,
+    "calcium": 8.0,
+    "iron": 1.3,
+    "zinc": 1.12,
+    "selenium": 10.98,
+    "potassium": 205.0
   },
   {
     "name": "鸡爪",
@@ -1019,7 +1639,17 @@
     "sodium": 169.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 37.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.32,
+    "calcium": 36.0,
+    "iron": 1.4,
+    "zinc": 0.9,
+    "selenium": 9.95,
+    "potassium": 108.0
   },
   {
     "name": "鸭肉",
@@ -1034,7 +1664,17 @@
     "sodium": 60.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.07,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.98,
+    "calcium": 6.0,
+    "iron": 4.1,
+    "zinc": 1.17,
+    "selenium": 12.62,
+    "potassium": 126.0
   },
   {
     "name": "羊肉",
@@ -1049,7 +1689,17 @@
     "sodium": 80.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 22.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.14,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.26,
+    "calcium": 6.0,
+    "iron": 2.3,
+    "zinc": 3.22,
+    "selenium": 32.2,
+    "potassium": 232.0
   },
   {
     "name": "猪肝",
@@ -1062,7 +1712,17 @@
     "sodium": 68.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 4972.0,
+    "vitamin_b1": 0.21,
+    "vitamin_b2": 2.08,
+    "vitamin_c": 20.0,
+    "vitamin_e": 0.86,
+    "calcium": 6.0,
+    "iron": 22.6,
+    "zinc": 5.78,
+    "selenium": 19.21,
+    "potassium": 235.0
   },
   {
     "name": "猪蹄",
@@ -1075,7 +1735,17 @@
     "sodium": 101.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.1,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.01,
+    "calcium": 33.0,
+    "iron": 1.1,
+    "zinc": 1.14,
+    "selenium": 5.85,
+    "potassium": 54.0
   },
   {
     "name": "排骨",
@@ -1090,7 +1760,17 @@
     "sodium": 62.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.3,
+    "vitamin_b2": 0.16,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.11,
+    "calcium": 14.0,
+    "iron": 1.4,
+    "zinc": 3.36,
+    "selenium": 11.05,
+    "potassium": 230.0
   },
   {
     "name": "火腿肠",
@@ -1107,7 +1787,17 @@
     "allergen_codes": [
       "gluten"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.26,
+    "vitamin_b2": 0.43,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.71,
+    "calcium": 9.0,
+    "iron": 4.5,
+    "zinc": 3.22,
+    "selenium": 9.2,
+    "potassium": 217.0
   },
   {
     "name": "牛腩",
@@ -1122,7 +1812,17 @@
     "sodium": 66.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 7.0,
+    "vitamin_b1": 0.06,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.37,
+    "calcium": 19.0,
+    "iron": 2.7,
+    "zinc": 4.05,
+    "selenium": 2.35,
+    "potassium": 217.0
   },
   {
     "name": "鸭蛋",
@@ -1137,7 +1837,17 @@
     "allergen_codes": [
       "egg"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 261.0,
+    "vitamin_b1": 0.17,
+    "vitamin_b2": 0.35,
+    "vitamin_c": 0.0,
+    "vitamin_e": 4.98,
+    "calcium": 62.0,
+    "iron": 2.9,
+    "zinc": 1.67,
+    "selenium": 15.68,
+    "potassium": 135.0
   },
   {
     "name": "鹌鹑蛋",
@@ -1152,7 +1862,17 @@
     "allergen_codes": [
       "egg"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 337.0,
+    "vitamin_b1": 0.11,
+    "vitamin_b2": 0.49,
+    "vitamin_c": 0.0,
+    "vitamin_e": 3.08,
+    "calcium": 47.0,
+    "iron": 3.2,
+    "zinc": 0.61,
+    "selenium": 25.48,
+    "potassium": 138.0
   },
   {
     "name": "培根",
@@ -1167,7 +1887,17 @@
     "sodium": 51.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.9,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.11,
+    "calcium": 2.0,
+    "iron": 2.4,
+    "zinc": 2.26,
+    "selenium": 5.5,
+    "potassium": 294.0
   },
   {
     "name": "鲫鱼",
@@ -1182,7 +1912,17 @@
     "allergen_codes": [
       "fish"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 17.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.09,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.68,
+    "calcium": 79.0,
+    "iron": 1.3,
+    "zinc": 1.94,
+    "selenium": 14.31,
+    "potassium": 290.0
   },
   {
     "name": "鲤鱼",
@@ -1197,7 +1937,17 @@
     "allergen_codes": [
       "fish"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 25.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.09,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.27,
+    "calcium": 50.0,
+    "iron": 1.0,
+    "zinc": 2.08,
+    "selenium": 15.38,
+    "potassium": 334.0
   },
   {
     "name": "鲈鱼",
@@ -1212,7 +1962,17 @@
     "allergen_codes": [
       "fish"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 19.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.17,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.75,
+    "calcium": 138.0,
+    "iron": 2.0,
+    "zinc": 2.83,
+    "selenium": 33.06,
+    "potassium": 205.0
   },
   {
     "name": "带鱼",
@@ -1227,7 +1987,17 @@
     "allergen_codes": [
       "fish"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 29.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.06,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.82,
+    "calcium": 28.0,
+    "iron": 1.2,
+    "zinc": 0.7,
+    "selenium": 36.57,
+    "potassium": 280.0
   },
   {
     "name": "三文鱼",
@@ -1244,7 +2014,17 @@
     "allergen_codes": [
       "fish"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 12.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.07,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.87,
+    "calcium": 63.0,
+    "iron": 1.0,
+    "zinc": 1.07,
+    "selenium": 26.5,
+    "potassium": 295.0
   },
   {
     "name": "鳕鱼",
@@ -1261,7 +2041,17 @@
     "allergen_codes": [
       "fish"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 14.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 42.0,
+    "iron": 0.5,
+    "zinc": 0.86,
+    "selenium": 24.8,
+    "potassium": 321.0
   },
   {
     "name": "大黄花鱼",
@@ -1276,7 +2066,17 @@
     "allergen_codes": [
       "fish"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 10.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.1,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.13,
+    "calcium": 53.0,
+    "iron": 0.7,
+    "zinc": 0.58,
+    "selenium": 42.57,
+    "potassium": 260.0
   },
   {
     "name": "鱿鱼",
@@ -1291,7 +2091,17 @@
     "allergen_codes": [
       "mollusk"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 35.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.06,
+    "vitamin_c": 1.68,
+    "vitamin_e": 1.68,
+    "calcium": 44.0,
+    "iron": 0.9,
+    "zinc": 2.38,
+    "selenium": 38.18,
+    "potassium": 290.0
   },
   {
     "name": "扇贝",
@@ -1308,7 +2118,17 @@
     "allergen_codes": [
       "mollusk"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.1,
+    "vitamin_c": 11.85,
+    "vitamin_e": 3.79,
+    "calcium": 142.0,
+    "iron": 7.2,
+    "zinc": 11.69,
+    "selenium": 20.22,
+    "potassium": 122.0
   },
   {
     "name": "蛤蜊",
@@ -1323,7 +2143,17 @@
     "allergen_codes": [
       "mollusk"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 19.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.1,
+    "vitamin_c": 0.86,
+    "vitamin_e": 0.43,
+    "calcium": 138.0,
+    "iron": 2.9,
+    "zinc": 1.35,
+    "selenium": 24.64,
+    "potassium": 109.0
   },
   {
     "name": "河蟹",
@@ -1340,7 +2170,17 @@
     "allergen_codes": [
       "crustacean"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 389.0,
+    "vitamin_b1": 0.06,
+    "vitamin_b2": 0.28,
+    "vitamin_c": 0.0,
+    "vitamin_e": 6.09,
+    "calcium": 126.0,
+    "iron": 2.9,
+    "zinc": 3.68,
+    "selenium": 56.72,
+    "potassium": 181.0
   },
   {
     "name": "海参",
@@ -1353,7 +2193,17 @@
     "sodium": 4967.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 39.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.13,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 0.0,
+    "iron": 9.0,
+    "zinc": 2.24,
+    "selenium": 150.0,
+    "potassium": 356.0
   },
   {
     "name": "虾米",
@@ -1368,7 +2218,17 @@
     "allergen_codes": [
       "crustacean"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 21.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.12,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.46,
+    "calcium": 555.0,
+    "iron": 11.0,
+    "zinc": 3.82,
+    "selenium": 75.4,
+    "potassium": 550.0
   },
   {
     "name": "虾皮",
@@ -1383,7 +2243,17 @@
     "allergen_codes": [
       "crustacean"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 19.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.14,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.92,
+    "calcium": 991.0,
+    "iron": 6.7,
+    "zinc": 1.93,
+    "selenium": 74.43,
+    "potassium": 617.0
   },
   {
     "name": "生菜",
@@ -1398,7 +2268,17 @@
     "sodium": 32.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 298.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.06,
+    "vitamin_c": 13.0,
+    "vitamin_e": 1.02,
+    "calcium": 34.0,
+    "iron": 0.9,
+    "zinc": 0.27,
+    "selenium": 1.15,
+    "potassium": 170.0
   },
   {
     "name": "油麦菜",
@@ -1411,7 +2291,17 @@
     "sodium": 80.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 60.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.1,
+    "vitamin_c": 20.0,
+    "vitamin_e": 0.0,
+    "calcium": 70.0,
+    "iron": 1.2,
+    "zinc": 0.43,
+    "selenium": 1.55,
+    "potassium": 100.0
   },
   {
     "name": "空心菜",
@@ -1424,7 +2314,17 @@
     "sodium": 94.3,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 253.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.08,
+    "vitamin_c": 25.0,
+    "vitamin_e": 1.09,
+    "calcium": 99.0,
+    "iron": 2.3,
+    "zinc": 0.39,
+    "selenium": 1.2,
+    "potassium": 243.0
   },
   {
     "name": "油菜",
@@ -1437,7 +2337,17 @@
     "sodium": 55.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 103.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 36.0,
+    "vitamin_e": 0.88,
+    "calcium": 108.0,
+    "iron": 1.2,
+    "zinc": 0.33,
+    "selenium": 0.79,
+    "potassium": 210.0
   },
   {
     "name": "芹菜",
@@ -1452,7 +2362,17 @@
     "sodium": 159.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 57.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.06,
+    "vitamin_c": 8.0,
+    "vitamin_e": 1.32,
+    "calcium": 80.0,
+    "iron": 1.2,
+    "zinc": 0.24,
+    "selenium": 0.57,
+    "potassium": 206.0
   },
   {
     "name": "香菜",
@@ -1465,7 +2385,17 @@
     "sodium": 48.5,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 193.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.14,
+    "vitamin_c": 48.0,
+    "vitamin_e": 0.8,
+    "calcium": 101.0,
+    "iron": 2.9,
+    "zinc": 0.45,
+    "selenium": 0.53,
+    "potassium": 272.0
   },
   {
     "name": "茼蒿",
@@ -1478,7 +2408,17 @@
     "sodium": 161.3,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 252.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.09,
+    "vitamin_c": 18.0,
+    "vitamin_e": 0.92,
+    "calcium": 73.0,
+    "iron": 2.5,
+    "zinc": 0.35,
+    "selenium": 0.6,
+    "potassium": 220.0
   },
   {
     "name": "莴笋",
@@ -1493,7 +2433,17 @@
     "sodium": 36.5,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 25.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 4.0,
+    "vitamin_e": 0.19,
+    "calcium": 23.0,
+    "iron": 0.9,
+    "zinc": 0.33,
+    "selenium": 0.54,
+    "potassium": 212.0
   },
   {
     "name": "芦笋",
@@ -1506,7 +2456,17 @@
     "sodium": 3.1,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 17.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 45.0,
+    "vitamin_e": 0.0,
+    "calcium": 10.0,
+    "iron": 1.4,
+    "zinc": 0.41,
+    "selenium": 0.21,
+    "potassium": 213.0
   },
   {
     "name": "菜花",
@@ -1519,7 +2479,17 @@
     "sodium": 31.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.08,
+    "vitamin_c": 61.0,
+    "vitamin_e": 0.43,
+    "calcium": 23.0,
+    "iron": 1.1,
+    "zinc": 0.38,
+    "selenium": 0.73,
+    "potassium": 200.0
   },
   {
     "name": "卷心菜",
@@ -1532,7 +2502,17 @@
     "sodium": 27.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 12.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 40.0,
+    "vitamin_e": 0.5,
+    "calcium": 49.0,
+    "iron": 0.6,
+    "zinc": 0.25,
+    "selenium": 0.96,
+    "potassium": 124.0
   },
   {
     "name": "冬瓜",
@@ -1545,7 +2525,17 @@
     "sodium": 1.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 13.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.01,
+    "vitamin_c": 18.0,
+    "vitamin_e": 0.08,
+    "calcium": 19.0,
+    "iron": 0.2,
+    "zinc": 0.07,
+    "selenium": 0.22,
+    "potassium": 78.0
   },
   {
     "name": "南瓜",
@@ -1558,7 +2548,17 @@
     "sodium": 1.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 17.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.08,
+    "vitamin_c": 17.0,
+    "vitamin_e": 0.0,
+    "calcium": 12.0,
+    "iron": 0.4,
+    "zinc": 0.26,
+    "selenium": 0.37,
+    "potassium": 182.0
   },
   {
     "name": "苦瓜",
@@ -1571,7 +2571,17 @@
     "sodium": 2.5,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 17.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 56.0,
+    "vitamin_e": 0.85,
+    "calcium": 14.0,
+    "iron": 0.7,
+    "zinc": 0.36,
+    "selenium": 0.36,
+    "potassium": 256.0
   },
   {
     "name": "西葫芦",
@@ -1584,7 +2594,17 @@
     "sodium": 5.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 6.0,
+    "vitamin_e": 0.34,
+    "calcium": 15.0,
+    "iron": 0.3,
+    "zinc": 0.12,
+    "selenium": 0.28,
+    "potassium": 92.0
   },
   {
     "name": "丝瓜",
@@ -1597,7 +2617,17 @@
     "sodium": 2.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 15.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 5.0,
+    "vitamin_e": 0.22,
+    "calcium": 14.0,
+    "iron": 0.4,
+    "zinc": 0.21,
+    "selenium": 0.86,
+    "potassium": 115.0
   },
   {
     "name": "豆角",
@@ -1610,7 +2640,17 @@
     "sodium": 3.4,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 33.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.07,
+    "vitamin_c": 18.0,
+    "vitamin_e": 2.24,
+    "calcium": 29.0,
+    "iron": 1.5,
+    "zinc": 0.54,
+    "selenium": 2.16,
+    "potassium": 207.0
   },
   {
     "name": "四季豆",
@@ -1625,7 +2665,17 @@
     "sodium": 8.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 35.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.07,
+    "vitamin_c": 6.0,
+    "vitamin_e": 1.24,
+    "calcium": 42.0,
+    "iron": 1.5,
+    "zinc": 0.23,
+    "selenium": 0.43,
+    "potassium": 123.0
   },
   {
     "name": "豌豆",
@@ -1638,7 +2688,17 @@
     "sodium": 1.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 47.0,
+    "vitamin_b1": 0.29,
+    "vitamin_b2": 0.0,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.97,
+    "calcium": 195.0,
+    "iron": 5.9,
+    "zinc": 2.29,
+    "selenium": 41.8,
+    "potassium": 610.0
   },
   {
     "name": "毛豆",
@@ -1653,7 +2713,17 @@
     "sodium": 3.9,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 22.0,
+    "vitamin_b1": 0.15,
+    "vitamin_b2": 0.07,
+    "vitamin_c": 27.0,
+    "vitamin_e": 2.44,
+    "calcium": 135.0,
+    "iron": 3.5,
+    "zinc": 1.73,
+    "selenium": 2.48,
+    "potassium": 478.0
   },
   {
     "name": "荷兰豆",
@@ -1666,7 +2736,17 @@
     "sodium": 8.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 80.0,
+    "vitamin_b1": 0.09,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 16.0,
+    "vitamin_e": 0.3,
+    "calcium": 51.0,
+    "iron": 0.9,
+    "zinc": 0.5,
+    "selenium": 0.42,
+    "potassium": 116.0
   },
   {
     "name": "莲藕",
@@ -1679,7 +2759,17 @@
     "sodium": 44.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 2.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 44.0,
+    "vitamin_e": 0.73,
+    "calcium": 39.0,
+    "iron": 1.4,
+    "zinc": 0.23,
+    "selenium": 0.39,
+    "potassium": 243.0
   },
   {
     "name": "竹笋",
@@ -1692,7 +2782,17 @@
     "sodium": 0.4,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.08,
+    "vitamin_b2": 0.08,
+    "vitamin_c": 5.0,
+    "vitamin_e": 0.05,
+    "calcium": 9.0,
+    "iron": 0.5,
+    "zinc": 0.33,
+    "selenium": 0.04,
+    "potassium": 389.0
   },
   {
     "name": "白萝卜",
@@ -1707,7 +2807,17 @@
     "sodium": 61.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 21.0,
+    "vitamin_e": 0.92,
+    "calcium": 36.0,
+    "iron": 0.5,
+    "zinc": 0.3,
+    "selenium": 0.61,
+    "potassium": 173.0
   },
   {
     "name": "秋葵",
@@ -1720,7 +2830,17 @@
     "sodium": 3.9,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 52.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.09,
+    "vitamin_c": 4.0,
+    "vitamin_e": 1.03,
+    "calcium": 45.0,
+    "iron": 0.1,
+    "zinc": 0.23,
+    "selenium": 0.51,
+    "potassium": 95.0
   },
   {
     "name": "蒜薹",
@@ -1735,7 +2855,17 @@
     "sodium": 5.1,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 47.0,
+    "vitamin_b1": 0.11,
+    "vitamin_b2": 0.08,
+    "vitamin_c": 35.0,
+    "vitamin_e": 0.81,
+    "calcium": 29.0,
+    "iron": 1.4,
+    "zinc": 0.46,
+    "selenium": 1.24,
+    "potassium": 226.0
   },
   {
     "name": "苹果",
@@ -1748,7 +2878,17 @@
     "sodium": 1.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.06,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 4.0,
+    "vitamin_e": 2.12,
+    "calcium": 4.0,
+    "iron": 0.3,
+    "zinc": 0.19,
+    "selenium": 0.12,
+    "potassium": 119.0
   },
   {
     "name": "香蕉",
@@ -1761,7 +2901,17 @@
     "sodium": 0.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 10.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 8.0,
+    "vitamin_e": 0.24,
+    "calcium": 7.0,
+    "iron": 0.4,
+    "zinc": 0.18,
+    "selenium": 0.87,
+    "potassium": 256.0
   },
   {
     "name": "橙",
@@ -1774,7 +2924,17 @@
     "sodium": 1.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 27.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 33.0,
+    "vitamin_e": 0.56,
+    "calcium": 20.0,
+    "iron": 0.4,
+    "zinc": 0.14,
+    "selenium": 0.31,
+    "potassium": 159.0
   },
   {
     "name": "橘",
@@ -1789,7 +2949,17 @@
     "sodium": 0.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 82.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 35.0,
+    "vitamin_e": 1.22,
+    "calcium": 24.0,
+    "iron": 0.2,
+    "zinc": 0.13,
+    "selenium": 0.7,
+    "potassium": 128.0
   },
   {
     "name": "葡萄",
@@ -1802,7 +2972,17 @@
     "sodium": 1.3,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 8.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 25.0,
+    "vitamin_e": 0.7,
+    "calcium": 5.0,
+    "iron": 0.4,
+    "zinc": 0.18,
+    "selenium": 0.2,
+    "potassium": 104.0
   },
   {
     "name": "西瓜",
@@ -1815,7 +2995,17 @@
     "sodium": 3.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 75.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 6.0,
+    "vitamin_e": 0.1,
+    "calcium": 8.0,
+    "iron": 0.3,
+    "zinc": 0.1,
+    "selenium": 0.17,
+    "potassium": 87.0
   },
   {
     "name": "梨",
@@ -1828,7 +3018,17 @@
     "sodium": 3.9,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 1.0,
+    "vitamin_e": 0.0,
+    "calcium": 11.0,
+    "iron": 0.0,
+    "zinc": 0.0,
+    "selenium": 0.7,
+    "potassium": 97.0
   },
   {
     "name": "桃",
@@ -1841,7 +3041,17 @@
     "sodium": 5.7,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 7.0,
+    "vitamin_e": 1.54,
+    "calcium": 6.0,
+    "iron": 0.8,
+    "zinc": 0.34,
+    "selenium": 0.24,
+    "potassium": 166.0
   },
   {
     "name": "草莓",
@@ -1854,7 +3064,17 @@
     "sodium": 4.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 47.0,
+    "vitamin_e": 0.71,
+    "calcium": 18.0,
+    "iron": 1.8,
+    "zinc": 0.14,
+    "selenium": 0.7,
+    "potassium": 131.0
   },
   {
     "name": "猕猴桃",
@@ -1867,7 +3087,17 @@
     "sodium": 10.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 22.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 62.0,
+    "vitamin_e": 2.43,
+    "calcium": 27.0,
+    "iron": 1.2,
+    "zinc": 0.57,
+    "selenium": 0.28,
+    "potassium": 144.0
   },
   {
     "name": "芒果",
@@ -1880,7 +3110,17 @@
     "sodium": 2.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 1342.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 23.0,
+    "vitamin_e": 1.21,
+    "calcium": 0.0,
+    "iron": 0.2,
+    "zinc": 0.09,
+    "selenium": 1.44,
+    "potassium": 138.0
   },
   {
     "name": "菠萝",
@@ -1893,7 +3133,17 @@
     "sodium": 0.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 33.0,
+    "vitamin_b1": 0.04,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 18.0,
+    "vitamin_e": 0.0,
+    "calcium": 12.0,
+    "iron": 0.6,
+    "zinc": 0.14,
+    "selenium": 0.24,
+    "potassium": 113.0
   },
   {
     "name": "柠檬",
@@ -1906,7 +3156,17 @@
     "sodium": 1.1,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 22.0,
+    "vitamin_e": 1.14,
+    "calcium": 101.0,
+    "iron": 0.8,
+    "zinc": 0.65,
+    "selenium": 0.5,
+    "potassium": 209.0
   },
   {
     "name": "樱桃",
@@ -1919,7 +3179,17 @@
     "sodium": 8.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 35.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 10.0,
+    "vitamin_e": 2.22,
+    "calcium": 11.0,
+    "iron": 0.4,
+    "zinc": 0.23,
+    "selenium": 0.21,
+    "potassium": 232.0
   },
   {
     "name": "荔枝",
@@ -1934,7 +3204,17 @@
     "sodium": 1.7,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 2.0,
+    "vitamin_b1": 0.1,
+    "vitamin_b2": 0.04,
+    "vitamin_c": 41.0,
+    "vitamin_e": 0.0,
+    "calcium": 2.0,
+    "iron": 0.4,
+    "zinc": 0.17,
+    "selenium": 0.14,
+    "potassium": 151.0
   },
   {
     "name": "桂圆",
@@ -1949,7 +3229,17 @@
     "sodium": 3.9,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.14,
+    "vitamin_c": 43.0,
+    "vitamin_e": 0.0,
+    "calcium": 6.0,
+    "iron": 0.2,
+    "zinc": 0.4,
+    "selenium": 0.83,
+    "potassium": 248.0
   },
   {
     "name": "柿",
@@ -1962,7 +3252,17 @@
     "sodium": 0.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 20.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 30.0,
+    "vitamin_e": 1.12,
+    "calcium": 9.0,
+    "iron": 0.2,
+    "zinc": 0.08,
+    "selenium": 0.24,
+    "potassium": 151.0
   },
   {
     "name": "黄豆",
@@ -1979,7 +3279,17 @@
     "allergen_codes": [
       "soy"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 37.0,
+    "vitamin_b1": 0.41,
+    "vitamin_b2": 0.2,
+    "vitamin_c": 0.0,
+    "vitamin_e": 18.9,
+    "calcium": 191.0,
+    "iron": 8.2,
+    "zinc": 3.34,
+    "selenium": 6.16,
+    "potassium": 1503.0
   },
   {
     "name": "绿豆",
@@ -1992,7 +3302,17 @@
     "sodium": 3.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 22.0,
+    "vitamin_b1": 0.25,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 0.0,
+    "vitamin_e": 10.95,
+    "calcium": 81.0,
+    "iron": 6.5,
+    "zinc": 2.18,
+    "selenium": 4.28,
+    "potassium": 787.0
   },
   {
     "name": "赤小豆",
@@ -2007,7 +3327,17 @@
     "sodium": 2.2,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 13.0,
+    "vitamin_b1": 0.16,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 0.0,
+    "vitamin_e": 14.36,
+    "calcium": 74.0,
+    "iron": 7.4,
+    "zinc": 2.2,
+    "selenium": 3.8,
+    "potassium": 860.0
   },
   {
     "name": "黑豆",
@@ -2020,7 +3350,17 @@
     "sodium": 3.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.2,
+    "vitamin_b2": 0.33,
+    "vitamin_c": 0.0,
+    "vitamin_e": 17.36,
+    "calcium": 224.0,
+    "iron": 7.0,
+    "zinc": 4.18,
+    "selenium": 6.79,
+    "potassium": 1377.0
   },
   {
     "name": "豆浆",
@@ -2035,7 +3375,17 @@
     "allergen_codes": [
       "soy"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 15.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.8,
+    "calcium": 10.0,
+    "iron": 0.5,
+    "zinc": 0.24,
+    "selenium": 0.14,
+    "potassium": 48.0
   },
   {
     "name": "豆腐干",
@@ -2050,7 +3400,17 @@
     "allergen_codes": [
       "soy"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.07,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 308.0,
+    "iron": 4.9,
+    "zinc": 1.76,
+    "selenium": 0.02,
+    "potassium": 140.0
   },
   {
     "name": "腐竹",
@@ -2065,7 +3425,17 @@
     "allergen_codes": [
       "soy"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.13,
+    "vitamin_b2": 0.07,
+    "vitamin_c": 0.0,
+    "vitamin_e": 27.84,
+    "calcium": 77.0,
+    "iron": 16.5,
+    "zinc": 3.69,
+    "selenium": 6.65,
+    "potassium": 553.0
   },
   {
     "name": "豆腐皮",
@@ -2080,7 +3450,17 @@
     "allergen_codes": [
       "soy"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.31,
+    "vitamin_b2": 0.11,
+    "vitamin_c": 0.0,
+    "vitamin_e": 20.63,
+    "calcium": 116.0,
+    "iron": 30.8,
+    "zinc": 3.81,
+    "selenium": 2.26,
+    "potassium": 536.0
   },
   {
     "name": "蚕豆",
@@ -2095,7 +3475,17 @@
     "allergen_codes": [
       "soy"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 52.0,
+    "vitamin_b1": 0.37,
+    "vitamin_b2": 0.1,
+    "vitamin_c": 16.0,
+    "vitamin_e": 0.83,
+    "calcium": 16.0,
+    "iron": 3.5,
+    "zinc": 1.37,
+    "selenium": 2.02,
+    "potassium": 391.0
   },
   {
     "name": "酸奶",
@@ -2110,7 +3500,17 @@
     "allergen_codes": [
       "milk"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 26.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.15,
+    "vitamin_c": 1.0,
+    "vitamin_e": 0.12,
+    "calcium": 118.0,
+    "iron": 0.4,
+    "zinc": 0.53,
+    "selenium": 1.71,
+    "potassium": 150.0
   },
   {
     "name": "奶酪",
@@ -2125,7 +3525,17 @@
     "allergen_codes": [
       "milk"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 152.0,
+    "vitamin_b1": 0.06,
+    "vitamin_b2": 0.91,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.6,
+    "calcium": 799.0,
+    "iron": 2.4,
+    "zinc": 6.97,
+    "selenium": 1.5,
+    "potassium": 75.0
   },
   {
     "name": "黄油",
@@ -2140,7 +3550,17 @@
     "allergen_codes": [
       "milk"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 0.0,
+    "vitamin_e": 0.0,
+    "calcium": 35.0,
+    "iron": 0.8,
+    "zinc": 0.11,
+    "selenium": 1.6,
+    "potassium": 39.0
   },
   {
     "name": "奶油",
@@ -2155,7 +3575,17 @@
     "allergen_codes": [
       "milk"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 1042.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 0.0,
+    "vitamin_e": 66.01,
+    "calcium": 1.0,
+    "iron": 0.7,
+    "zinc": 0.12,
+    "selenium": 1.8,
+    "potassium": 2.0
   },
   {
     "name": "平菇",
@@ -2170,7 +3600,17 @@
     "sodium": 3.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 2.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.16,
+    "vitamin_c": 4.0,
+    "vitamin_e": 0.79,
+    "calcium": 5.0,
+    "iron": 1.0,
+    "zinc": 0.61,
+    "selenium": 1.07,
+    "potassium": 258.0
   },
   {
     "name": "银耳",
@@ -2183,7 +3623,17 @@
     "sodium": 82.1,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 8.0,
+    "vitamin_b1": 0.05,
+    "vitamin_b2": 0.25,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.26,
+    "calcium": 36.0,
+    "iron": 4.1,
+    "zinc": 3.03,
+    "selenium": 2.59,
+    "potassium": 1588.0
   },
   {
     "name": "核桃",
@@ -2200,7 +3650,17 @@
     "allergen_codes": [
       "treenut"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.15,
+    "vitamin_b2": 0.14,
+    "vitamin_c": 1.0,
+    "vitamin_e": 43.21,
+    "calcium": 56.0,
+    "iron": 2.7,
+    "zinc": 2.17,
+    "selenium": 4.62,
+    "potassium": 385.0
   },
   {
     "name": "松子",
@@ -2217,7 +3677,17 @@
     "allergen_codes": [
       "treenut"
     ],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 7.0,
+    "vitamin_b1": 0.41,
+    "vitamin_b2": 0.09,
+    "vitamin_c": 0.0,
+    "vitamin_e": 34.74,
+    "calcium": 3.0,
+    "iron": 5.9,
+    "zinc": 9.02,
+    "selenium": 0.63,
+    "potassium": 184.0
   },
   {
     "name": "葵花子",
@@ -2232,7 +3702,17 @@
     "sodium": 5.5,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.36,
+    "vitamin_b2": 0.2,
+    "vitamin_c": 0.0,
+    "vitamin_e": 34.53,
+    "calcium": 72.0,
+    "iron": 5.7,
+    "zinc": 6.03,
+    "selenium": 1.21,
+    "potassium": 562.0
   },
   {
     "name": "咖喱块",
@@ -2251,7 +3731,17 @@
       "gluten",
       "milk"
     ],
-    "source": "市售咖喱块营养成分参考值"
+    "source": "市售咖喱块营养成分参考值",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "可乐",
@@ -2267,7 +3757,17 @@
     "sodium": 4.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "市售可乐营养成分表（每 100ml）"
+    "source": "市售可乐营养成分表（每 100ml）",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "番茄酱",
@@ -2282,7 +3782,17 @@
     "sodium": 37.1,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.01,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 0.0,
+    "vitamin_e": 4.45,
+    "calcium": 28.0,
+    "iron": 1.1,
+    "zinc": 0.7,
+    "selenium": 0.4,
+    "potassium": 989.0
   },
   {
     "name": "腐乳",
@@ -2297,7 +3807,17 @@
     "sodium": 3019.3,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 15.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.21,
+    "vitamin_c": 0.0,
+    "vitamin_e": 7.24,
+    "calcium": 87.0,
+    "iron": 11.5,
+    "zinc": 1.67,
+    "selenium": 6.73,
+    "potassium": 81.0
   },
   {
     "name": "花椒",
@@ -2310,7 +3830,17 @@
     "sodium": 47.4,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 23.0,
+    "vitamin_b1": 0.12,
+    "vitamin_b2": 0.43,
+    "vitamin_c": 0.0,
+    "vitamin_e": 2.47,
+    "calcium": 639.0,
+    "iron": 8.4,
+    "zinc": 1.9,
+    "selenium": 1.96,
+    "potassium": 204.0
   },
   {
     "name": "八角",
@@ -2323,7 +3853,17 @@
     "sodium": 14.7,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 7.0,
+    "vitamin_b1": 0.12,
+    "vitamin_b2": 0.28,
+    "vitamin_c": 0.0,
+    "vitamin_e": 1.11,
+    "calcium": 41.0,
+    "iron": 6.3,
+    "zinc": 0.62,
+    "selenium": 3.08,
+    "potassium": 202.0
   },
   {
     "name": "蜂蜜",
@@ -2336,7 +3876,17 @@
     "sodium": 0.3,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.05,
+    "vitamin_c": 3.0,
+    "vitamin_e": 0.0,
+    "calcium": 4.0,
+    "iron": 1.0,
+    "zinc": 0.37,
+    "selenium": 0.15,
+    "potassium": 28.0
   },
   {
     "name": "辣椒油",
@@ -2349,7 +3899,17 @@
     "sodium": 0.0,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 0.0,
+    "vitamin_b1": 0.0,
+    "vitamin_b2": 0.0,
+    "vitamin_c": 0.0,
+    "vitamin_e": 87.24,
+    "calcium": 0.0,
+    "iron": 0.0,
+    "zinc": 0.0,
+    "selenium": 0.0,
+    "potassium": 0.0
   },
   {
     "name": "榨菜",
@@ -2362,230 +3922,765 @@
     "sodium": 4252.6,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "中国食物成分表 标准版 第6版"
+    "source": "中国食物成分表 标准版 第6版",
+    "vitamin_a": 83.0,
+    "vitamin_b1": 0.03,
+    "vitamin_b2": 0.06,
+    "vitamin_c": 2.0,
+    "vitamin_e": 0.0,
+    "calcium": 155.0,
+    "iron": 3.9,
+    "zinc": 0.63,
+    "selenium": 1.93,
+    "potassium": 363.0
   },
   {
     "name": "甘蔗",
-    "aliases": ["竹蔗", "青皮甘蔗", "黑皮甘蔗", "红皮甘蔗"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "竹蔗",
+      "青皮甘蔗",
+      "黑皮甘蔗",
+      "红皮甘蔗"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；去皮鲜蔗段投料重，不代表摄入量；煮水糖分溶出未知，蔗渣不食用"
+    "source": "营养待核验；去皮鲜蔗段投料重，不代表摄入量；煮水糖分溶出未知，蔗渣不食用",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "茨菇",
-    "aliases": ["慈姑", "慈菇", "茨菰", "白慈姑"],
-    "kcal": 98.2, "protein": 4.6, "fat": 0.2, "carbs": 19.9, "fiber": null, "sodium": 39.1,
+    "aliases": [
+      "慈姑",
+      "慈菇",
+      "茨菰",
+      "白慈姑"
+    ],
+    "kcal": 98.2,
+    "protein": 4.6,
+    "fat": 0.2,
+    "carbs": 19.9,
+    "fiber": null,
+    "sodium": 39.1,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养所公开查询 https://nlc.chinanutri.cn/fq/foodinfo/513.html；鲜去皮净重，纤维缺；非商用引用"
+    "source": "营养所公开查询 https://nlc.chinanutri.cn/fq/foodinfo/513.html；鲜去皮净重，纤维缺；非商用引用",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "荸荠",
-    "aliases": ["马蹄", "地栗", "荸薺"],
-    "kcal": 61.9, "protein": 1.2, "fat": 0.2, "carbs": 14.2, "fiber": null, "sodium": 15.7,
+    "aliases": [
+      "马蹄",
+      "地栗",
+      "荸薺"
+    ],
+    "kcal": 61.9,
+    "protein": 1.2,
+    "fat": 0.2,
+    "carbs": 14.2,
+    "fiber": null,
+    "sodium": 15.7,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养所公开查询 https://nlc.chinanutri.cn/fq/foodinfo/520.html；鲜去皮净重，纤维缺；非商用引用"
+    "source": "营养所公开查询 https://nlc.chinanutri.cn/fq/foodinfo/520.html；鲜去皮净重，纤维缺；非商用引用",
+    "vitamin_a": 3.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.02,
+    "vitamin_c": 7.0,
+    "vitamin_e": 0.65,
+    "calcium": 4.0,
+    "iron": 0.6,
+    "zinc": 0.34,
+    "selenium": 0.7,
+    "potassium": 306.0
   },
   {
     "name": "茭白",
-    "aliases": ["高笋", "菰笋", "茭笋"],
-    "kcal": 26.5, "protein": 1.2, "fat": 0.2, "carbs": 5.9, "fiber": null, "sodium": 5.8,
+    "aliases": [
+      "高笋",
+      "菰笋",
+      "茭笋"
+    ],
+    "kcal": 26.5,
+    "protein": 1.2,
+    "fat": 0.2,
+    "carbs": 5.9,
+    "fiber": null,
+    "sodium": 5.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养所公开查询 https://nlc.chinanutri.cn/fq/foodinfo/519.html；鲜去壳去老根净重，纤维缺；非商用引用"
+    "source": "营养所公开查询 https://nlc.chinanutri.cn/fq/foodinfo/519.html；鲜去壳去老根净重，纤维缺；非商用引用",
+    "vitamin_a": 5.0,
+    "vitamin_b1": 0.02,
+    "vitamin_b2": 0.03,
+    "vitamin_c": 5.0,
+    "vitamin_e": 0.99,
+    "calcium": 4.0,
+    "iron": 0.4,
+    "zinc": 0.33,
+    "selenium": 0.45,
+    "potassium": 209.0
   },
   {
     "name": "菱角",
-    "aliases": ["鲜菱角", "菱角仁"],
-    "kcal": 102.5, "protein": 4.5, "fat": 0.1, "carbs": 21.4, "fiber": null, "sodium": 5.8,
+    "aliases": [
+      "鲜菱角",
+      "菱角仁"
+    ],
+    "kcal": 102.5,
+    "protein": 4.5,
+    "fat": 0.1,
+    "carbs": 21.4,
+    "fiber": null,
+    "sodium": 5.8,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养所公开查询 https://nlc.chinanutri.cn/fq/foodinfo/515.html；老鲜去壳仁净重，纤维缺；非商用引用"
+    "source": "营养所公开查询 https://nlc.chinanutri.cn/fq/foodinfo/515.html；老鲜去壳仁净重，纤维缺；非商用引用",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "沙葛",
-    "aliases": ["豆薯", "凉薯", "沙角"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "豆薯",
+      "凉薯",
+      "沙角"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；只用去皮块根净重，不食用种子、豆荚及茎叶"
+    "source": "营养待核验；只用去皮块根净重，不食用种子、豆荚及茎叶",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "粉葛",
-    "aliases": ["鲜葛根", "粉葛根", "葛根(鲜)", "葛根（鲜）"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "鲜葛根",
+      "粉葛根",
+      "葛根(鲜)",
+      "葛根（鲜）"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；食用粉葛鲜根去皮净重，非葛根粉或药用干片"
+    "source": "营养待核验；食用粉葛鲜根去皮净重，非葛根粉或药用干片",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "佛手瓜",
-    "aliases": ["合掌瓜", "洋丝瓜"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "合掌瓜",
+      "洋丝瓜"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜佛手瓜去皮去籽净重"
+    "source": "营养待核验；鲜佛手瓜去皮去籽净重",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "藕带",
-    "aliases": ["藕尖", "莲藕带"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "藕尖",
+      "莲藕带"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜藕带净重，非泡藕带或成熟莲藕"
+    "source": "营养待核验；鲜藕带净重，非泡藕带或成熟莲藕",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "芥蓝",
-    "aliases": ["芥兰", "芥藍", "芥蘭"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "芥兰",
+      "芥藍",
+      "芥蘭"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜芥蓝去老梗净重"
+    "source": "营养待核验；鲜芥蓝去老梗净重",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "儿菜",
-    "aliases": ["抱子芥", "抱子芥菜"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "抱子芥",
+      "抱子芥菜"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜儿菜去老皮净重，非娃娃菜"
+    "source": "营养待核验；鲜儿菜去老皮净重，非娃娃菜",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "红菜苔",
-    "aliases": ["红菜薹", "紫菜苔", "紫菜薹"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "红菜薹",
+      "紫菜苔",
+      "紫菜薹"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜红菜苔去老梗净重"
+    "source": "营养待核验；鲜红菜苔去老梗净重",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "菜心",
-    "aliases": ["广东菜心", "廣東菜心"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "广东菜心",
+      "廣東菜心"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜广东菜心去老梗净重"
+    "source": "营养待核验；鲜广东菜心去老梗净重",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "鱼腥草",
-    "aliases": ["折耳根", "蕺菜", "魚腥草"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "折耳根",
+      "蕺菜",
+      "魚腥草"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；食用栽培鱼腥草鲜嫩根茎净重，非药用干品"
+    "source": "营养待核验；食用栽培鱼腥草鲜嫩根茎净重，非药用干品",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "木耳菜",
-    "aliases": ["落葵", "潺菜"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "落葵",
+      "潺菜"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜木耳菜嫩茎叶净重，非木耳"
+    "source": "营养待核验；鲜木耳菜嫩茎叶净重，非木耳",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "豌豆苗",
-    "aliases": ["豌豆尖", "豌豆芽苗"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "豌豆尖",
+      "豌豆芽苗"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜豌豆嫩茎叶净重，非绿豆芽或黄豆芽"
+    "source": "营养待核验；鲜豌豆嫩茎叶净重，非绿豆芽或黄豆芽",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "冰菜",
-    "aliases": ["冰草", "冰叶日中花"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "冰草",
+      "冰叶日中花"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；食用栽培冰菜嫩茎叶净重"
+    "source": "营养待核验；食用栽培冰菜嫩茎叶净重",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "鲜百合",
-    "aliases": ["新鲜百合", "百合(鲜)", "百合（鲜）", "兰州鲜百合"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "新鲜百合",
+      "百合(鲜)",
+      "百合（鲜）",
+      "兰州鲜百合"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；食用鲜百合去根去坏瓣净重，非干百合或观赏百合"
+    "source": "营养待核验；食用鲜百合去根去坏瓣净重，非干百合或观赏百合",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "芡实",
-    "aliases": ["干芡实", "芡实(干)", "芡实（干）", "鸡头米（干）"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "干芡实",
+      "芡实(干)",
+      "芡实（干）",
+      "鸡头米（干）"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；去壳干芡实仁，记录泡发前干重，非鲜鸡头米"
+    "source": "营养待核验；去壳干芡实仁，记录泡发前干重，非鲜鸡头米",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "莲子",
-    "aliases": ["干莲子", "莲子(干)", "莲子（干）", "去芯莲子"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "干莲子",
+      "莲子(干)",
+      "莲子（干）",
+      "去芯莲子"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；去壳去芯干莲子，记录泡发前干重，非鲜莲子"
+    "source": "营养待核验；去壳去芯干莲子，记录泡发前干重，非鲜莲子",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "姬松茸",
-    "aliases": ["巴西蘑菇", "干姬松茸", "姬松茸(干)", "姬松茸（干）"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "巴西蘑菇",
+      "干姬松茸",
+      "姬松茸(干)",
+      "姬松茸（干）"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；栽培食用干姬松茸，记录泡发前干重，非松茸"
+    "source": "营养待核验；栽培食用干姬松茸，记录泡发前干重，非松茸",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "茶树菇",
-    "aliases": ["干茶树菇", "茶树菇(干)", "茶树菇（干）"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "干茶树菇",
+      "茶树菇(干)",
+      "茶树菇（干）"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；栽培食用干茶树菇，记录泡发前干重，非鲜茶树菇"
+    "source": "营养待核验；栽培食用干茶树菇，记录泡发前干重，非鲜茶树菇",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "海鲜菇",
-    "aliases": ["玉龙菇"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "玉龙菇"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜栽培食用海鲜菇去根净重，不是海鲜"
+    "source": "营养待核验；鲜栽培食用海鲜菇去根净重，不是海鲜",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "杏鲍菇",
-    "aliases": ["杏鮑菇", "刺芹侧耳"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "杏鮑菇",
+      "刺芹侧耳"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜栽培食用杏鲍菇去根净重"
+    "source": "营养待核验；鲜栽培食用杏鲍菇去根净重",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "芥菜",
-    "aliases": ["叶用芥菜", "大叶芥菜"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "叶用芥菜",
+      "大叶芥菜"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜叶用芥菜净重，非腌芥菜、雪菜或芥菜疙瘩"
+    "source": "营养待核验；鲜叶用芥菜净重，非腌芥菜、雪菜或芥菜疙瘩",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "荠菜",
-    "aliases": ["荠荠菜", "薺菜"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "荠荠菜",
+      "薺菜"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；正规来源食用栽培鲜荠菜净重，不凭外观采食野菜"
+    "source": "营养待核验；正规来源食用栽培鲜荠菜净重，不凭外观采食野菜",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "香椿",
-    "aliases": ["香椿芽", "椿芽"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "香椿芽",
+      "椿芽"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；鲜食用香椿嫩芽净重，非臭椿；焯水后熟制"
+    "source": "营养待核验；鲜食用香椿嫩芽净重，非臭椿；焯水后熟制",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   },
   {
     "name": "紫苏",
-    "aliases": ["紫苏叶", "鲜紫苏叶", "紫蘇"],
-    "kcal": null, "protein": null, "fat": null, "carbs": null, "fiber": null, "sodium": null,
+    "aliases": [
+      "紫苏叶",
+      "鲜紫苏叶",
+      "紫蘇"
+    ],
+    "kcal": null,
+    "protein": null,
+    "fat": null,
+    "carbs": null,
+    "fiber": null,
+    "sodium": null,
     "edible_rate": 1.0,
     "allergen_codes": [],
-    "source": "营养待核验；食用栽培鲜紫苏叶净重，非紫苏籽或干药材"
+    "source": "营养待核验；食用栽培鲜紫苏叶净重，非紫苏籽或干药材",
+    "vitamin_a": null,
+    "vitamin_b1": null,
+    "vitamin_b2": null,
+    "vitamin_c": null,
+    "vitamin_e": null,
+    "calcium": null,
+    "iron": null,
+    "zinc": null,
+    "selenium": null,
+    "potassium": null
   }
 ]

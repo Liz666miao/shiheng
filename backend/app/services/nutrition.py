@@ -11,7 +11,13 @@ from decimal import Decimal, ROUND_HALF_UP
 import math
 from typing import Optional
 
-NUTRIENT_KEYS = ("kcal", "protein", "fat", "carbs", "fiber", "sodium")
+CORE_NUTRIENT_KEYS = ("kcal", "protein", "fat", "carbs", "fiber", "sodium")
+# 维生素/矿物质：数据来自成分表，缺失保持 None，不参与覆盖度判定。
+MICRO_NUTRIENT_KEYS = (
+    "vitamin_a", "vitamin_b1", "vitamin_b2", "vitamin_c", "vitamin_e",
+    "calcium", "iron", "zinc", "selenium", "potassium",
+)
+NUTRIENT_KEYS = CORE_NUTRIENT_KEYS + MICRO_NUTRIENT_KEYS
 MAX_INGREDIENT_GRAMS = 100_000.0  # 单项最多 100kg，避免异常输入污染整餐统计
 
 
@@ -115,10 +121,10 @@ def calc_nutrition(
         ingredients: 食材列表 {name, amount, unit}；可传优先使用的 grams、assumed。
             status="ignored" 明确不查营养库，但质量仍计入覆盖度分母。
         servings: 份数
-        nutrition_db: 食材营养库 {name: {kcal, protein, fat, carbs, fiber, sodium, edible_rate}}
+        nutrition_db: 食材营养库 {name: {kcal, protein, fat, carbs, fiber, sodium, ..., edible_rate}}
 
     Returns:
-        {kcal, protein, fat, carbs, fiber, sodium, coverage, warnings}
+        {kcal, protein, fat, carbs, fiber, sodium, 维生素/矿物质..., coverage, warnings}
         缺失的营养素为 None
     """
     nutrition_db = nutrition_db or {}
@@ -155,7 +161,8 @@ def calc_nutrition(
             warnings.append(f"食材「{name}」未找到营养数据，质量仍计入覆盖度")
             continue
 
-        missing = [key for key in totals if entry.get(key) is None]
+        # 覆盖度只看六项核心营养，避免微量元素缺测把整道菜的覆盖度拉低。
+        missing = [key for key in CORE_NUTRIENT_KEYS if entry.get(key) is None]
         if missing:
             warnings.append(f"食材「{name}」缺失营养数据：{', '.join(missing)}，结果不完整")
         else:
@@ -184,7 +191,7 @@ def calc_nutrition(
 
 def calc_meal_nutrition(entries: list[dict], nutrition_db: dict | None = None) -> dict:
     """汇总一餐/一日的营养。entries: 每项 {ingredients, servings}"""
-    merged = {k: 0.0 for k in ("kcal", "protein", "fat", "carbs", "fiber", "sodium")}
+    merged = {k: 0.0 for k in NUTRIENT_KEYS}
     has_data = {k: False for k in merged}
     coverage_sum = 0.0
     count = 0

@@ -70,6 +70,16 @@
           </view>
         </view>
 
+        <view v-if="microItems.length" class="microSection">
+          <text class="microTitle">维生素 · 矿物质（每份）</text>
+          <view class="macroGrid">
+            <view v-for="m in microItems" :key="m.label" class="macroItem">
+              <text class="macroValue">{{ m.value }}</text>
+              <text class="macroLabel">{{ m.label }}</text>
+            </view>
+          </view>
+        </view>
+
         <view v-if="coverageLow" class="note">
           部分食材暂无成分数据，营养数值按已有食材统计，仅供参考。
         </view>
@@ -327,6 +337,27 @@ function goBack() {
 
 const coverageLow = computed(() => nutrition.value != null && nutrition.value.coverage < 0.999)
 const warnings = computed(() => (nutrition.value?.warnings || []).slice(0, 5))
+
+// 成分表里的维生素/矿物质，全部有值才展示，避免一屏都是“—”。
+const microFields: Array<{ key: keyof NutritionInfo; label: string; unit: string }> = [
+  { key: 'vitamin_a', label: '维生素A', unit: 'µg' },
+  { key: 'vitamin_b1', label: '维生素B1', unit: 'mg' },
+  { key: 'vitamin_b2', label: '维生素B2', unit: 'mg' },
+  { key: 'vitamin_c', label: '维生素C', unit: 'mg' },
+  { key: 'vitamin_e', label: '维生素E', unit: 'mg' },
+  { key: 'calcium', label: '钙', unit: 'mg' },
+  { key: 'iron', label: '铁', unit: 'mg' },
+  { key: 'zinc', label: '锌', unit: 'mg' },
+  { key: 'selenium', label: '硒', unit: 'µg' },
+]
+const microItems = computed(() => {
+  const source = nutrition.value
+  if (!source) return []
+  const list = microFields
+    .filter((f) => source[f.key] != null)
+    .map((f) => ({ label: f.label, value: fmt(source[f.key] as number | null, f.unit) }))
+  return list
+})
 const interpretTitle = computed(() => {
   if (!interpret.value) return '营养解读'
   return interpret.value.ai_generated ? 'AI 营养解读' : '规则营养解读'
@@ -528,6 +559,17 @@ const interpretTitle = computed(() => {
 .macroLabel {
   display: block;
   margin-top: 4rpx;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.microSection {
+  margin-top: 4rpx;
+}
+
+.microTitle {
+  display: block;
+  margin-bottom: 16rpx;
   font-size: $font-size-xs;
   color: $color-text-tertiary;
 }

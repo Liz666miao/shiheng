@@ -325,6 +325,20 @@ def test_ranking_reproducible(acceptance_db):
     assert [round(x["score"], 4) for x in first] == [round(x["score"], 4) for x in second]
 
 
+def test_micronutrient_condition_filters(acceptance_db):
+    """维生素/矿物质条件必须由程序按克数算完再硬过滤，不能只靠模型表达。"""
+
+    async def _run():
+        async with AsyncSessionLocal() as db:
+            items = await search_scored(db, {"vitamin_c_min": 30}, {"cookware": []}, top_k=20)
+            return [(item["recipe"].name, recipe_nutrition(item["recipe"]).get("vitamin_c"))
+                    for item in items]
+
+    rows = _run_async(_run())
+    assert rows, "维C条件不应筛空"
+    assert all(value is not None and value >= 30 for _, value in rows)
+
+
 def test_nutrition_fit_participates(acceptance_db):
     recipes = _load_recipes()
     targets = compute_targets(_profile())

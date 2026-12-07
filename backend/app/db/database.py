@@ -76,6 +76,18 @@ _EXTRA_COLUMNS: dict[str, dict[str, str]] = {
         "cookware": "VARCHAR(200) DEFAULT '[]'",
         "knowledge_version": "INTEGER NOT NULL DEFAULT 1",
     },
+    "ingredients": {
+        "vitamin_a": "FLOAT",
+        "vitamin_b1": "FLOAT",
+        "vitamin_b2": "FLOAT",
+        "vitamin_c": "FLOAT",
+        "vitamin_e": "FLOAT",
+        "calcium": "FLOAT",
+        "iron": "FLOAT",
+        "zinc": "FLOAT",
+        "selenium": "FLOAT",
+        "potassium": "FLOAT",
+    },
     "user_profiles": {
         "cuisine": "VARCHAR(20) DEFAULT ''",
         "target_mode": "VARCHAR(20) DEFAULT 'auto'",

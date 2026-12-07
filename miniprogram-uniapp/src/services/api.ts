@@ -36,6 +36,16 @@ export interface NutritionInfo {
   carbs: number | null
   fiber: number | null
   sodium: number | null
+  vitamin_a?: number | null
+  vitamin_b1?: number | null
+  vitamin_b2?: number | null
+  vitamin_c?: number | null
+  vitamin_e?: number | null
+  calcium?: number | null
+  iron?: number | null
+  zinc?: number | null
+  selenium?: number | null
+  potassium?: number | null
   coverage: number
   warnings: string[]
 }

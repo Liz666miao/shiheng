@@ -9,6 +9,7 @@ from sqlalchemy import select
 from app.db.database import AsyncSessionLocal, engine, init_db, Base
 from app.db.models import Ingredient, Recipe, RecipeIngredient
 from app.services.cookware import infer_cookware
+from app.services.nutrition import MICRO_NUTRIENT_KEYS
 
 DATA_DIR = Path(__file__).parent.parent / "app" / "data"
 
@@ -33,6 +34,18 @@ async def seed(force: bool = False) -> None:
                 values[key] = json.dumps(item.get(key, []), ensure_ascii=False)
             session.add(Ingredient(**values))
         await session.flush()
+
+        # 老库补微量元素：只填空的字段，不覆盖后台已改过的值。
+        old_foods = (await session.scalars(select(Ingredient))).all()
+        old_by_name = {food.name: food for food in old_foods}
+        for item in ingredients_data:
+            food = old_by_name.get(item["name"])
+            if food is None:
+                continue
+            for key in MICRO_NUTRIENT_KEYS:
+                value = item.get(key)
+                if value is not None and getattr(food, key) is None:
+                    setattr(food, key, value)
 
         foods = (await session.scalars(select(Ingredient))).all()
         all_ings = {food.name: food.id for food in foods}

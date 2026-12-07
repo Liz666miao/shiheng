@@ -28,7 +28,11 @@ LLM_MISSING_REPLY = (
     "请确认后端 .env 里的模型配置后再试。"
 )
 
-CONDITION_FIELDS = ("taste", "category", "cuisine", "max_minutes", "ingredients_have", "exclude", "protein_min", "meat_only")
+CONDITION_FIELDS = (
+    "taste", "category", "cuisine", "max_minutes", "ingredients_have", "exclude",
+    "protein_min", "meat_only", "fiber_min", "vitamin_c_min", "vitamin_a_min",
+    "calcium_min", "iron_min",
+)
 VALID_TASTES = {"清淡", "辣", "酸甜", "下饭", "甜鲜", "微辣"}
 VALID_CATEGORIES = {"家常菜", "主食", "凉菜", "汤羹"}
 VALID_CUISINES = {"家常", "川菜", "粤菜", "江浙"}
@@ -52,6 +56,11 @@ CONDITION_TOOL = {
                 },
                 "exclude": {"type": "array", "items": {"type": "string"}, "description": "忌口或不吃的食材"},
                 "protein_min": {"type": "number", "description": "每份蛋白质最低克数：高蛋白=20，带肉=15"},
+                "fiber_min": {"type": "number", "description": "每份膳食纤维最低克数：高纤维=3"},
+                "vitamin_c_min": {"type": "number", "description": "每份维生素C最低毫克数：补维C=30"},
+                "vitamin_a_min": {"type": "number", "description": "每份维生素A最低微克数：补维A=300"},
+                "calcium_min": {"type": "number", "description": "每份钙最低毫克数：补钙=200"},
+                "iron_min": {"type": "number", "description": "每份铁最低毫克数：补铁=4"},
                 "need_clarify": {"type": "boolean", "description": "信息不足需要追问时为 true"},
                 "question": {"type": "string", "description": "需要追问时的一句话"},
             },
@@ -102,6 +111,19 @@ def _keyword_parse(message: str) -> dict:
         cond["protein_min"] = 20
     elif any(w in message for w in ("蛋白质", "蛋白")):
         cond["protein_min"] = 15
+
+    if any(w in message for w in ("膳食纤维", "纤维素", "粗纤维", "通便", "便秘", "肠道")):
+        cond["fiber_min"] = 3
+    if any(w in message for w in ("维生素C", "维C")):
+        cond["vitamin_c_min"] = 30
+    if any(w in message for w in ("维生素A", "维A", "护眼", "明目")):
+        cond["vitamin_a_min"] = 300
+    if any(w in message for w in ("补钙", "钙")):
+        cond["calcium_min"] = 200
+    if any(w in message for w in ("补铁", "缺铁", "铁元素", "贫血")):
+        cond["iron_min"] = 4
+    if "维生素" in message and "vitamin_c_min" not in cond and "vitamin_a_min" not in cond:
+        cond["vitamin_c_min"] = 30
 
     if "汤" in message:
         cond["category"] = "汤羹"

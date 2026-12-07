@@ -77,6 +77,16 @@ class Ingredient(Base):
     carbs: Mapped[float] = mapped_column(Float, nullable=True)  # 碳水 g
     fiber: Mapped[float] = mapped_column(Float, nullable=True)  # 膳食纤维 g
     sodium: Mapped[float] = mapped_column(Float, nullable=True)  # 钠 mg
+    vitamin_a: Mapped[float] = mapped_column(Float, nullable=True)  # 维生素A µg
+    vitamin_b1: Mapped[float] = mapped_column(Float, nullable=True)  # 维生素B1 mg
+    vitamin_b2: Mapped[float] = mapped_column(Float, nullable=True)  # 维生素B2 mg
+    vitamin_c: Mapped[float] = mapped_column(Float, nullable=True)  # 维生素C mg
+    vitamin_e: Mapped[float] = mapped_column(Float, nullable=True)  # 维生素E mg
+    calcium: Mapped[float] = mapped_column(Float, nullable=True)  # 钙 mg
+    iron: Mapped[float] = mapped_column(Float, nullable=True)  # 铁 mg
+    zinc: Mapped[float] = mapped_column(Float, nullable=True)  # 锌 mg
+    selenium: Mapped[float] = mapped_column(Float, nullable=True)  # 硒 µg
+    potassium: Mapped[float] = mapped_column(Float, nullable=True)  # 钾 mg
     edible_rate: Mapped[float] = mapped_column(Float, default=1.0)  # 可食部比例
     allergen_codes: Mapped[str] = mapped_column(String(200), default="")  # 过敏原代码 JSON
     source: Mapped[str] = mapped_column(String(100), default="")  # 数据来源
