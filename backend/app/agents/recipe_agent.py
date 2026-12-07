@@ -28,7 +28,7 @@ LLM_MISSING_REPLY = (
     "请确认后端 .env 里的模型配置后再试。"
 )
 
-CONDITION_FIELDS = ("taste", "category", "cuisine", "max_minutes", "ingredients_have", "exclude")
+CONDITION_FIELDS = ("taste", "category", "cuisine", "max_minutes", "ingredients_have", "exclude", "protein_min", "meat_only")
 VALID_TASTES = {"清淡", "辣", "酸甜", "下饭", "甜鲜", "微辣"}
 VALID_CATEGORIES = {"家常菜", "主食", "凉菜", "汤羹"}
 VALID_CUISINES = {"家常", "川菜", "粤菜", "江浙"}
@@ -51,6 +51,7 @@ CONDITION_TOOL = {
                     "description": "用户手头已有的食材",
                 },
                 "exclude": {"type": "array", "items": {"type": "string"}, "description": "忌口或不吃的食材"},
+                "protein_min": {"type": "number", "description": "每份蛋白质最低克数：高蛋白=20，带肉=15"},
                 "need_clarify": {"type": "boolean", "description": "信息不足需要追问时为 true"},
                 "question": {"type": "string", "description": "需要追问时的一句话"},
             },
@@ -93,6 +94,14 @@ def _keyword_parse(message: str) -> dict:
         cond["max_minutes"] = int(minute.group(1))
     elif any(w in message for w in ("快手", "省时", "简单点", "来不及")):
         cond["max_minutes"] = 20
+
+    if any(w in message for w in ("带肉", "有肉", "肉菜", "想吃肉", "来点肉", "荤菜", "肉食")):
+        cond["protein_min"] = 15
+        cond["meat_only"] = True
+    elif any(w in message for w in ("高蛋白", "增肌", "健身", "补蛋白")):
+        cond["protein_min"] = 20
+    elif any(w in message for w in ("蛋白质", "蛋白")):
+        cond["protein_min"] = 15
 
     if "汤" in message:
         cond["category"] = "汤羹"

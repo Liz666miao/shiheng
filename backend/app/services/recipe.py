@@ -49,6 +49,13 @@ def recipe_to_brief(recipe: Recipe, nutrition: dict | None = None) -> RecipeBrie
     )
 
 
+def _is_meat_ingredient(name: str) -> bool:
+    """牛奶、鸡蛋这类含关键字但不是肉的食材要排除。"""
+    if any(x in name for x in ("牛奶", "牛油", "鸡蛋", "鸭蛋", "鱼豆腐", "鱼露")):
+        return False
+    return any(k in name for k in ("肉", "鱼", "虾", "鸭", "牛", "羊", "猪", "排骨", "鸡胸", "鸡腿", "鸡翅"))
+
+
 def _tag_route(recipes: list[Recipe], requirement: dict, tags: dict | None = None) -> list[int]:
     """标签/规则召回：按口味、菜系、分类、已有食材重叠度打分"""
     taste = requirement.get("taste")
@@ -73,6 +80,10 @@ def _tag_route(recipes: list[Recipe], requirement: dict, tags: dict | None = Non
         if have:
             names = {ri.ingredient.name for ri in recipe.ingredients}
             score += len(names & have) * 1.5
+        if requirement.get("protein_min"):
+            # 有肉/鱼虾的菜优先；鸡蛋算蛋类蛋白，不能当成“肉”。
+            if any(_is_meat_ingredient(ri.ingredient.name) for ri in recipe.ingredients):
+                score += 4.0
         score += max(0.0, (60 - recipe.minutes) / 60.0)
         scored.append((recipe.id, score))
 
@@ -118,6 +129,25 @@ async def search_scored(
     )
     if not candidates:
         return []
+
+    # 肉/蛋白诉求：按食材克数算出的每份蛋白质做硬过滤，避免只按口味召回素菜。
+    protein_min = requirement.get("protein_min")
+    if protein_min:
+        candidates = [
+            recipe
+            for recipe in candidates
+            if (recipe_nutrition(recipe).get("protein") or 0) >= float(protein_min)
+        ]
+        if not candidates:
+            return []
+    if requirement.get("meat_only"):
+        candidates = [
+            recipe
+            for recipe in candidates
+            if any(_is_meat_ingredient(ri.ingredient.name) for ri in recipe.ingredients)
+        ]
+        if not candidates:
+            return []
 
     tag_rank = _tag_route(candidates, requirement, tags)
 

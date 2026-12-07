@@ -68,6 +68,10 @@ def summarize_requirement(requirement: dict) -> str:
         parts.append(str(requirement["cuisine"]))
     if requirement.get("max_minutes"):
         parts.append(f"{requirement['max_minutes']} 分钟内")
+    if requirement.get("meat_only"):
+        parts.append("要有肉")
+    if requirement.get("protein_min"):
+        parts.append(f"蛋白质≥{round(float(requirement['protein_min']))}g/份")
     if requirement.get("ingredients_have"):
         parts.append("有" + "、".join(requirement["ingredients_have"]))
     if requirement.get("exclude"):

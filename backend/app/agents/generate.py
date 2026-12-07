@@ -37,6 +37,8 @@ CONDITION_TOOL = {
                 "max_minutes": {"type": "integer"},
                 "ingredients_have": {"type": "array", "items": {"type": "string"}},
                 "exclude": {"type": "array", "items": {"type": "string"}},
+                "protein_min": {"type": "number", "description": "每份蛋白质最低克数：高蛋白=20，带肉/肉菜=15，只说蛋白质=15"},
+                "meat_only": {"type": "boolean", "description": "用户明确说带肉/想吃肉/荤菜时为 true"},
                 "servings": {"type": "integer"},
                 "need_clarify": {"type": "boolean"},
                 "question": {"type": "string"},
@@ -56,7 +58,8 @@ PARSE_SYSTEM = """你是中文菜谱需求解析器。把用户这句话解析�
 2. 用户信息不足（如“随便推荐点”）时 need_clarify=true，并用一句话追问，同时给 2~3 个 options。
 3. taste 只能从：清淡、辣、酸甜、下饭、甜鲜、微辣 中选；category 只能从：家常菜、主食、凉菜、汤羹 中选。
 4. 用户明确说“不吃/不要”的食材可以加入 exclude，只增加本次排除条件，不能删除或修改服务端过敏原档案。
-5. 已确认条件会附在末尾，不要重复追问。"""
+5. 已确认条件会附在末尾，不要重复追问。
+6. 用户要“高蛋白/增肌”时 protein_min=20；要“带肉/肉菜/荤菜”或只说“蛋白质”时 protein_min=15。"""
 
 
 def keyword_requirement(message: str) -> dict:
@@ -75,6 +78,15 @@ def keyword_requirement(message: str) -> dict:
     elif any(w in message for w in ("快手", "省时", "简单点", "来不及", "快")):
         cond["max_minutes"] = 20
 
+    # 肉/蛋白诉求：直接映射成每份蛋白质下限，避免再按“清淡”筛出一堆素菜。
+    if any(w in message for w in ("带肉", "有肉", "肉菜", "想吃肉", "来点肉", "荤菜", "肉食")):
+        cond["protein_min"] = 15
+        cond["meat_only"] = True
+    elif any(w in message for w in ("高蛋白", "增肌", "健身", "补蛋白")):
+        cond["protein_min"] = 20
+    elif any(w in message for w in ("蛋白质", "蛋白")):
+        cond["protein_min"] = 15
+
     if "汤" in message:
         cond["category"] = "汤羹"
     elif "凉菜" in message or "凉拌" in message:
@@ -91,7 +103,8 @@ def keyword_requirement(message: str) -> dict:
         cond["meal_type"] = "lunch"
     elif any(w in message for w in ("晚餐", "晚饭", "晚上")):
         cond["meal_type"] = "dinner"
-    have = re.search(r"(?:家里有|手头有|有)([^，。；]{1,80})", message)
+    # “有没有”不是“手头有”，否则会把问句当成已有食材。
+    have = re.search(r"(?<!没)(?:家里有|手头有|现有|剩下|有(?!没有))([^，。；]{1,80})", message)
     if have:
         phrase = re.split(r"能做|可以做|做什么|怎么做", have.group(1))[0]
         cond["ingredients_have"] = [s.strip() for s in re.split(r"[、和及与,]", phrase) if s.strip()]
@@ -152,11 +165,24 @@ async def parse_requirement(
     source = "model" if parsed else "keyword"
     if not parsed:
         parsed = keyword_requirement(message)
+    else:
+        # 模型可能漏掉“带肉/高蛋白”这类明确诉求，用关键词兜底补齐。
+        kw = keyword_requirement(message)
+        if "protein_min" not in parsed and kw.get("protein_min"):
+            parsed["protein_min"] = kw["protein_min"]
+        if "meat_only" not in parsed and kw.get("meat_only"):
+            parsed["meat_only"] = True
+
+    # “鸡肉类”这类回答可能被模型误读成忌口，只有明确否定词才允许写 exclude。
+    if parsed.get("exclude") and not any(
+        w in message for w in ("不吃", "不要", "不能吃", "忌口", "过敏", "避免")
+    ):
+        parsed.pop("exclude", None)
 
     merged = _merge(base, parsed)
     has_condition = any(
         merged.get(k) for k in ("taste", "category", "cuisine", "max_minutes",
-                                "ingredients_have", "meal_type", "exclude")
+                                "ingredients_have", "meal_type", "exclude", "protein_min")
     )
     need_clarify = (bool(parsed.get("need_clarify")) or not has_condition) and not llm_failed
 

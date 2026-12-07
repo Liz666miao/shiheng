@@ -12,6 +12,8 @@ class AgentRequirement(BaseModel):
     max_minutes: Optional[int] = Field(None, ge=1, le=600)
     ingredients_have: list[str] = Field(default_factory=list, max_length=30)
     exclude: list[str] = Field(default_factory=list, max_length=30)
+    protein_min: Optional[float] = Field(None, ge=1, le=100, description="每份蛋白质最低克数")
+    meat_only: Optional[bool] = Field(None, description="用户明确要肉菜时为真")
     servings: Optional[int] = Field(None, ge=1, le=20)
     query: Optional[str] = Field(None, max_length=1000)
 
