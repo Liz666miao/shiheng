@@ -101,18 +101,20 @@ def _rule_intent(message: str) -> str | None:
         return "log_meal"
     if any(w in text for w in ("现有食材", "冰箱里", "家里有", "手头有", "用这些食材", "能做什么")):
         return "by_ingredients"
-    if "营养" in text or "热量" in text or "卡路里" in text:
-        return "analyze_nutrition"
-    if compose.extract_dish_name(text):
-        return "compose"
     eaten = "".join(text.split())
     if any(f"{subject}{verb}" in eaten
            for subject in ("我", "早上", "早晨", "中午", "晚上", "今晚", "早餐", "早饭",
                            "午餐", "午饭", "晚餐", "晚饭", "加餐", "夜宵", "宵夜")
            for verb in ("吃了", "喝了")):
         return "log_meal"
+    # 明确要推荐的信号，要排在“营养/热量”之前：否则“想吃营养均衡的菜”
+    # 会被“营养”误判成营养分析，跑去算“这一餐”而不是去挑菜。
     if any(w in text for w in ("吃什么", "推荐", "想吃", "来点", "挑", "菜谱")):
         return "recommend"
+    if "营养" in text or "热量" in text or "卡路里" in text:
+        return "analyze_nutrition"
+    if compose.extract_dish_name(text):
+        return "compose"
     if generate.keyword_requirement(text) or any(w in text for w in ("换一批", "换几道", "再快点")):
         return "recommend"
     return None
