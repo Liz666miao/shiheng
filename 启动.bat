@@ -25,7 +25,6 @@ if errorlevel 1 (
   goto :failed
 )
 set "WEB_DIR=%ROOT%miniprogram-uniapp"
-if not exist "%WEB_DIR%\node_modules\@dcloudio\vite-plugin-uni" set "WEB_DIR=%ROOT%legacy\miniprogram-taro"
 if not exist "%WEB_DIR%\node_modules" (
   echo Frontend dependencies are missing. Run npm install in miniprogram-uniapp first.
   goto :failed

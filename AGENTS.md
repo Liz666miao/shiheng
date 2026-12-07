@@ -44,7 +44,7 @@ npm run dev:h5
 2. **不产生医疗功效幻觉**。不得出现“治疗/治愈/降糖/抗抑郁”等表述；`services/safety.py` 的 `BANNED_WORDS` 会拦截。涉及用药一律停止并建议就医。
 3. **回答不能偏离饮食助手定位**。超出饮食范围的问题要说明原因后引导回来，不要硬答。
 4. **`.env` 与 `*.db` 不入库**。Key 走本机文件或私下传输。
-5. **`legacy/miniprogram-taro/` 是迁移前基线，只读**。不要在里面改功能；回滚见 `docs/归档/HANDOFF-2026-12.md`。
+5. **旧 Taro 工程已删除**，回滚靠分支 `backup/before-vant-removal`（已推送到 Gitee 与 GitHub）或快照 `d:\shiheng-backup\miniprogram-20261204-before-vant`，不要凭记忆重写。
 6. 前端（Vue/TS）用 2 空格缩进、单引号、不加分号；注释用中文。
 7. 改完代码至少跑一遍对应构建；涉及后端的跑 pytest。
 
